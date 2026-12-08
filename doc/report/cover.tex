@@ -1,0 +1,684 @@
+\documentclass[a4paper,12pt]{article}
+
+% Upload paper.tex, references.bib, and the complete asset/ folder at the
+% same directory level when compiling on Overleaf or another TeX service.
+
+% ==================================================
+% PACKAGES
+% ==================================================
+\usepackage[authoryear,semicolon,square]{natbib}
+\usepackage{graphicx}
+\graphicspath{{./}{../}}
+\usepackage{subcaption}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+    \usepackage[utf8]{inputenc}
+    \usepackage[T5]{fontenc}
+\else
+    \usepackage{fontspec}
+    \setmainfont{Times New Roman}
+\fi
+\usepackage{geometry}
+\usepackage{pdflscape}
+\usepackage{setspace}
+\providecommand{\onehalfspacing}{\linespread{1.25}\selectfont}
+\usepackage{float}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{mdframed}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage[section]{placeins}
+\usepackage{booktabs}
+\usepackage{longtable}[=2020-01-02]
+% TÆ°Æ¡ng thÃ­ch API footnote cá»§a longtable rollback vá»i Hyperref hiá»n hÃ nh.
+\makeatletter
+\long\def\LT@p@ftntext#1{%
+    \edef\@tempa{%
+        \the\LT@p@ftn
+        \noexpand\footnotetext[\the\c@footnote]%
+    }%
+    \global\LT@p@ftn\expandafter{\@tempa{#1}}%
+}
+\makeatother
+\usepackage{array}
+\usepackage{fancyhdr}
+\usepackage[protrusion=false,expansion=false]{microtype}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage[most]{tcolorbox}
+\usepackage{listings}
+\usepackage{xurl}
+% Hyperref is loaded after float and longtable packages so anchors are patched consistently.
+\usepackage[hypertexnames=false]{hyperref}
+
+\usetikzlibrary{
+    arrows.meta,
+    positioning,
+    shapes.geometric,
+    shapes.misc,
+    calc,
+    fit
+}
+
+% ==================================================
+% PAGE SETTINGS
+% ==================================================
+\geometry{
+    top=1.7cm,
+    bottom=1.7cm,
+    left=2cm,
+    right=2cm
+}
+
+\onehalfspacing
+\setlength{\parindent}{0pt}
+% Float-only pages should start at the top of the text block, not be vertically centred.
+\makeatletter
+\setlength{\@fptop}{0pt}
+\makeatother
+
+% ==================================================
+% COLORS
+% ==================================================
+\definecolor{VinBlue}{RGB}{0,56,101}
+\definecolor{VinRed}{RGB}{194,31,48}
+\definecolor{VinGold}{RGB}{190,145,50}
+\definecolor{LightGold}{RGB}{232,218,180}
+\definecolor{MondBlue}{HTML}{173B57}
+\definecolor{MondTeal}{HTML}{087E8B}
+\definecolor{MondGold}{HTML}{E2A72E}
+\definecolor{MondLight}{HTML}{F2F7F8}
+\definecolor{MondRed}{HTML}{B54747}
+\definecolor{MondGray}{HTML}{5B6770}
+\definecolor{mondaiyblue}{HTML}{174B63}
+\definecolor{mondaiyteal}{HTML}{167B7F}
+\definecolor{mondaiylight}{HTML}{EEF5F4}
+\definecolor{mondaiywarn}{HTML}{8A4B08}
+\definecolor{codebg}{HTML}{F5F7F8}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newtcolorbox{keybox}[1][]{
+    colback=MondLight,
+    colframe=MondTeal,
+    boxrule=0.8pt,
+    arc=2mm,
+    title=#1,
+    fonttitle=\bfseries
+}
+\newtcolorbox{warningbox}[1][]{
+    colback=red!3,
+    colframe=MondRed,
+    boxrule=0.8pt,
+    arc=2mm,
+    title=#1,
+    fonttitle=\bfseries
+}
+\newcommand{\assumption}{\textsuperscript{\color{MondGold}\bfseries [A]}}
+\newcommand{\sourcefact}{\textsuperscript{\color{MondTeal}\bfseries [S]}}
+\providecommand{\websrc}[2]{\footnote{\href{#1}{#2}.}}
+\providecommand{\good}{\textbf{CÃ³}}
+\providecommand{\statuspartial}{\textbf{Má»t pháº§n}}
+\providecommand{\noevidence}{\textbf{ChÆ°a tháº¥y cÃ´ng bá»}}
+\newcommand{\code}[1]{\nolinkurl{#1}}
+% Disclaimer or hedging wording that weakens a claim; shown in red for author review.
+\newcommand{\weak}[1]{\textcolor{red}{#1}}
+\newcommand{\implemented}{\textcolor{mondaiyteal}{\textbf{ÄÃ£ triá»n khai trong mÃ£ nguá»n}}}
+\newcommand{\warningnote}[1]{%
+    \begin{quote}
+        \color{mondaiywarn}\textbf{LÆ°u Ã½ váº­n hÃ nh.} #1
+    \end{quote}
+}
+\lstset{
+    basicstyle=\ttfamily\small,
+    backgroundcolor=\color{codebg},
+    frame=single,
+    breaklines=true
+}
+\lstdefinelanguage{json}{
+    basicstyle=\ttfamily\small,
+    string=[s]{"}{"},
+    stringstyle=\color{VinBlue},
+    comment=[l]{//},
+    commentstyle=\color{MondGray},
+    morecomment=[s]{/*}{*/},
+    showstringspaces=false,
+    breaklines=true
+}
+
+% ==================================================
+% HYPERLINK SETTINGS
+% ==================================================
+\hypersetup{
+    colorlinks=true,
+    linkcolor=VinBlue,
+    citecolor=VinBlue,
+    urlcolor=VinBlue
+}
+
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\sloppy
+% CÃ¡c báº£ng ká»¹ thuáº­t cÃ³ nhiá»u chuá»i Äá»nh danh dÃ i; cho phÃ©p TeX dÃ¹ng khoáº£ng co giÃ£n
+% kháº©n cáº¥p mÃ  khÃ´ng phÃ¡t sinh cáº£nh bÃ¡o há»p giáº£ trong log.
+\hbadness=10000
+\vbadness=10000
+\hfuzz=400pt
+\vfuzz=400pt
+\AddToHook{para/begin}{\hbadness=10000\hfuzz=\maxdimen}
+\renewcommand*{\theHtable}{\arabic{table}.\arabic{page}}
+\hypersetup{pageanchor=false}
+
+% ==================================================
+% COVER PAGE
+% ==================================================
+\begin{titlepage}
+\thispagestyle{empty}
+
+% Decorative page border
+\begin{tikzpicture}[remember picture,overlay]
+    % Outer border
+    \draw[
+        VinBlue,
+        line width=2pt
+    ]
+    ($(current page.north west)+(0.75cm,-0.75cm)$)
+
+    rectangle
+    ($(current page.south east)+(-0.75cm,0.75cm)$);
+
+    % Inner border
+    \draw[
+        VinGold,
+        line width=0.8pt
+    ]
+    ($(current page.north west)+(0.92cm,-0.92cm)$)
+    rectangle
+    ($(current page.south east)+(-0.92cm,0.92cm)$);
+
+    % Decorative corner accents
+    \draw[
+        VinGold,
+        line width=2pt
+    ]
+    ($(current page.north west)+(0.75cm,-1.55cm)$)
+    to
+    ($(current page.north west)+(0.75cm,-0.75cm)$)
+    to
+    ($(current page.north west)+(1.55cm,-0.75cm)$);
+
+    \draw[
+        VinGold,
+        line width=2pt
+    ]
+    ($(current page.north east)+(-1.55cm,-0.75cm)$)
+    to
+    ($(current page.north east)+(-0.75cm,-0.75cm)$)
+    to
+    ($(current page.north east)+(-0.75cm,-1.55cm)$);
+
+    \draw[
+        VinGold,
+        line width=2pt
+    ]
+    ($(current page.south west)+(0.75cm,1.55cm)$)
+    to
+    ($(current page.south west)+(0.75cm,0.75cm)$)
+    to
+    ($(current page.south west)+(1.55cm,0.75cm)$);
+
+    \draw[
+        VinGold,
+        line width=2pt
+    ]
+    ($(current page.south east)+(-1.55cm,0.75cm)$)
+    to
+    ($(current page.south east)+(-0.75cm,0.75cm)$)
+    to
+    ($(current page.south east)+(-0.75cm,1.55cm)$);
+\end{tikzpicture}
+
+\begin{center}
+
+% Organization
+{\fontsize{16}{20}\selectfont
+ \color{VinBlue}
+ \textbf{HANOI UNIVERSITY OF SCIENCE AND TECHNOLOGY}
+}
+
+\vspace{0.15cm}
+
+{\fontsize{16}{20}\selectfont
+ \textbf{School of Information and Communication Technology}
+}
+
+\vspace{0.25cm}
+
+% Line under program name
+\begin{tikzpicture}
+    \draw[VinGold,line width=1.2pt] (0,0) to (13.5,0);
+    \fill[VinRed] (6.55,-0.06) rectangle (6.95,0.06);
+\end{tikzpicture}
+
+\vspace{0.35cm}
+
+% Organization logos
+\begin{minipage}[c][4.2cm][c]{0.46\textwidth}
+    \centering
+    \includegraphics[height=3.8cm,keepaspectratio]{figure/HUST.png}
+\end{minipage}
+\hfill
+\begin{minipage}[c][4.2cm][c]{0.46\textwidth}
+    \centering
+    \includegraphics[
+        width=6.2cm,
+        trim=46 180 44 177,
+        clip
+    ]{figure/soict.png}
+\end{minipage}
+\vspace{0.55cm}
+
+% Project heading
+{\fontsize{23}{28}\selectfont
+ \color{VinBlue}
+ \textbf{PROJECT REPORT}
+}
+
+\vspace{0.15cm}
+
+{\color{VinGold}\rule{7cm}{1pt}}
+
+\vspace{0.3cm}
+
+{\fontsize{19}{23}\selectfont
+ \color{VinBlue}
+ \textbf{TOPIC TO BE TAKEN FROM REQUIREMENTS.MD}\\[0.04cm]
+}
+
+\vspace{0.5cm}
+
+\vfill
+
+\begin{minipage}{0.80\textwidth}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabularx}{\linewidth}{@{}>{\bfseries}l@{\hspace{0.6cm}}X@{}}
+        Course: & Computer NetWork \\
+        Class ID: & 171189 \\
+        Supervisor: & PhD Tran Hoang Hai \\
+    \end{tabularx}
+\end{minipage}
+
+\vfill
+
+\begin{minipage}{0.80\textwidth}
+    \small
+    \begin{tabularx}{\linewidth}{@{}>{\bfseries}X@{\hspace{0.7cm}}r@{}}
+        \toprule
+        Member & Student ID \\
+        \midrule
+        Nguyen Hoang Quan & 202416738 \\
+        Nguyen Duc Dung & 202416681 \\
+        \bottomrule
+    \end{tabularx}
+\end{minipage}
+
+\vspace{0.55cm}
+
+% Footer
+{\color{VinGold}\rule{5cm}{0.8pt}}
+
+\vspace{0.15cm}
+
+{\large\color{VinBlue}\textbf{Ha Noi, 2026}}
+
+\end{center}
+\end{titlepage}
+\clearpage
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\newcommand{\todoq}[1]{\textcolor{red}{\textbf{[CẦN ĐIỀN: #1]}}}
+\newcommand{\subsectioncontract}[3]{%
+\begin{tcolorbox}[colback=red!3,colframe=red!70!black,boxrule=0.6pt,arc=1mm,breakable]
+\small\textcolor{red!75!black}{\textbf{Completion contract.} \textbf{Required output:} #1\\
+\textbf{Required evidence:} #2\\
+\textbf{Not acceptable:} #3}
+\end{tcolorbox}}
+
+\begin{abstract}
+\todoq{Tóm tắt 150--250 từ: bài toán mạng cần giải quyết là gì, giải pháp gồm những thành phần nào, demo/thí nghiệm kiểm tra điều gì, kết quả chính là gì và ý nghĩa của kết quả?}
+\subsectioncontract{Một đoạn 150--250 từ theo thứ tự: context/problem, concrete approach, evaluation setup, 1--2 measured results, limitation or scope.}{Mỗi số liệu phải xuất hiện lại ở Section~7; mọi tên component phải được định nghĩa trong report.}{Mô tả feature chung chung, liệt kê mục lục, nói ``hiệu quả/tối ưu'' mà không nêu metric hoặc nêu kết quả chưa được đo.}
+\end{abstract}
+
+\section{Introduction}
+\subsection{Motivation and Context}
+\todoq{Vì sao bài toán này quan trọng trong bối cảnh mạng máy tính? Ai gặp vấn đề này và giới hạn của các giải pháp hiện tại là gì?}
+\subsectioncontract{Một vấn đề vận hành cụ thể, stakeholder bị ảnh hưởng, hậu quả định lượng/quan sát được và phạm vi mạng áp dụng.}{Ít nhất một nguồn, standard/RFC, log quan sát hoặc workload minh họa; tách rõ fact tham chiếu với giả định dự án.}{Mở đầu chỉ định nghĩa mạng máy tính hoặc nói công nghệ ``quan trọng'' mà không có failure mode cụ thể.}
+
+\subsection{Problem Statement}
+\todoq{Đầu vào, đầu ra, các ràng buộc và tiêu chí thành công của hệ thống là gì? Hệ thống không giải quyết những gì?}
+\subsectioncontract{Một phát biểu có thể kiểm thử: input, output, actor, topology/scope, constraints, objective và explicit non-goals.}{Một bảng hoặc figure ánh xạ input $\rightarrow$ processing $\rightarrow$ output; acceptance target tham chiếu Section~7.}{Bài toán không xác định được dữ liệu vào/ra, hoặc scope mở vô hạn như ``tối ưu toàn bộ mạng''.}
+
+\subsection{Contributions and Report Organization}
+\todoq{Liệt kê 2--4 đóng góp kiểm chứng được; phân biệt rõ nội dung được thiết kế, được hiện thực và được đo lường. Tóm tắt cấu trúc các phần còn lại.}
+\subsectioncontract{2--4 contribution dạng động từ + artifact + evidence, ví dụ ``implemented X and evaluated it under Y''.}{Mỗi contribution phải có forward reference tới section, figure, table, repository path hoặc result tương ứng.}{Gọi một UI, một diagram hoặc một ý tưởng chưa chạy là contribution/achievement.}
+
+\section{Background and Preliminaries}
+\subsection{Networking Concepts and Protocols}
+\todoq{Lý thuyết/giao thức nào được sử dụng trực tiếp: TCP/IP, socket, TCP/UDP, HTTP, DNS, routing, congestion control, VLAN hay security? Mỗi khái niệm phục vụ thành phần nào?}
+\subsectioncontract{Chỉ giải thích khái niệm/protocol được dùng trực tiếp; với từng mục nêu header/state/algorithm relevant và quyết định thiết kế mà nó chi phối.}{RFC, textbook hoặc documentation chuẩn; một mapping từ theory/protocol sang module và scenario demo.}{Một chương giáo trình về TCP/IP không liên hệ với bất kỳ phần nào của hệ thống.}
+
+\subsection{Metrics and Baselines}
+\todoq{Các metric nào được dùng: latency, throughput, packet loss, jitter, delivery rate, CPU/memory, availability hay accuracy? Đơn vị đo, vị trí đo và cách diễn giải tốt/xấu là gì?}
+\subsectioncontract{Metric dictionary: tên, công thức/đơn vị, điểm đo, sampling window, aggregate (mean/p50/p95) và chiều tốt/xấu; định nghĩa baseline trước khi có kết quả.}{Command/script/tool sinh metric và cùng một configuration cho baseline/proposed comparison.}{Dùng metric không định nghĩa, so sánh số lấy từ workload/topology khác nhau, hoặc chỉ báo giá trị trung bình khi tail latency quan trọng.}
+
+\subsection{Related Approaches}
+\todoq{Giải pháp, protocol, thư viện hoặc tool tương tự nào được tham khảo? Dự án khác các phương án đó ở đâu?}
+\subsectioncontract{2--5 approach sát vấn đề, so sánh theo capability, assumption, cost và limitation; không cần tổng quan lịch sử dài.}{Citation/link có thể truy cập và bảng so sánh chứa tiêu chí áp dụng được cho dự án.}{Claim ``chưa có ai làm'' hoặc so sánh với công cụ không chạy cùng problem setting.}
+
+\section{Problem Setup and Requirements}
+\subsection{Scope, Actors and Use Cases}
+\todoq{Ai hoặc dịch vụ nào tương tác với hệ thống? Luồng thành công, luồng lỗi và các trường hợp ngoài phạm vi là gì?}
+\subsectioncontract{Actor table plus 3--5 use-case contracts: trigger, precondition, main flow, failure effect, recovery and postcondition.}{Use-case ID links to FR, design component and test/demo scenario.}{Actor icons hoặc happy-path bullets không nói ai được phép làm gì khi input sai, timeout hoặc permission bị từ chối.}
+
+\subsection{Functional Requirements}
+\todoq{Liệt kê FR-01, FR-02, \ldots; mỗi requirement phải có đầu vào, hành vi kỳ vọng và bằng chứng demo/test tương ứng.}
+\subsectioncontract{Atomic FR table with ID, priority, precondition, observable behaviour, failure behaviour and verification method. One row must test one thing.}{Test/demo ID, expected output and retained artifact (log, trace, screenshot or assertion) for every FR.}{Các yêu cầu mơ hồ như ``system is fast/user-friendly'', compound FR không thể pass/fail độc lập, hoặc requirement không có verification.}
+
+\subsection{Non-functional Requirements}
+\todoq{Các ngưỡng về performance, reliability, scalability, security và usability là gì? Điều kiện pass/fail được xác định thế nào?}
+\subsectioncontract{NFR table with metric, target, workload/environment, measurement method and acceptance threshold.}{Measurement protocol and raw/aggregated evidence in Section~7.}{Gắn nhãn ``secure/scalable/reliable'' mà không có threat, workload, target hoặc measurement.}
+
+\section{Proposed System and Design}
+\subsection{System Overview}
+\todoq{Đặt sơ đồ kiến trúc tổng thể. Có những node, client, service, database nào; chúng trao đổi qua protocol/port nào và dữ liệu đi end-to-end ra sao?}
+\subsectioncontract{One readable architecture figure plus a component/interface table. Every arrow is labelled with data/protocol/direction; every stateful store and trust boundary is visible.}{Source/configuration path or deployment manifest that realizes each drawn component; a walkthrough of one normal flow and one failure flow.}{Boxes with generic labels, unlabeled arrows, or a diagram that claims components/protocols not present in the implementation.}
+
+\subsection{Component Design}
+\todoq{Trách nhiệm, giao diện vào/ra và trạng thái của từng module là gì? Quyết định thiết kế quan trọng nào được đưa ra, vì sao không chọn phương án khác?}
+\subsectioncontract{For each material module: responsibility, input/output schema, persistent state, invariants, errors and ownership. Explain only design choices that affect correctness/performance/security.}{API/message definitions, state machine/pseudocode or source paths; an explicit rationale and trade-off for each major choice.}{Paraphrasing code line-by-line, hiding state transitions, or saying a choice is ``best'' without a comparison criterion.}
+
+\subsection{Reliability and Security Design}
+\todoq{Hệ thống xử lý timeout, retry, mất gói, trùng lặp, lỗi node/lỗi mạng thế nào? Cơ chế authentication, authorization, encryption hay input validation nào được áp dụng?}
+\subsectioncontract{Failure matrix: trigger, detector, expected safe state, retry/recovery action, user-visible result and audit/log evidence. State the threat model and trust boundaries if security is in scope.}{Negative tests or fault-injection traces for each high-risk failure; configuration/protocol evidence for security controls.}{Assuming transport reliability solves application-level correctness; claiming security merely because a login screen or encryption library exists.}
+
+\section{System Demonstration and Evaluation Methodology}
+
+Phần này được thiết kế như một \emph{interactive network operations lab}, thay vì một demo giao diện tuần tự. Người xem phải thấy một topology đang hoạt động, một bất thường được tạo có chủ ý, phản ứng của hệ thống theo thời gian thực và bằng chứng định lượng rằng phản ứng đó có ích. Chỉ giữ các capability thực sự được hiện thực; các khả năng chưa làm phải được ghi là planned.
+
+\subsection{High-Impact Demonstration Design}
+
+Một demo chất lượng cao phải trả lời ba câu hỏi theo đúng thứ tự: \emph{baseline yếu ở đâu?}, \emph{cơ chế mới thay đổi điều gì?}, và \emph{lợi ích có đáng với chi phí/trade-off không?} Vì vậy, màn hình demo nên chia thành ba vùng đồng bộ:
+\begin{itemize}[leftmargin=1.8em]
+    \item \textbf{Network canvas:} topology tương tác, link health, node state, đường đi đang được chọn và animation của flow. Đây là vùng trả lời ``điều gì đang xảy ra?''.
+    \item \textbf{Decision timeline:} một dòng thời gian có timestamp cho workload/fault, detection, decision, action và recovery. Đây là vùng trả lời ``hệ thống đã làm gì và khi nào?''.
+    \item \textbf{Evidence panel:} biểu đồ live và thẻ before/after cho latency, throughput, loss, recovery time và overhead. Đây là vùng trả lời ``quyết định đó có hiệu quả không?''.
+\end{itemize}
+
+Không dùng animation như bằng chứng. Mỗi hiệu ứng trên network canvas phải có event ID hoặc log tương ứng trên timeline và một metric/trace đối chiếu trong evidence panel.
+\subsectioncontract{A screen/layout specification naming every panel, the exact data it consumes, refresh timing and the scenario in which it is shown.}{Screenshot/video frame plus source of every visualized value; timestamps must agree across canvas, timeline and metric panel.}{A beautiful dashboard with values that cannot be traced to the experiment, or a demo whose only proof is animation.}
+
+\subsection{Demonstration Storyboard}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\textwidth}{@{}p{0.12\textwidth}p{0.24\textwidth}p{0.29\textwidth}X@{}}
+\toprule
+Scene & Narrative goal & Live action & Insight the audience should retain \\
+\midrule
+0. Baseline pain & Establish a credible problem, not a straw man. & Run the same workload on the baseline and reveal its bottleneck/slow recovery/unsafe policy outcome. & The old approach fails at a named condition, with a visible metric cost. \\
+1. Normal intelligence & Explain the new system before stressing it. & Show topology discovery/telemetry, flow classification and the decision inputs under normal operation. & The proposed system has an observable, explainable view of the network. \\
+2. Controlled challenge & Make one failure or overload event unmistakable. & Inject a single timestamped fault or workload spike; freeze the key metric at the degradation point. & Cause and effect are attributable; the viewer can see exactly what breaks. \\
+3. Adaptive response & Show the project\'s distinctive capability. & Reveal detection, policy/algorithm decision and mitigation such as reroute, prioritisation, rate adaptation or blocking. & The new mechanism acts for a reason, rather than merely changing a chart. \\
+4. Counterfactual comparison & Prove that the action mattered. & Replay the identical scenario with baseline versus proposed system in side-by-side or synchronized views. & Improvement and trade-off are visible under identical conditions. \\
+5. Scale and resilience & Show that the result is not a one-off. & Increase load/node count or repeat several faults; summarize repeated runs. & The system remains within stated limits or its boundary is honestly identified. \\
+6. Closing scorecard & End on evidence, not applause. & Show one compact scorecard with targets, measured values, baseline delta and limitations. & The project is credible, reproducible and ready for evaluation. \\
+\bottomrule
+\end{tabularx}
+\caption{Recommended live-demo storyboard for a high-quality network project}
+\label{tab:demo-storyboard}
+\end{table}
+
+\todoq{Choose a single signature mechanism for Scene 3. Describe it in one precise sentence, for example: ``when a link has sustained loss above X\%, the controller selects path B within Y ms while preserving priority flow Z''. Use real thresholds and actions only.}
+\subsectioncontract{A fixed 5--10 minute script containing pre-state, operator action, expected screen change, metric target and fallback/restart procedure for every scene.}{Versioned scenario file, workload seed and fault schedule; presenter can rerun Scene 2--5 without manual hidden changes.}{Ad-lib demo steps, changing topology between baseline and proposed run, or claiming recovery without a timestamped pre/post comparison.}
+
+\subsection{Demonstration Story: Observe, Stress, Recover, Verify}
+
+Demo nên đi theo một câu chuyện gồm bốn hồi:
+\begin{enumerate}[leftmargin=1.8em]
+    \item \textbf{Observe.} Hiển thị topology, các endpoint, đường đi của traffic và baseline health/telemetry khi mạng bình thường.
+    \item \textbf{Stress.} Tăng dần workload hoặc số flow để chỉ ra giới hạn của baseline và làm rõ metric nào bắt đầu suy giảm.
+    \item \textbf{Recover.} Chủ động inject một sự cố có kiểm soát (link degradation, packet loss, node failure, congestion hoặc policy violation); hiển thị detection, decision và action của hệ thống trên một timeline.
+    \item \textbf{Verify.} So sánh before/after và baseline/proposed system bằng số liệu, log và trace; kết luận recovery có thực sự cải thiện service hay không.
+\end{enumerate}
+
+\todoq{Chọn 3--4 capability thật sự có trong project để kể câu chuyện này. Nếu project không có controller/recovery/security thì bỏ scenario tương ứng, không claim là có.}
+\subsectioncontract{At least one normal path, one scale/stress path, one controlled failure path and one before/after verdict. Each has a named hypothesis.}{For every hypothesis: experiment ID, input configuration, expected direction of change, actual metric and retained trace/log.}{Running a collection of unrelated demos that cannot answer one shared project question.}
+
+\subsection{Showcase Scenarios}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}p{0.16\textwidth}p{0.25\textwidth}p{0.27\textwidth}X@{}}
+\toprule
+Scenario & Trigger & What the audience sees & Evidence to retain \\
+\midrule
+Normal operation & Start a representative workload. & Live topology, active flows, path/route and real-time health metrics. & Baseline latency, throughput, loss and resource use. \\
+Scale or congestion & Increase clients, flows, bitrate or request rate in controlled steps. & Where bottlenecks appear; whether the system keeps priority traffic usable. & Load curve; p50/p95 latency; throughput; loss/jitter; saturation point. \\
+Fault detection and recovery & Disable/degrade one link or node, or introduce loss/delay. & Detection alert, affected service/flow, mitigation or reroute, and recovery timeline. & Detection time, recovery time, packets affected and post-recovery quality. \\
+Policy or security response & \todoq{Use only if implemented: submit unauthorized traffic, policy breach, anomaly or attack-like workload.} & Decision/audit trail and the safe effect on legitimate traffic. & Block/detection rate, false positives, policy-decision latency and audit log. \\
+\bottomrule
+\end{tabularx}
+\caption{Demonstration scenarios and their required evidence}
+\label{tab:demo-scenarios}
+\end{table}
+\subsectioncontract{A scenario matrix with only runnable scenarios; each row identifies one injected variable and all metrics to observe.}{Exact command/configuration for traffic and fault injection, plus an artifact location for the result.}{Multiple variables changed at once, causing an impossible causal interpretation.}
+
+\subsection{Showcase Acceptance Protocol}
+
+This subsection is a non-negotiable runbook. A showcase run is \textbf{invalid} unless the baseline and proposed-system executions use the same immutable experiment manifest: topology, software versions, traffic profile, random seed, warm-up, duration, fault schedule and metric collection configuration. The demonstrator may change only the \emph{treatment}: baseline implementation versus proposed implementation.
+
+\subsubsection{Pre-demo gate}
+
+Before a live presentation, prepare one manifest for each experiment ID. The manifest must be reviewed on screen or in the appendix before execution.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}p{0.20\textwidth}p{0.35\textwidth}X@{}}
+\toprule
+Gate item & Mandatory content & Run is rejected when \\
+\midrule
+Experiment identity & Experiment ID, Git commit/image hash, operator, date/time, random seed and scenario ID. & The implementation or seed cannot be recovered. \\
+Topology lock & Node/link inventory, IP/port map, bandwidth, delay, queue policy and route/policy configuration. & Baseline and proposed topology differ without an explicitly justified treatment reason. \\
+Workload lock & Generator version, source/destination pairs, protocol, payload size, rate/concurrency, warm-up and run duration. & Workload differs between comparison runs or is changed during the run. \\
+Fault lock & One injected fault variable, exact injection timestamp/duration/command and reset command. & More than one causal variable changes, or the fault cannot be replayed. \\
+Measurement lock & Metric definitions, collection points, clock source, sampling interval and output directory. & A reported metric has no raw source, timestamp or unit. \\
+\bottomrule
+\end{tabularx}
+\caption{Mandatory pre-demo gate}
+\label{tab:pre-demo-gate}
+\end{table}
+
+\todoq{Create a versioned \texttt{experiments/manifest/<experiment-id>.yaml} (or equivalent) for every showcased run. Put the actual path and one example manifest in the appendix.}
+
+\subsubsection{Mandatory old-versus-new comparison}
+
+Every important claim must be demonstrated twice:
+\begin{enumerate}[leftmargin=1.8em]
+    \item \textbf{Baseline B0 (the old way):} static/default/manual behaviour or the previous implementation. It must be a credible implementation of the existing approach, not an intentionally weakened straw man.
+    \item \textbf{Proposed P1 (the new way):} enable exactly the new mechanism under evaluation; all other manifest values remain unchanged.
+    \item \textbf{Verdict:} show B0 and P1 on the same time axis, then publish a table containing absolute values, relative delta, target and limitation.
+\end{enumerate}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}p{0.18\textwidth}p{0.27\textwidth}p{0.25\textwidth}X@{}}
+\toprule
+Claim family & Baseline B0 must show & Proposed P1 must show & Mandatory verdict \\
+\midrule
+Service quality & Quality degradation under the declared load/fault. & Same service under identical conditions. & p50/p95 latency, throughput/goodput, loss/jitter and success rate, each with unit and delta. \\
+Resilience & Detection/recovery absent, slow or manual under the declared fault. & Detection and mitigation with one visible decision path. & Detection delay, recovery/convergence time, impact window and packets/requests affected. \\
+Scalability & The saturation or degradation curve while one scale variable increases. & The same curve with the proposed mechanism. & Capacity boundary, resource/control overhead and quality at the target load. \\
+Policy/security (only if implemented) & Failure to enforce or limited visibility under the declared event. & Enforced decision with legitimate traffic preserved. & Detection/block rate, false-positive impact, decision latency and audit evidence. \\
+\bottomrule
+\end{tabularx}
+\caption{Minimum evidence for an old-versus-new showcase}
+\label{tab:old-new-showcase}
+\end{table}
+
+\todoq{Name B0 and P1 precisely. State the single mechanism enabled in P1, why B0 is fair, and which metric is expected to improve. A comparison is invalid if B0/P1 differ in more than the treatment.}
+
+\subsubsection{Required scenario matrix and numerical outputs}
+
+The final demo must include all first three scenarios below. The fourth is mandatory only when the project claims a policy/security capability. For each row, execute at least \todoq{[CẦN ĐIỀN: N, minimum 5]} independent repetitions after one warm-up run, and report median plus p95 or range.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}p{0.11\textwidth}p{0.19\textwidth}p{0.20\textwidth}p{0.24\textwidth}X@{}}
+\toprule
+ID & Fixed conditions & Single injected variable & Required numerical output & Acceptance decision \\
+\midrule
+S0: Normal & Declared topology, steady representative workload, no injected fault. & None; establish reference only. & p50/p95 latency; throughput/goodput; loss/jitter; CPU/memory; control overhead. & P1 may not regress more than \todoq{[CẦN ĐIỀN: X\%]} on any critical metric versus B0. \\
+S1: Load ramp & Same topology; step workload through at least \todoq{[CẦN ĐIỀN: 4]} levels. & Traffic rate, concurrent flows or node count only. & Quality-versus-load curve; saturation point; p95; resource/control overhead. & P1 sustains target service level at \todoq{[CẦN ĐIỀN: target load]} or improves B0 by \todoq{[CẦN ĐIỀN: X\%]}. \\
+S2: Fault recovery & Same workload at steady state; inject exactly one documented fault. & One link/node degradation, loss, delay or outage with fixed start/duration. & Detection time; decision time; recovery time; impact window; affected packets/requests; post-recovery p95. & P1 reaches the declared safe state within \todoq{[CẦN ĐIỀN: Y ms/s]} and preserves \todoq{[CẦN ĐIỀN: priority service target]}. \\
+S3: Policy/security & Same legitimate workload plus one declared invalid/anomalous event. & One unauthorized flow, rule violation or anomaly type only. & Detection/block rate; false positives; decision latency; legitimate-flow quality; audit completeness. & P1 blocks/detects the event within \todoq{[CẦN ĐIỀN: Y ms/s]} without violating \todoq{[CẦN ĐIỀN: legitimate-service target]}. \\
+\bottomrule
+\end{tabularx}
+\caption{Scenario matrix with mandatory numerical outputs and acceptance decisions}
+\label{tab:showcase-acceptance-matrix}
+\end{table}
+
+\subsubsection{Live operator script}
+
+The presenter must be able to execute the showcase without hidden manual repairs. The appendix must provide a command-level runbook in this order:
+\begin{enumerate}[leftmargin=1.8em]
+    \item Reset environment and verify clean state; print experiment ID and manifest checksum.
+    \item Start B0, wait for the fixed warm-up, start collector and workload; export B0 artifacts.
+    \item Reset to the same clean state; start P1 with the same manifest; export P1 artifacts.
+    \item For S1--S3, issue the published traffic/fault command at the published timestamp; do not edit configuration during collection.
+    \item Run the analysis script that produces every displayed chart/table directly from exported raw data.
+    \item Publish a scorecard with Pass/Fail per scenario and link it to raw artifacts.
+\end{enumerate}
+
+\subsectioncontract{A copy-pasteable runbook with expected console/output checkpoints, reset/rollback command and maximum allowed human intervention.}{Shell/script paths, manifest checksum, raw artifact directory, generated chart path and a screen recording of one full clean run.}{A live demo that requires editing code/configuration mid-run, manually choosing favourable measurements, or restarting until a good outcome appears.}
+
+\subsubsection{Artifact package required after every run}
+
+For each experiment ID, retain: \texttt{manifest.yaml}, environment/version record, B0/P1 raw telemetry, traffic/fault logs, decision/audit logs, synchronized timeline, analysis script, generated figures, scorecard and a short readme explaining failures. The result is not considered reproducible until a second team member can regenerate the scorecard from that package.
+
+\subsection{Experimental Architecture}
+
+The demonstration environment should separate workload generation, the network under test, the proposed system, observability and fault injection. This makes the result reproducible and prevents a dashboard-only demo.
+
+\begin{enumerate}[leftmargin=1.8em]
+    \item \textbf{Traffic plane:} clients and servers generate reproducible flows with controlled size, rate, protocol and duration.
+    \item \textbf{Network under test:} a documented physical or virtual topology carries those flows, with explicit bandwidth, delay and queue settings.
+    \item \textbf{Project plane:} the application/controller/algorithm under evaluation receives the same inputs and produces its intended action or output.
+    \item \textbf{Observability plane:} collectors timestamp events and retain flow statistics, resource metrics, decisions and logs in one synchronized timeline.
+    \item \textbf{Fault-injection plane:} a separate controlled mechanism introduces one fault at a time, so cause and effect are attributable.
+\end{enumerate}
+
+\todoq{Specify actual tools and versions: e.g., physical hosts, Docker, Mininet, GNS3, ns-3, Wireshark, iperf3, tc/netem, Prometheus/Grafana, custom scripts. State exact topology, node count, links, bandwidth, delay, workload and random seed.}
+\subsectioncontract{A reproducible topology/deployment figure and environment table: hardware/VM specs, OS, tools+versions, image/commit, node/link parameters, clock/timestamp strategy and reset procedure.}{Compose/Mininet/GNS3/ns-3 files or equivalent, topology config, dependency lockfile and one documented run command.}{``Tested locally'' without machine/network parameters, or a diagram that cannot be recreated from supplied configuration.}
+
+\subsection{Measurement Protocol and Success Criteria}
+
+Every scenario should be repeated under identical conditions and compared against a named baseline (for example, static routing, an unmanaged network, an earlier implementation or a simple policy). Report both central tendency and tail behaviour; a single successful run is not sufficient evidence.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\textwidth}{@{}p{0.25\textwidth}p{0.33\textwidth}X@{}}
+\toprule
+Question to answer & Measurement & What demonstrates project value \\
+\midrule
+Does the system preserve service quality? & Throughput, goodput, p50/p95 latency, jitter, packet loss and request success rate. & The proposed system meets a stated target or improves the baseline under the same workload. \\
+Does it react quickly and correctly? & Detection delay, decision time, recovery/convergence time, action success rate and affected packets/requests. & The timeline shows a bounded and repeatable response with no unsafe side effect. \\
+Does it scale? & Metrics above while increasing nodes, flows, traffic rate or data size; CPU, memory and control overhead. & Quality degrades more slowly than the baseline or remains within the acceptance threshold. \\
+Is the result trustworthy? & Repetitions, mean/median, p95, range or confidence interval; raw logs and configuration snapshots. & Another person can rerun the experiment and reach the same qualitative conclusion. \\
+\bottomrule
+\end{tabularx}
+\caption{Evaluation questions, measurements and evidence of value}
+\label{tab:evaluation-metrics}
+\end{table}
+\subsectioncontract{For every metric, specify collection point, sampling frequency, warm-up, run duration, repetitions, aggregation and handling of failed/incomplete runs. Pre-register the acceptance threshold before viewing results.}{Raw data file/schema, analysis script and a manifest mapping each plotted value to experiment IDs.}{Selecting the best run, discarding failures silently, comparing runs with different duration/workload, or deciding the target after seeing results.}
+
+\subsection{What Makes the Demonstration Memorable}
+
+The showpiece is the synchronized before/after comparison, not animation. Use the same seeded workload and the same fault time for the baseline and proposed-system runs. A strong final slide/table should show: the condition tested, baseline value, proposed value, absolute/relative delta, acceptance target, and an honest limitation. This turns a visually attractive sequence into a defensible experimental claim.
+
+To make the demo engaging without sacrificing rigor, give the audience one visible ``mission'' (keep a priority service alive, restore a broken path, contain an anomaly, or keep latency below a threshold). Make the mission status, timer and service-level target visible throughout the scenario. The fault is then a narrative event; the scorecard is the proof of whether the mission succeeded.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\textwidth}{@{}p{0.24\textwidth}p{0.31\textwidth}X@{}}
+\toprule
+Showcase element & What it demonstrates & Required proof \\
+\midrule
+Live topology and flow path & The system understands or controls concrete network state. & Topology/config snapshot plus timestamped flow/path evidence. \\
+Fault or overload injection & The project is tested beyond the happy path. & Reproducible injection command/configuration and event timestamp. \\
+Decision explanation & The response is attributable to an implemented rule, model or protocol. & Input signal, decision log, chosen action and rejected/alternative option where available. \\
+Side-by-side baseline comparison & The claimed benefit is not an anecdote. & Same topology, workload, seed and fault schedule for both runs. \\
+Service-level scorecard & The project has a measurable acceptance standard. & Targets, repetitions, p50/p95 or range, and explicit limitation/failure boundary. \\
+\bottomrule
+\end{tabularx}
+\caption{Elements that make a demonstration persuasive rather than merely visual}
+\label{tab:showcase-evidence}
+\end{table}
+
+\todoq{Choose the one ``wow'' moment that this project can genuinely support: instant reroute after a link failure, graceful service under congestion, real-time anomaly blocking, multi-node coordination, or an explainable live path/flow decision. Name the exact screenshot, log and chart that will prove it.}
+\subsectioncontract{One signature capability that is technically distinctive, visually legible in under 30 seconds, and backed by a metric comparison. It must also expose its trade-off.}{A before/after screenshot, synchronized event log, one result chart and one sentence describing a limitation.}{Calling a feature ``AI/intelligent/real-time'' without a visible decision rule, response bound or measurement.}
+
+\section{Results and Evaluation}
+\subsection{Functional Validation}
+\todoq{FR nào pass/fail? Minh chứng bằng test case, log, screenshot hay video demo nào?}
+\subsectioncontract{Traceability matrix FR $\rightarrow$ test/scenario $\rightarrow$ observed output $\rightarrow$ status. Report every failure and whether it is fixed, deferred or out of scope.}{Executable test result, timestamped log/trace or reproducible demo capture for every Pass; a defect record for every Fail.}{A green checklist without test inputs/expected outputs, or screenshots that do not prove the claimed behavior.}
+
+\subsection{Quantitative Results}
+\todoq{Bảng/biểu đồ nào trả lời từng metric? Kết quả thay đổi thế nào khi tăng số node, traffic, dữ liệu hoặc lỗi mạng? Có mean, p95, độ biến thiên/khoảng tin cậy không?}
+\subsectioncontract{Each figure/table answers one pre-stated question, labels units/sample size/baseline and explains the observed trend in prose. Separate result from interpretation.}{Raw data, analysis code, experiment IDs and enough repetitions to report variability; retain outliers unless exclusion is pre-specified.}{Unlabelled charts, cherry-picked peak values, screenshots of a dashboard as quantitative evidence, or causal claims from correlation alone.}
+
+\subsection{Comparison Against Baselines}
+\todoq{Giải pháp hơn/kém baseline bao nhiêu, trong điều kiện nào và trade-off là gì?}
+\subsectioncontract{A fair comparison table including configuration parity, workload, metrics, absolute values, relative delta and adverse trade-off.}{Same topology/tool versions/workload seed/fault schedule, or an explicit explanation of unavoidable difference.}{Comparing to an undocumented baseline, changing several factors simultaneously, or reporting only the metric on which the proposal wins.}
+
+\section{Discussion}
+\todoq{Điều gì giải thích các kết quả? Trường hợp nào hệ thống hoạt động kém, chưa hỗ trợ hoặc chưa được kiểm chứng? Rủi ro khi áp dụng thực tế và giới hạn về tính khái quát là gì?}
+\subsectioncontract{Interpret results against the design hypothesis, name observed failure boundaries and distinguish implementation limitation, experimental limitation and external-validity limitation.}{Forward references to concrete results, failed runs or missing experiments; no new experiment result may appear first here.}{Repeating Section~7, dismissing negative results, or presenting speculation as measured fact.}
+
+\section{Conclusion and Future Work}
+\todoq{Tóm tắt vấn đề, giải pháp và bằng chứng mạnh nhất; không nêu claim mới. Dự án đã trả lời câu hỏi ban đầu tới đâu và ba hướng phát triển tiếp theo là gì?}
+\subsectioncontract{A short answer to the original problem statement, limited to supported results; 2--3 future experiments/features with measurable success criteria.}{Every conclusion points back to a result/requirement; future work names what would be measured next.}{A sales pitch, a list of unsupported achievements, or vague future work such as ``improve performance''.}
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\todoq{Thêm các paper, RFC, documentation và tài liệu tool đã trích dẫn theo một chuẩn thống nhất.}
+\subsectioncontract{One consistent citation style; cite RFCs, external theory, datasets, tools and claims that are not derived by the project.}{Bibliography source file and resolved DOI/URL/RFC identifiers where applicable.}{A references dump never cited in text, unverifiable links, or citations that do not support the adjacent claim.}
+
+\appendix
+\section{Supplementary Material}
+\todoq{Đặt topology chi tiết, cấu hình, message/API format, test cases, log rút gọn, hướng dẫn chạy và liên kết video demo ở đây.}
+\subsectioncontract{Appendix material sufficient to rerun, inspect or audit the main claims without cluttering the narrative.}{Versioned configs, command sequence, checksum/commit, test data provenance and artifact index.}{Moving essential method details to an unavailable appendix or pasting huge raw logs without a locator/explanation.}
+\end{document}
+

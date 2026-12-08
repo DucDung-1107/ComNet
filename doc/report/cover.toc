@@ -1,0 +1,38 @@
+\contentsline {section}{\numberline {1}Introduction}{1}{section.2}%
+\contentsline {subsection}{\numberline {1.1}Motivation and Context}{1}{subsection.3}%
+\contentsline {subsection}{\numberline {1.2}Problem Statement}{1}{subsection.4}%
+\contentsline {subsection}{\numberline {1.3}Contributions and Report Organization}{1}{subsection.5}%
+\contentsline {section}{\numberline {2}Background and Preliminaries}{2}{section.6}%
+\contentsline {subsection}{\numberline {2.1}Networking Concepts and Protocols}{2}{subsection.7}%
+\contentsline {subsection}{\numberline {2.2}Metrics and Baselines}{2}{subsection.8}%
+\contentsline {subsection}{\numberline {2.3}Related Approaches}{2}{subsection.9}%
+\contentsline {section}{\numberline {3}Problem Setup and Requirements}{3}{section.10}%
+\contentsline {subsection}{\numberline {3.1}Scope, Actors and Use Cases}{3}{subsection.11}%
+\contentsline {subsection}{\numberline {3.2}Functional Requirements}{3}{subsection.12}%
+\contentsline {subsection}{\numberline {3.3}Non-functional Requirements}{3}{subsection.13}%
+\contentsline {section}{\numberline {4}Proposed System and Design}{4}{section.14}%
+\contentsline {subsection}{\numberline {4.1}System Overview}{4}{subsection.15}%
+\contentsline {subsection}{\numberline {4.2}Component Design}{4}{subsection.16}%
+\contentsline {subsection}{\numberline {4.3}Reliability and Security Design}{4}{subsection.17}%
+\contentsline {section}{\numberline {5}System Demonstration and Evaluation Methodology}{5}{section.18}%
+\contentsline {subsection}{\numberline {5.1}High-Impact Demonstration Design}{5}{subsection.19}%
+\contentsline {subsection}{\numberline {5.2}Demonstration Storyboard}{6}{subsection.20}%
+\contentsline {subsection}{\numberline {5.3}Demonstration Story: Observe, Stress, Recover, Verify}{7}{subsection.22}%
+\contentsline {subsection}{\numberline {5.4}Showcase Scenarios}{8}{subsection.27}%
+\contentsline {subsection}{\numberline {5.5}Showcase Acceptance Protocol}{8}{subsection.29}%
+\contentsline {subsubsection}{\numberline {5.5.1}Pre-demo gate}{8}{subsubsection.30}%
+\contentsline {subsubsection}{\numberline {5.5.2}Mandatory old-versus-new comparison}{9}{subsubsection.32}%
+\contentsline {subsubsection}{\numberline {5.5.3}Required scenario matrix and numerical outputs}{10}{subsubsection.37}%
+\contentsline {subsubsection}{\numberline {5.5.4}Live operator script}{11}{subsubsection.39}%
+\contentsline {subsubsection}{\numberline {5.5.5}Artifact package required after every run}{12}{subsubsection.46}%
+\contentsline {subsection}{\numberline {5.6}Experimental Architecture}{12}{subsection.47}%
+\contentsline {subsection}{\numberline {5.7}Measurement Protocol and Success Criteria}{13}{subsection.53}%
+\contentsline {subsection}{\numberline {5.8}What Makes the Demonstration Memorable}{13}{subsection.55}%
+\contentsline {section}{\numberline {6}Results and Evaluation}{14}{section.57}%
+\contentsline {subsection}{\numberline {6.1}Functional Validation}{14}{subsection.58}%
+\contentsline {subsection}{\numberline {6.2}Quantitative Results}{15}{subsection.59}%
+\contentsline {subsection}{\numberline {6.3}Comparison Against Baselines}{15}{subsection.60}%
+\contentsline {section}{\numberline {7}Discussion}{15}{section.61}%
+\contentsline {section}{\numberline {8}Conclusion and Future Work}{16}{section.62}%
+\contentsline {section}{References}{16}{section*.63}%
+\contentsline {section}{\numberline {A}Supplementary Material}{16}{appendix.64}%
