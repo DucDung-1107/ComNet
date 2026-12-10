@@ -1,9 +1,9 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.10.25)  9 DEC 2026 00:51
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.10.25)  10 DEC 2026 15:58
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
-**D:/ComNetProject/doc/report/cover.tex
-(D:/ComNetProject/doc/report/cover.tex
+**./cover.tex
+(cover.tex
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
 (C:\Program Files\MiKTeX\tex/latex/base\article.cls
@@ -1348,7 +1348,7 @@ Package hyperref Info: Link coloring ON on input line 163.
 \openout4 = `cover.out'.
 
 Package hyperref Info: Option `pageanchor' set `false' on input line 175.
-<figure/HUST.png, id=194, 533.995pt x 307.1475pt>
+<figure/HUST.png, id=174, 533.995pt x 307.1475pt>
 File: figure/HUST.png Graphic file (type png)
 <use figure/HUST.png>
 Package pdftex.def Info: figure/HUST.png  used on input line 273.
@@ -1370,7 +1370,7 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 (C:\Users\Admin\AppData\Roaming\MiKTeX\tex/latex/microtype\mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
-<figure/soict.png, id=196, 448.67625pt x 448.67625pt>
+<figure/soict.png, id=176, 448.67625pt x 448.67625pt>
 File: figure/soict.png Graphic file (type png)
 <use figure/soict.png>
 Package pdftex.def Info: figure/soict.png  used on input line 282.
@@ -1380,60 +1380,70 @@ Package pdftex.def Info: figure/soict.png  used on input line 282.
 {C:/Users/Admin/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map} <./figure/HUS
 T.png> <./figure/soict.png>]
 Package hyperref Info: Option `pageanchor' set `true' on input line 343.
- (cover.toc [1
-
-])
+ (cover.toc)
 \tf@toc=\write5
 \openout5 = `cover.toc'.
 
- [2] [1
+ [1
 
-] [2] [3] [4] [5] [6] [7] [8]
-LaTeX Font Info:    Trying to load font information for T5+cmtt on input line 5
-16.
+] [1
+
+]
+LaTeX Font Info:    Trying to load font information for T5+cmtt on input line 3
+79.
 
 (C:\Program Files\MiKTeX\tex/latex/vntex\t5cmtt.fd
 File: t5cmtt.fd 1999/05/25 v2.5h Standard LaTeX font definitions
-)
-LaTeX Font Info:    Font shape `T5/cmtt/bx/n' in size <12> not available
-(Font)              Font shape `T5/cmtt/m/n' tried instead on input line 516.
- [9] [10] [11] [12] [13]
-[14] [15] [16] (cover.aux)
+) [2] [3] [4] [5] [6]
+[7]
+<figure/background-quic-migration.jpg, id=320, 552.0625pt x 368.37625pt>
+File: figure/background-quic-migration.jpg Graphic file (type jpg)
+<use figure/background-quic-migration.jpg>
+Package pdftex.def Info: figure/background-quic-migration.jpg  used on input li
+ne 532.
+(pdftex.def)             Requested size: 367.60695pt x 245.30438pt.
+ [8] [9 <./figure/background-quic-migration.jpg>] [10] [11] [12] [13]
+[14] [15] [16] [17] [18] [19] [20] (cover.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
 Package rerunfilecheck Info: File `cover.out' has not changed.
-(rerunfilecheck)             Checksum: 26389C9305F85BCFC0B71B98D27BA027;7338.
+(rerunfilecheck)             Checksum: 4B586C55316BACF2ED15518A429E45DF;6926.
  ) 
 Here is how much of TeX's memory you used:
- 35708 strings out of 467871
- 704913 string characters out of 5428442
- 1185990 words of memory out of 5000000
- 63895 multiletter control sequences out of 15000+600000
- 651659 words of font info for 86 fonts, out of 8000000 for 9000
+ 35772 strings out of 467871
+ 706265 string characters out of 5428442
+ 1195441 words of memory out of 5000000
+ 63955 multiletter control sequences out of 15000+600000
+ 651580 words of font info for 87 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 86i,12n,104p,1030b,988s stack positions out of 10000i,1000n,20000p,200000b,200000s
- <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/vntex/vnr/dpi600\vnbx8.
-pk> <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/vntex/vnr/dpi600\vnr8.
-pk> <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/vntex/vnr/dpi600\vntt1
-2.pk> <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\t
-crm1200.pk> <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/vntex/vnr/dpi6
-00\vnti12.pk> <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/vntex/vnr/dp
-i864\vnbx12.pk> <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/vntex/vnr/
-dpi720\vnbx12.pk> <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/vntex/vn
-r/dpi657\vnr10.pk> <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/vntex/v
-nr/dpi657\vnbx10.pk> <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/vntex
-/vnr/dpi600\vnr12.pk> <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/vnte
-x/vnr/dpi600\vnbx12.pk> <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/vn
-tex/vnr/dpi950\vnbx12.pk> <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/
-vntex/vnr/dpi1150\vnbx12.pk> <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfo
-ur/vntex/vnr/dpi800\vnbx12.pk><C:/Program Files/MiKTeX/fonts/type1/public/amsfo
-nts/cm/cmsy10.pfb>
-Output written on D:\ComNetProject\doc\report\cover.pdf (19 pages, 438217 bytes
-).
+ 86i,12n,104p,1004b,777s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/vntex/vnr/dpi657\vntt10
+.pk> <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/vntex/vnr/dpi600\vnti
+12.pk> <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/vntex/vnr/dpi600\vn
+r8.pk> <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\
+tcrm1200.pk> <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/vntex/vnr/dpi
+600\vntt12.pk> <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/vntex/vnr/d
+pi864\vnbx12.pk> <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/vntex/vnr
+/dpi720\vnbx12.pk> <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/vntex/v
+nr/dpi657\vnr10.pk> <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/vntex/
+vnr/dpi657\vnbx10.pk> <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/vnte
+x/vnr/dpi600\vnr12.pk> <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/vnt
+ex/vnr/dpi600\vnbx12.pk> <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour/v
+ntex/vnr/dpi950\vnbx12.pk> <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljfour
+/vntex/vnr/dpi1150\vnbx12.pk> <C:\Users\Admin\AppData\Local\MiKTeX\fonts/pk/ljf
+our/vntex/vnr/dpi800\vnbx12.pk><C:/Program Files/MiKTeX/fonts/type1/public/amsf
+onts/cm/cmbx12.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmex
+10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/P
+rogram Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/Program Files
+/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Program Files/MiKTeX/fonts
+/type1/public/amsfonts/cm/cmr10.pfb><C:/Program Files/MiKTeX/fonts/type1/public
+/amsfonts/cm/cmr12.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/
+cmr8.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb>
+Output written on cover.pdf (22 pages, 522981 bytes).
 PDF statistics:
- 1185 PDF objects out of 1200 (max. 8388607)
- 83 named destinations out of 1000 (max. 500000)
- 477 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1134 PDF objects out of 1200 (max. 8388607)
+ 87 named destinations out of 1000 (max. 500000)
+ 442 words of extra memory for PDF output out of 10000 (max. 10000000)
 

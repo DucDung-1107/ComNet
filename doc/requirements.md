@@ -1,6 +1,6 @@
 <h1 align="center">PROJECT REPORT OUTLINE</h1>
 
-<p align="center"><span style="color:#d00000"><strong>[CẦN THAY: TÊN ĐỀ TÀI / HỆ THỐNG]</strong></span></p>
+<p align="center"><strong>NetRescue: Adaptive Network Routing and Service Recovery System</strong></p>
 
 > Đây là khung mục lục và dàn ý viết báo cáo. Mọi nội dung màu đỏ là câu hỏi hoặc placeholder bắt buộc phải thay bằng thông tin đúng của dự án; không giữ nguyên chúng trong bản nộp.
 

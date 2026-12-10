@@ -297,7 +297,7 @@
 
 {\fontsize{19}{23}\selectfont
  \color{VinBlue}
- \textbf{TOPIC TO BE TAKEN FROM REQUIREMENTS.MD}\\[0.04cm]
+ \textbf{NetRescue: Adaptive Network Routing and Service Recovery System}\\[0.04cm]
 }
 
 \vspace{0.5cm}
@@ -359,320 +359,409 @@
 \end{abstract}
 
 \section{Introduction}
-\subsection{Motivation and Context}
-\todoq{Vì sao bài toán này quan trọng trong bối cảnh mạng máy tính? Ai gặp vấn đề này và giới hạn của các giải pháp hiện tại là gì?}
-\subsectioncontract{Một vấn đề vận hành cụ thể, stakeholder bị ảnh hưởng, hậu quả định lượng/quan sát được và phạm vi mạng áp dụng.}{Ít nhất một nguồn, standard/RFC, log quan sát hoặc workload minh họa; tách rõ fact tham chiếu với giả định dự án.}{Mở đầu chỉ định nghĩa mạng máy tính hoặc nói công nghệ ``quan trọng'' mà không có failure mode cụ thể.}
+\subsection{Motivation and Problem Statement}
+Web services depend on timely, reliable, and secure communication across networks with varying latency, bandwidth, and packet loss. Delays in delivering page resources can affect user interactions and the responsiveness of online services. Transport protocols consequently play an important role in the performance experienced by users.
 
-\subsection{Problem Statement}
-\todoq{Đầu vào, đầu ra, các ràng buộc và tiêu chí thành công của hệ thống là gì? Hệ thống không giải quyết những gì?}
-\subsectioncontract{Một phát biểu có thể kiểm thử: input, output, actor, topology/scope, constraints, objective và explicit non-goals.}{Một bảng hoặc figure ánh xạ input $\rightarrow$ processing $\rightarrow$ output; acceptance target tham chiếu Section~7.}{Bài toán không xác định được dữ liệu vào/ra, hoặc scope mở vô hạn như ``tối ưu toàn bộ mạng''.}
+The cost of delay is visible in a Google Search experiment. Google deliberately added server-side delay to search-result delivery and observed that an extra 100--400 ms reduced searches per user by 0.2--0.6\%, averaged over four or six weeks. With 400 ms of added delay, the reduction grew from 0.44\% in the first three weeks to 0.76\% in the following three weeks \href{https://research.google/blog/speed-matters/}{(Brutlag, 2009)}. These findings link slower server-side delivery to reduced user engagement and motivate attention to latency throughout the delivery path.
 
-\subsection{Contributions and Report Organization}
-\todoq{Liệt kê 2--4 đóng góp kiểm chứng được; phân biệt rõ nội dung được thiết kế, được hiện thực và được đo lường. Tóm tắt cấu trúc các phần còn lại.}
-\subsectioncontract{2--4 contribution dạng động từ + artifact + evidence, ví dụ ``implemented X and evaluated it under Y''.}{Mỗi contribution phải có forward reference tới section, figure, table, repository path hoặc result tương ứng.}{Gọi một UI, một diagram hoặc một ý tưởng chưa chạy là contribution/achievement.}
+The number of resources involved in loading a page makes transport behavior relevant to web performance. In a 2024 web crawl, the median number of requests per mobile page was 66; the corresponding medians by resource type were 22 JavaScript files, 16 images, and 8 CSS files \href{https://almanac.httparchive.org/en/2024/page-weight}{(HTTP Archive, 2024, Figure 16.1)}. These requests can span multiple origins and connections, making connection establishment and concurrent resource delivery relevant to page retrieval.
+
+The Transmission Control Protocol (TCP) and Transport Layer Security (TLS) provide a foundation for secure web delivery. TCP supplies reliable, ordered byte-stream delivery and congestion control, while TLS provides authentication, confidentiality, and integrity. HTTP/2 multiplexes requests and responses over a TCP connection \href{https://www.rfc-editor.org/rfc/rfc9113.html}{(RFC 9113, 2022)}. Its performance is consequently affected by connection establishment and by TCP's ordered delivery under packet loss.
+
+Connection establishment introduces an initial latency cost. For a fresh connection using conventional TCP and TLS 1.3, TCP establishment generally takes one round-trip time (RTT), followed by approximately one RTT for the TLS handshake before the client sends a normal encrypted HTTP request. QUIC combines transport and TLS establishment, enabling the client to send application data after one RTT in a full handshake. Eligible resumed QUIC connections can send early data using 0-RTT; acceptance depends on server policy and early data requires replay protections \href{https://www.rfc-editor.org/rfc/rfc9001.html#section-2}{(RFC 9001, 2021, Section 2)}.
+
+The second limitation concerns head-of-line blocking. Although HTTP/2 multiplexes multiple exchanges, their bytes still share TCP's ordered stream. A missing TCP segment holds back subsequent bytes until the gap is recovered, potentially delaying responses for other requests whose data has already arrived \href{https://www.rfc-editor.org/rfc/rfc9114.html}{(RFC 9114, 2022)}. The resulting delay depends on the loss pattern, recovery dynamics, and workload. Concurrent page resources provide a useful setting for examining this shared dependency.
+
+QUIC addresses these constraints by providing a secure, reliable transport over UDP, with TLS integrated into connection establishment and independently ordered streams \href{https://www.rfc-editor.org/rfc/rfc9000.html}{(RFC 9000, 2021)}. Each stream delivers its data independently, allowing received data on one stream to reach the application while another stream awaits recovery. Streams share congestion control and network capacity, and a lost packet can carry data from multiple streams. HTTP/3 maps HTTP semantics onto QUIC streams and uses QPACK for header compression \href{https://www.rfc-editor.org/rfc/rfc9114.html}{(RFC 9114, 2022)}. These mechanisms can reduce connection-establishment latency and isolate stream-level ordering stalls while preserving encryption and reliable delivery.
+
+Production experience demonstrates the potential of this architecture at scale. During Facebook's deployment, QUIC and HTTP/3 were associated with 20\% lower tail latency and 6\% fewer request errors relative to HTTP/2 \href{https://engineering.fb.com/2020/10/21/networking-traffic/how-facebook-is-bringing-quic-to-billions/}{(Meta Engineering, 2020)}. The same deployment also revealed regressions caused by interactions between application request heuristics and the new transport, highlighting the role of application behavior in realized performance.
+
+Measured performance varies across network conditions and implementations. In a study of 14,707 HTTP/3-capable websites, the median page \texttt{onLoad} time with 200 ms of added uplink latency was 5.8 s with HTTP/2 enabled and 5.4 s with HTTP/3 enabled. In the same study, packet-loss experiments showed no consistent overall HTTP/3 advantage across the sites \href{https://arxiv.org/html/2102.12358#S4.SS3}{(Trevisan et al., 2021, Section IV-C)}. In a separate high-speed evaluation, the HTTP/3 stack achieved a data rate up to 45.2\% lower than its HTTP/2 counterpart; the authors identified receiver-side processing overhead as a primary cause \href{https://doi.org/10.1145/3589334.3645323}{(Zhang et al., 2024)}. These results motivate a comparison across specified workloads and network conditions.
+
+This project compares HTTP/2 over TCP and TLS with HTTP/3 over QUIC using identical web resources across controlled latency and packet-loss scenarios. Connection setup time, time to first byte, and multi-resource retrieval time provide the basis for assessing how the protocols behave under these conditions. Packet-level observations complement the timing measurements by linking performance to connection establishment and stream delivery.
+
+\subsection{Contributions}
+The project is structured around three planned contributions:
+\begin{itemize}
+    \item Establish a comparable test environment that serves the same web resources over HTTP/2 and HTTP/3, providing a consistent basis for evaluating both protocol stacks.
+    \item Compare connection setup time and time to first byte (TTFB) using \texttt{curl}, and assess multi-resource page retrieval under network conditions controlled with Linux \texttt{tc netem}; repeat measurements to assess variability and record the method used to retrieve the page resources.
+    \item Examine QUIC packets and frames using Wireshark and session-key logging where supported, relating observed traffic to handshake and stream behavior and interpreting performance trade-offs and deployment considerations.
+\end{itemize}
+
+The remainder of this report introduces the relevant protocols and metrics, defines the requirements and experimental design, presents the implementation and evaluation scenarios, and discusses the results, limitations, and possible future work.
 
 \section{Background and Preliminaries}
 \subsection{Networking Concepts and Protocols}
-\todoq{Lý thuyết/giao thức nào được sử dụng trực tiếp: TCP/IP, socket, TCP/UDP, HTTP, DNS, routing, congestion control, VLAN hay security? Mỗi khái niệm phục vụ thành phần nào?}
-\subsectioncontract{Chỉ giải thích khái niệm/protocol được dùng trực tiếp; với từng mục nêu header/state/algorithm relevant và quyết định thiết kế mà nó chi phối.}{RFC, textbook hoặc documentation chuẩn; một mapping từ theory/protocol sang module và scenario demo.}{Một chương giáo trình về TCP/IP không liên hệ với bất kỳ phần nào của hệ thống.}
+\subsubsection{Web delivery and the protocol stack}
+An HTTPS transaction involves application semantics, secure communication, transport, and packet forwarding. HTTP defines requests, responses, headers, and content; the transport moves data between endpoints; IP carries packets across networks. HTTP/2 normally uses TLS over TCP, whereas HTTP/3 maps HTTP onto QUIC, which carries its packets in UDP datagrams. QUIC integrates TLS into its handshake and packet protection. Figure~\ref{fig:bg-stack} summarizes these relationships; the boundaries shown describe protocol functions rather than a mandatory operating-system implementation \href{https://www.rfc-editor.org/rfc/rfc9113.html}{(RFC 9113, Sections 1--3)}; \href{https://www.rfc-editor.org/rfc/rfc9114.html}{(RFC 9114, Sections 1--2)}.
 
-\subsection{Metrics and Baselines}
-\todoq{Các metric nào được dùng: latency, throughput, packet loss, jitter, delivery rate, CPU/memory, availability hay accuracy? Đơn vị đo, vị trí đo và cách diễn giải tốt/xấu là gì?}
-\subsectioncontract{Metric dictionary: tên, công thức/đơn vị, điểm đo, sampling window, aggregate (mean/p50/p95) và chiều tốt/xấu; định nghĩa baseline trước khi có kết quả.}{Command/script/tool sinh metric và cùng một configuration cho baseline/proposed comparison.}{Dùng metric không định nghĩa, so sánh số lấy từ workload/topology khác nhau, hoặc chỉ báo giá trị trung bình khi tail latency quan trọng.}
+HTTP/1.1 commonly uses persistent TCP connections and can open multiple connections to retrieve resources. HTTP/2 introduces framed multiplexing over TCP, while HTTP/3 uses QUIC streams to carry concurrent exchanges. The comparison in this report focuses on HTTP/2 and HTTP/3 because both support multiplexing while relying on different transport architectures \href{https://www.rfc-editor.org/rfc/rfc9114.html#section-1}{(RFC 9114, Section 1)}.
 
-\subsection{Related Approaches}
-\todoq{Giải pháp, protocol, thư viện hoặc tool tương tự nào được tham khảo? Dự án khác các phương án đó ở đâu?}
-\subsectioncontract{2--5 approach sát vấn đề, so sánh theo capability, assumption, cost và limitation; không cần tổng quan lịch sử dài.}{Citation/link có thể truy cập và bảng so sánh chứa tiêu chí áp dụng được cho dự án.}{Claim ``chưa có ai làm'' hoặc so sánh với công cụ không chạy cùng problem setting.}
-
-\section{Problem Setup and Requirements}
-\subsection{Scope, Actors and Use Cases}
-\todoq{Ai hoặc dịch vụ nào tương tác với hệ thống? Luồng thành công, luồng lỗi và các trường hợp ngoài phạm vi là gì?}
-\subsectioncontract{Actor table plus 3--5 use-case contracts: trigger, precondition, main flow, failure effect, recovery and postcondition.}{Use-case ID links to FR, design component and test/demo scenario.}{Actor icons hoặc happy-path bullets không nói ai được phép làm gì khi input sai, timeout hoặc permission bị từ chối.}
-
-\subsection{Functional Requirements}
-\todoq{Liệt kê FR-01, FR-02, \ldots; mỗi requirement phải có đầu vào, hành vi kỳ vọng và bằng chứng demo/test tương ứng.}
-\subsectioncontract{Atomic FR table with ID, priority, precondition, observable behaviour, failure behaviour and verification method. One row must test one thing.}{Test/demo ID, expected output and retained artifact (log, trace, screenshot or assertion) for every FR.}{Các yêu cầu mơ hồ như ``system is fast/user-friendly'', compound FR không thể pass/fail độc lập, hoặc requirement không có verification.}
-
-\subsection{Non-functional Requirements}
-\todoq{Các ngưỡng về performance, reliability, scalability, security và usability là gì? Điều kiện pass/fail được xác định thế nào?}
-\subsectioncontract{NFR table with metric, target, workload/environment, measurement method and acceptance threshold.}{Measurement protocol and raw/aggregated evidence in Section~7.}{Gắn nhãn ``secure/scalable/reliable'' mà không có threat, workload, target hoặc measurement.}
-
-\section{Proposed System and Design}
-\subsection{System Overview}
-\todoq{Đặt sơ đồ kiến trúc tổng thể. Có những node, client, service, database nào; chúng trao đổi qua protocol/port nào và dữ liệu đi end-to-end ra sao?}
-\subsectioncontract{One readable architecture figure plus a component/interface table. Every arrow is labelled with data/protocol/direction; every stateful store and trust boundary is visible.}{Source/configuration path or deployment manifest that realizes each drawn component; a walkthrough of one normal flow and one failure flow.}{Boxes with generic labels, unlabeled arrows, or a diagram that claims components/protocols not present in the implementation.}
-
-\subsection{Component Design}
-\todoq{Trách nhiệm, giao diện vào/ra và trạng thái của từng module là gì? Quyết định thiết kế quan trọng nào được đưa ra, vì sao không chọn phương án khác?}
-\subsectioncontract{For each material module: responsibility, input/output schema, persistent state, invariants, errors and ownership. Explain only design choices that affect correctness/performance/security.}{API/message definitions, state machine/pseudocode or source paths; an explicit rationale and trade-off for each major choice.}{Paraphrasing code line-by-line, hiding state transitions, or saying a choice is ``best'' without a comparison criterion.}
-
-\subsection{Reliability and Security Design}
-\todoq{Hệ thống xử lý timeout, retry, mất gói, trùng lặp, lỗi node/lỗi mạng thế nào? Cơ chế authentication, authorization, encryption hay input validation nào được áp dụng?}
-\subsectioncontract{Failure matrix: trigger, detector, expected safe state, retry/recovery action, user-visible result and audit/log evidence. State the threat model and trust boundaries if security is in scope.}{Negative tests or fault-injection traces for each high-risk failure; configuration/protocol evidence for security controls.}{Assuming transport reliability solves application-level correctness; claiming security merely because a login screen or encryption library exists.}
-
-\section{System Demonstration and Evaluation Methodology}
-
-Phần này được thiết kế như một \emph{interactive network operations lab}, thay vì một demo giao diện tuần tự. Người xem phải thấy một topology đang hoạt động, một bất thường được tạo có chủ ý, phản ứng của hệ thống theo thời gian thực và bằng chứng định lượng rằng phản ứng đó có ích. Chỉ giữ các capability thực sự được hiện thực; các khả năng chưa làm phải được ghi là planned.
-
-\subsection{High-Impact Demonstration Design}
-
-Một demo chất lượng cao phải trả lời ba câu hỏi theo đúng thứ tự: \emph{baseline yếu ở đâu?}, \emph{cơ chế mới thay đổi điều gì?}, và \emph{lợi ích có đáng với chi phí/trade-off không?} Vì vậy, màn hình demo nên chia thành ba vùng đồng bộ:
-\begin{itemize}[leftmargin=1.8em]
-    \item \textbf{Network canvas:} topology tương tác, link health, node state, đường đi đang được chọn và animation của flow. Đây là vùng trả lời ``điều gì đang xảy ra?''.
-    \item \textbf{Decision timeline:} một dòng thời gian có timestamp cho workload/fault, detection, decision, action và recovery. Đây là vùng trả lời ``hệ thống đã làm gì và khi nào?''.
-    \item \textbf{Evidence panel:} biểu đồ live và thẻ before/after cho latency, throughput, loss, recovery time và overhead. Đây là vùng trả lời ``quyết định đó có hiệu quả không?''.
-\end{itemize}
-
-Không dùng animation như bằng chứng. Mỗi hiệu ứng trên network canvas phải có event ID hoặc log tương ứng trên timeline và một metric/trace đối chiếu trong evidence panel.
-\subsectioncontract{A screen/layout specification naming every panel, the exact data it consumes, refresh timing and the scenario in which it is shown.}{Screenshot/video frame plus source of every visualized value; timestamps must agree across canvas, timeline and metric panel.}{A beautiful dashboard with values that cannot be traced to the experiment, or a demo whose only proof is animation.}
-
-\subsection{Demonstration Storyboard}
-
-\begin{table}[H]
+\begin{figure}[htbp]
 \centering
-\small
-\renewcommand{\arraystretch}{1.16}
-\begin{tabularx}{\textwidth}{@{}p{0.12\textwidth}p{0.24\textwidth}p{0.29\textwidth}X@{}}
-\toprule
-Scene & Narrative goal & Live action & Insight the audience should retain \\
-\midrule
-0. Baseline pain & Establish a credible problem, not a straw man. & Run the same workload on the baseline and reveal its bottleneck/slow recovery/unsafe policy outcome. & The old approach fails at a named condition, with a visible metric cost. \\
-1. Normal intelligence & Explain the new system before stressing it. & Show topology discovery/telemetry, flow classification and the decision inputs under normal operation. & The proposed system has an observable, explainable view of the network. \\
-2. Controlled challenge & Make one failure or overload event unmistakable. & Inject a single timestamped fault or workload spike; freeze the key metric at the degradation point. & Cause and effect are attributable; the viewer can see exactly what breaks. \\
-3. Adaptive response & Show the project\'s distinctive capability. & Reveal detection, policy/algorithm decision and mitigation such as reroute, prioritisation, rate adaptation or blocking. & The new mechanism acts for a reason, rather than merely changing a chart. \\
-4. Counterfactual comparison & Prove that the action mattered. & Replay the identical scenario with baseline versus proposed system in side-by-side or synchronized views. & Improvement and trade-off are visible under identical conditions. \\
-5. Scale and resilience & Show that the result is not a one-off. & Increase load/node count or repeat several faults; summarize repeated runs. & The system remains within stated limits or its boundary is honestly identified. \\
-6. Closing scorecard & End on evidence, not applause. & Show one compact scorecard with targets, measured values, baseline delta and limitations. & The project is credible, reproducible and ready for evaluation. \\
-\bottomrule
-\end{tabularx}
-\caption{Recommended live-demo storyboard for a high-quality network project}
-\label{tab:demo-storyboard}
-\end{table}
+\begin{tikzpicture}[font=\small, every node/.style={align=center}]
+\node[draw,fill=blue!12,minimum width=3cm,minimum height=.6cm] at (0,2.4) {HTTP/1.1};
+\node[draw,fill=blue!12,minimum width=3cm,minimum height=.6cm] at (3.5,2.4) {HTTP/2};
+\node[draw,fill=blue!12,minimum width=3cm,minimum height=.6cm] at (7,2.4) {HTTP/3};
+\foreach \x in {0,3.5}{\node[draw,fill=orange!12,minimum width=3cm,minimum height=.6cm] at (\x,1.7) {TLS}; \node[draw,fill=green!12,minimum width=3cm,minimum height=.6cm] at (\x,1.0) {TCP};}
+\node[draw,fill=green!12,minimum width=3cm,minimum height=1.3cm] at (7,1.35) {QUIC\\TLS-integrated security};
+\node[draw,fill=orange!12,minimum width=3cm,minimum height=.6cm] at (7,.3) {UDP};
+\foreach \x in {0,3.5,7}{\node[draw,fill=gray!12,minimum width=3cm,minimum height=.6cm] at (\x,-.4) {IP};}
+\end{tikzpicture}
+\caption{Protocol stacks in typical HTTPS deployments. The diagram depicts HTTP/2 over TLS; cleartext HTTP/2 is also specified. Author-created schematic based on RFC 9113 and RFC 9114.}
+\label{fig:bg-stack}
+\end{figure}
 
-\todoq{Choose a single signature mechanism for Scene 3. Describe it in one precise sentence, for example: ``when a link has sustained loss above X\%, the controller selects path B within Y ms while preserving priority flow Z''. Use real thresholds and actions only.}
-\subsectioncontract{A fixed 5--10 minute script containing pre-state, operator action, expected screen change, metric target and fallback/restart procedure for every scene.}{Versioned scenario file, workload seed and fault schedule; presenter can rerun Scene 2--5 without manual hidden changes.}{Ad-lib demo steps, changing topology between baseline and proposed run, or claiming recovery without a timestamped pre/post comparison.}
+The round-trip time (RTT) is the elapsed time between sending a probe or packet and receiving its corresponding response or acknowledgment. It includes propagation, transmission, queueing, and endpoint processing delays, and can vary during a connection. A new connection may require several exchanges before a response is available; RTT therefore influences setup and time to first byte (TTFB), alongside DNS, server processing, and response transmission. Multiplexing interleaves data from multiple HTTP exchanges on one connection. The resulting interactions depend on how the underlying transport delivers missing and out-of-order data.
 
-\subsection{Demonstration Story: Observe, Stress, Recover, Verify}
+\subsubsection{TCP: connection establishment and reliable delivery}
+TCP provides a connection-oriented, reliable, ordered byte stream between two endpoints. An established connection is identified by its local and remote IP addresses and ports. Conventional operating systems commonly implement TCP in the kernel; the protocol specification also permits other implementation designs \href{https://www.rfc-editor.org/rfc/rfc9293.html}{(RFC 9293, Sections 2--3)}.
 
-Demo nên đi theo một câu chuyện gồm bốn hồi:
-\begin{enumerate}[leftmargin=1.8em]
-    \item \textbf{Observe.} Hiển thị topology, các endpoint, đường đi của traffic và baseline health/telemetry khi mạng bình thường.
-    \item \textbf{Stress.} Tăng dần workload hoặc số flow để chỉ ra giới hạn của baseline và làm rõ metric nào bắt đầu suy giảm.
-    \item \textbf{Recover.} Chủ động inject một sự cố có kiểm soát (link degradation, packet loss, node failure, congestion hoặc policy violation); hiển thị detection, decision và action của hệ thống trên một timeline.
-    \item \textbf{Verify.} So sánh before/after và baseline/proposed system bằng số liệu, log và trace; kết luận recovery có thực sự cải thiện service hay không.
+The three-way handshake exchanges SYN, SYN-ACK, and ACK segments. In an ordinary fresh connection, the client can complete its side after receiving the SYN-ACK, approximately one RTT after sending the SYN. Data can subsequently be sent in TCP segments; handshake completion at the peer and the timing of application data depend on the packet exchange and implementation. TCP assigns sequence numbers to byte positions and uses acknowledgments, retransmission, and receive buffering to deliver bytes in order. If bytes are missing, later received bytes remain unavailable to the application until the gap is filled. Flow control protects the receiver's buffer, while congestion control regulates sending in response to network conditions \href{https://www.rfc-editor.org/rfc/rfc9293.html}{(RFC 9293, Sections 3.4--3.8)}.
+
+Figure~\ref{fig:bg-tcp-handshake} illustrates the handshake with initial sequence numbers $x$ and $y$. The SYN consumes one sequence number, so each acknowledgment identifies the next expected sequence number.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small]
+\node at (0,0) {Client}; \node at (7,0) {Server};
+\draw[dashed] (0,-.3) -- (0,-3); \draw[dashed] (7,-.3) -- (7,-3);
+\draw[->,thick] (0,-.7) -- node[above,sloped] {SYN, seq=$x$} (7,-1.2);
+\draw[->,thick] (7,-1.4) -- node[above,sloped] {SYN-ACK, seq=$y$, ack=$x+1$} (0,-1.9);
+\draw[->,thick] (0,-2.1) -- node[above,sloped] {ACK, ack=$y+1$} (7,-2.6);
+\end{tikzpicture}
+\caption{TCP three-way handshake with example initial sequence numbers. Author-created schematic based on RFC 9293, Section 3.5.}
+\label{fig:bg-tcp-handshake}
+\end{figure}
+
+The IP header exposes source and destination IP addresses; the TCP header exposes ports, sequence numbers, and other transport fields to observers on the network path. Middleboxes can depend on these observable details and constrain deployment of extensions, a phenomenon known as protocol ossification. A change of network interface can also change an endpoint address; conventional TCP connections are associated with the original endpoint tuple, making reconnection necessary when that tuple can no longer be used. Network address translation and implementation-specific mechanisms affect the outcome in practice \href{https://www.rfc-editor.org/rfc/rfc9000.html#section-9}{(RFC 9000, Section 9)}.
+
+\subsubsection{TLS: authentication and encrypted records}
+TLS establishes cryptographic keys and protects application traffic against disclosure and modification. A typical authenticated web connection validates the server certificate and its name, negotiates cryptographic parameters, and derives traffic keys. TLS 1.3 supports ephemeral key exchange and authenticated encryption with associated data (AEAD); HTTP data is carried inside protected TLS records. Certificate validation and key management are essential to the stated security properties \href{https://www.rfc-editor.org/rfc/rfc8446.html}{(RFC 8446, Sections 2 and 5)}.
+
+For a conventional fresh TCP connection, the client sends SYN and receives SYN-ACK before transmitting the final ACK and the TLS ClientHello. The server then returns its TLS 1.3 handshake flight, including ServerHello, authentication messages, and Finished. After validating the server and processing that flight, the client sends its Finished message and can send an ordinary encrypted HTTP request. In a loss-free full handshake this sequence places request transmission at approximately two RTTs from the initial SYN; TTFB includes the subsequent response path and server processing. A traditional full TLS 1.2 handshake typically adds two TLS RTTs after TCP establishment; resumption and other negotiated options change the exchange \href{https://www.rfc-editor.org/rfc/rfc5246.html}{(RFC 5246, Section 7.3)}; \href{https://www.rfc-editor.org/rfc/rfc8446.html}{(RFC 8446, Section 2)}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small, yscale=1.6, every node/.style={align=center}]
+\node[font=\bfseries] at (2.6,.5) {TCP + TLS 1.3}; \node[font=\bfseries] at (9,.5) {QUIC};
+\foreach \x/\t in {0/Client,5/Server,6.4/Client,11.4/Server}{\node at (\x,0) {\t}; \draw[dashed] (\x,-.3) -- (\x,-4.5);}
+\draw[->] (0,-.5) -- node[above,sloped] {SYN} (5,-1);
+\draw[->] (5,-1.1) -- node[above,sloped] {SYN-ACK} (0,-1.6);
+\draw[->] (0,-1.8) -- node[above,sloped] {ACK + ClientHello} (5,-2.3);
+\draw[->] (5,-2.4) -- node[above,sloped] {TLS server flight} (0,-2.9);
+\draw[->,thick,blue] (0,-3.1) -- node[above,sloped] {Finished + request} (5,-3.6);
+\draw[->] (6.4,-.5) -- node[above,sloped] {Initial: ClientHello} (11.4,-1);
+\draw[->] (11.4,-1.1) -- node[above,sloped] {server handshake flight} (6.4,-1.6);
+\draw[->,thick,blue] (6.4,-1.8) -- node[above,sloped] {Finished + request} (11.4,-2.3);
+\end{tikzpicture}
+\caption{Simplified loss-free fresh full handshakes without Retry; arrows show flights rather than individual packets. The response and its server processing follow the request. Author-created schematic based on RFC 8446, Section 2 and RFC 9001, Section 2.}
+\label{fig:bg-handshake}
+\end{figure}
+
+\subsubsection{HTTP/2 multiplexing and transport head-of-line blocking}
+HTTP/2 divides application messages into frames and interleaves frames from different streams over a TCP connection. Streams let the client issue multiple requests without waiting for each preceding response to finish. TCP delivers the resulting bytes as one ordered stream to TLS and HTTP/2 \href{https://www.rfc-editor.org/rfc/rfc9113.html#section-5}{(RFC 9113, Section 5)}.
+
+Consider concurrent responses A and B. Their encoded bytes share the connection, and a TCP segment containing an earlier byte range is lost. Even if a later segment containing bytes for B reaches the receiver, TCP buffers those bytes until the missing range is recovered. TLS and HTTP/2 therefore cannot process the buffered part of B during that interval. Once the sender retransmits the missing information and the receiver fills the gap, TCP can deliver the contiguous bytes. The streams affected depend on their byte positions and on which data had already reached the application.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small, every node/.style={align=center}]
+\node[anchor=west,font=\bfseries] at (0,3.3) {HTTP/2 over one TCP byte stream};
+\node[draw,fill=blue!12,minimum width=1.15cm,minimum height=.55cm] at (0.8,2.65) {A1};
+\node[draw,fill=red!13,minimum width=1.15cm,minimum height=.55cm] at (2.15,2.65) {A2 lost};
+\node[draw,fill=green!15,minimum width=1.15cm,minimum height=.55cm] at (3.5,2.65) {B1};
+\node[draw,fill=orange!15,minimum width=1.15cm,minimum height=.55cm] at (4.85,2.65) {C1};
+\node[anchor=west,text width=4.1cm,align=left] at (5.75,2.65) {B1 and C1 wait behind the missing bytes.};
+\node[anchor=west,font=\bfseries] at (0,1.8) {HTTP/3 over independent QUIC streams};
+\node[draw,fill=blue!12,minimum width=1.15cm,minimum height=.55cm] at (0.8,1.15) {A1};
+\node[draw,fill=red!13,minimum width=1.15cm,minimum height=.55cm] at (2.15,1.15) {A2 lost};
+\node[draw,fill=green!15,minimum width=1.15cm,minimum height=.55cm] at (3.5,1.15) {B1};
+\node[draw,fill=orange!15,minimum width=1.15cm,minimum height=.55cm] at (4.85,1.15) {C1};
+\node[anchor=west,text width=4.1cm,align=left] at (5.75,1.15) {Available B and C data can be delivered.};
+\end{tikzpicture}
+\caption{Illustrative application-data chunks A1, A2, B1, and C1 from streams A, B, and C; the blocks represent data rather than packet boundaries. A2 is missing while B1 and C1 have arrived. Shared congestion control and losses affecting B or C can still delay them. Based on RFC 9000 and RFC 9114.}
+\label{fig:bg-hol}
+\end{figure}
+
+\subsubsection{Four limitations of the traditional stack}
+The preceding mechanisms lead to four distinct constraints for secure, multiplexed web delivery:
+\begin{enumerate}
+\item \textbf{Connection setup.} A fresh TCP connection and a full TLS handshake introduce sequential exchanges before the first encrypted HTTP request. The cost grows with RTT and becomes especially visible for short transfers and cold connections.
+\item \textbf{Transport-level head-of-line blocking.} HTTP/2 streams share one ordered TCP byte stream. A missing byte range delays later bytes until recovery, potentially holding up data for unrelated HTTP exchanges on that connection.
+\item \textbf{Address changes.} Conventional TCP identifies a connection by its endpoint addresses and ports. When a client changes networks and its original address becomes unusable, a new connection and security handshake are generally required.
+\item \textbf{Protocol ossification.} On-path devices can inspect TCP header fields and make assumptions about their behavior. Such dependencies can hinder the deployment of changes to transport behavior and extensions.
 \end{enumerate}
+The first two constraints are directly examined by the timing and loss experiments in this report. Migration and extensibility explain additional architectural choices and require their own scenarios to evaluate.
 
-\todoq{Chọn 3--4 capability thật sự có trong project để kể câu chuyện này. Nếu project không có controller/recovery/security thì bỏ scenario tương ứng, không claim là có.}
-\subsectioncontract{At least one normal path, one scale/stress path, one controlled failure path and one before/after verdict. Each has a named hypothesis.}{For every hypothesis: experiment ID, input configuration, expected direction of change, actual metric and retained trace/log.}{Running a collection of unrelated demos that cannot answer one shared project question.}
+\subsubsection{QUIC: transport and security over UDP}
+UDP offers datagram delivery with ports and a checksum; reliability, ordering, flow control, and congestion control are supplied by higher-layer protocols where needed \href{https://www.rfc-editor.org/rfc/rfc768.html}{(RFC 768)}. QUIC uses UDP as its substrate and provides reliable, flow-controlled streams, acknowledgments, loss recovery, congestion control, and encrypted communication \href{https://www.rfc-editor.org/rfc/rfc9002.html}{(RFC 9002, Sections 3 and 6--7)}. User-space implementations can be updated with application software, while kernel and hardware-assisted implementations are also possible. UDP traversal depends on path policy: firewalls or middleboxes can restrict UDP traffic, including UDP port 443 \href{https://www.rfc-editor.org/rfc/rfc9000.html}{(RFC 9000, Sections 1 and 2)}.
 
-\subsection{Showcase Scenarios}
+\paragraph{Faster secure establishment.} QUIC carries TLS handshake messages in CRYPTO frames and negotiates transport parameters during the secure handshake. In a loss-free full handshake, the client sends its Initial flight containing ClientHello; the server returns its handshake flight, including authentication information. After receiving and processing that flight, the client can send its Finished message and an ordinary encrypted HTTP request, approximately one RTT after its first flight. The server response and application processing contribute additional time to TTFB. Figure~\ref{fig:bg-handshake} shows the exchange \href{https://www.rfc-editor.org/rfc/rfc9001.html#section-2}{(RFC 9001, Section 2)}.
 
-\begin{table}[H]
+Resumption can permit a client with suitable prior state to send 0-RTT early data before the new handshake completes. If the server rejects early data, the client resets stream state, including associated application state, because the previously assumed connection parameters may be invalid. The application or protocol then determines whether to send affected data again, subject to its semantics. Early data is subject to replay risks, so its use depends on application semantics and deployment policy. Retry, packet loss, certificate-validation behavior, and network conditions can increase elapsed time; these cases need separate measurement \href{https://www.rfc-editor.org/rfc/rfc9001.html#section-4.6}{(RFC 9001, Section 4.6)}.
+
+\paragraph{Packet protection and evolution.} QUIC protects Initial, Handshake, 0-RTT and 1-RTT packets with payload encryption and header protection for selected fields, including packet numbers. Initial keys are derived from public values observable on the path; Initial packets therefore provide neither confidentiality nor integrity against an observer able to derive those keys. Handshake and application packets use TLS-derived secrets. Version Negotiation packets have no cryptographic protection, while Retry has a distinct integrity mechanism. Some header information remains visible for routing and processing. Protecting transport details reduces their exposure to on-path devices and supports protocol evolution; UDP reachability and middlebox policies remain relevant \href{https://www.rfc-editor.org/rfc/rfc9001.html#section-5}{(RFC 9001, Sections 5 and 5.2)}.
+
+Figure~\ref{fig:bg-quic-frames} separates the logical contents of a short-header packet from its protected representation. A packet can carry several frames. AEAD protects the payload and produces an authentication tag, while header protection masks selected header bits and the packet number \href{https://www.rfc-editor.org/rfc/rfc9001.html#section-5}{(RFC 9001, Section 5)}.
+\begin{figure}[htbp]
 \centering
-\small
-\renewcommand{\arraystretch}{1.18}
-\begin{tabularx}{\textwidth}{@{}p{0.16\textwidth}p{0.25\textwidth}p{0.27\textwidth}X@{}}
+\begin{tikzpicture}[font=\small, every node/.style={align=center}]
+\node[anchor=west] at (0,1.7) {Logical fields before protection};
+\node[draw,fill=gray!12,minimum width=2.5cm,minimum height=.7cm] at (1.25,1.05) {Header};
+\node[draw,fill=orange!15,minimum width=2.1cm,minimum height=.7cm] at (3.55,1.05) {Number};
+\node[draw,fill=blue!12,minimum width=2.4cm,minimum height=.7cm] at (5.8,1.05) {Control};
+\node[draw,fill=green!15,minimum width=2.4cm,minimum height=.7cm] at (8.2,1.05) {STREAM frame};
+\node[anchor=west] at (0,.2) {Simplified protected packet on the wire};
+\node[draw,fill=gray!12,minimum width=2.5cm,minimum height=.7cm] at (1.25,-.45) {Header\textsuperscript{*}};
+\node[draw,fill=orange!15,minimum width=2.1cm,minimum height=.7cm] at (3.55,-.45) {Masked PN};
+\node[draw,fill=blue!10,minimum width=4.8cm,minimum height=.7cm] at (7,-.45) {Encrypted payload + tag};
+\end{tikzpicture}
+\caption{Simplified logical contents and protected short-header packet; boxes do not imply literal wire boundaries. \textsuperscript{*}Selected header bits are masked. Author-created schematic based on RFC 9001, Section 5.}
+\label{fig:bg-quic-frames}
+\end{figure}
+
+\paragraph{Independent stream delivery and recovery.} QUIC assigns data to streams, each with ordered byte offsets and flow-control limits. ACK frames identify received packet numbers, and the sender uses acknowledgments and time-based criteria to detect loss. When stream data requires retransmission, the sender places the required information in a new packet with a new packet number; the stream offset identifies the data's position within that stream \href{https://www.rfc-editor.org/rfc/rfc9002.html}{(RFC 9002, Sections 4 and 6)}.
+
+Returning to responses A and B, suppose data from A is lost while B's data arrives and all preceding bytes needed for B are available. QUIC can deliver those in-order bytes of B without waiting for A's missing bytes. Stream A waits for its own gap to be filled. HTTP processing of B's field section can nevertheless wait for a QPACK dynamic-table entry, as explained below. Shared congestion control, flow-control limits, and packets containing frames from several streams can also couple performance, as illustrated in Figure~\ref{fig:bg-hol}.
+
+\paragraph{Connection migration.} Connection IDs can help an endpoint associate packets with an existing connection after an address change. QUIC uses PATH\_CHALLENGE and PATH\_RESPONSE frames to validate reachability on a new path. Depending on the migration case and endpoint role, non-probing packets can also be exchanged while validation is in progress, subject to the protocol's security and anti-amplification rules. Migration depends on endpoint support, connection state, and network reachability; path-specific RTT and congestion state also matter when traffic moves \href{https://www.rfc-editor.org/rfc/rfc9000.html#section-9}{(RFC 9000, Section 9)}.
+
+Figure~\ref{fig:bg-migration} illustrates packet exchanges when the client changes its IP address. The probing exchanges check the new path; migration behavior is interpreted according to the endpoint state and the requirements of RFC 9000.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.76\textwidth]{figure/background-quic-migration.jpg}
+\caption{Example of QUIC connection migration and path-validation exchanges. Source: Zhang et al. (2023), Figure 2, \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. \href{https://doi.org/10.3390/e25020294}{doi:10.3390/e25020294}.}
+\label{fig:bg-migration}
+\end{figure}
+
+\subsubsection{HTTP/3: mapping HTTP onto QUIC}
+HTTP/3 carries HTTP semantics over QUIC streams. Each request uses a client-initiated bidirectional stream for the request and its response; dedicated unidirectional streams carry connection-level control information. Consequently, the transport can deliver data from one request stream while another stream is waiting for recovery \href{https://www.rfc-editor.org/rfc/rfc9114.html}{(RFC 9114, Sections 2 and 6)}.
+
+For example, a client sends a request field section in a HEADERS frame and, when the request has content, sends it in DATA frames on that request stream. The server sends response HEADERS and any response DATA in the reverse direction on the same bidirectional stream. Separately, each endpoint's control stream carries connection-level settings; QPACK encoder and decoder streams coordinate field compression. This separation makes the path of an individual exchange distinct from connection-level coordination \href{https://www.rfc-editor.org/rfc/rfc9114.html}{(RFC 9114, Sections 4, 6 and 7)}; \href{https://www.rfc-editor.org/rfc/rfc9204.html#section-4.2}{(RFC 9204, Section 4.2)}.
+
+For a page with HTML and two images, the browser can issue three requests on separate request streams. An HTTP/3 DATA frame is an application-layer frame encoded as bytes in its request stream; QUIC STREAM frames transport portions of those bytes, and their boundaries need not coincide. If HTML data is delayed by a loss, already available in-order bytes for an image stream can still be delivered, subject to its own dependencies. Comparing page completion alone cannot establish that a difference was caused by this mechanism: congestion control, scheduling, compression and implementation also affect the outcome \href{https://www.rfc-editor.org/rfc/rfc9000.html#section-2.2}{(RFC 9000, Section 2.2)}.
+
+\paragraph{Header compression with QPACK.} QPACK compresses HTTP field sections using a static table and an optional dynamic table. The encoder sends dynamic-table updates on an encoder stream, while field sections travel on request streams. The decoder sends feedback, including insert-count increments and field-section acknowledgments, on a decoder stream; this lets the encoder track which insertions the decoder has received. If a field section references an insertion that has not yet reached the decoder, decoding that section waits for the insertion. References to the static table or literal values avoid that particular dependency, and the number of potentially blocked streams is bounded by the peer's settings. QPACK reduces and controls header blocking while retaining possible dynamic-table dependencies; these differ from transport-level stream ordering \href{https://www.rfc-editor.org/rfc/rfc9204.html}{(RFC 9204, Sections 2--3)}.
+
+\subsubsection{Comparison and implications}
+Table~\ref{tab:bg-compare} links each limitation to the mechanism introduced by QUIC and HTTP/3. The 2-RTT and 1-RTT estimates assume a fresh connection, a full TLS 1.3 handshake, no packet loss or QUIC Retry, and measure from the first transport flight until the client can send an ordinary request. TTFB additionally includes request and response transit and server processing. The size and direction of measured performance differences depend on the workload, implementations, and network conditions \href{https://www.rfc-editor.org/rfc/rfc9001.html#section-2}{(RFC 9001, Section 2)}.
+\begin{table}[htbp]
+\centering
+\caption{Comparison of the protocol stacks and the conditions affecting their behavior.}
+\label{tab:bg-compare}
+\begingroup\small\singlespacing
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{@{}P{0.18\textwidth}YY@{}}
 \toprule
-Scenario & Trigger & What the audience sees & Evidence to retain \\
+\textbf{Aspect} & \textbf{HTTP/2 over TCP + TLS} & \textbf{HTTP/3 over QUIC} \\
 \midrule
-Normal operation & Start a representative workload. & Live topology, active flows, path/route and real-time health metrics. & Baseline latency, throughput, loss and resource use. \\
-Scale or congestion & Increase clients, flows, bitrate or request rate in controlled steps. & Where bottlenecks appear; whether the system keeps priority traffic usable. & Load curve; p50/p95 latency; throughput; loss/jitter; saturation point. \\
-Fault detection and recovery & Disable/degrade one link or node, or introduce loss/delay. & Detection alert, affected service/flow, mitigation or reroute, and recovery timeline. & Detection time, recovery time, packets affected and post-recovery quality. \\
-Policy or security response & \todoq{Use only if implemented: submit unauthorized traffic, policy breach, anomaly or attack-like workload.} & Decision/audit trail and the safe effect on legitimate traffic. & Block/detection rate, false positives, policy-decision latency and audit log. \\
+Fresh setup & TCP and TLS handshakes are sequential; a typical TLS 1.3 full handshake allows the request after about 2 RTTs. & TLS and transport handshakes are integrated; a typical full handshake allows the request after about 1 RTT. \\
+Resumption & TLS 1.3 early data can be sent after the TCP connection is established, subject to server acceptance and replay safeguards. & Eligible clients can send 0-RTT early data in their first flight, subject to server acceptance and replay safeguards. \\
+Loss and streams & Missing TCP bytes can delay later bytes for multiple HTTP/2 streams. & Ordering is per stream; available bytes on other streams can be delivered. Congestion control remains shared. \\
+Address change & A connection is bound to its endpoint tuple; an unusable old path generally requires reconnection. & Connection IDs and path validation can support migration when endpoints and the path permit it. \\
+Extensibility & Visible TCP header behavior can be constrained by middlebox dependencies. & Packet protection exposes fewer transport details; UDP filtering remains a deployment concern. \\
+Header fields & HPACK compresses HTTP/2 fields within the HTTP/2 connection. & QPACK uses dedicated streams and controlled dynamic-table dependencies. \\
 \bottomrule
 \end{tabularx}
-\caption{Demonstration scenarios and their required evidence}
-\label{tab:demo-scenarios}
-\end{table}
-\subsectioncontract{A scenario matrix with only runnable scenarios; each row identifies one injected variable and all metrics to observe.}{Exact command/configuration for traffic and fault injection, plus an artifact location for the result.}{Multiple variables changed at once, causing an impossible causal interpretation.}
-
-\subsection{Showcase Acceptance Protocol}
-
-This subsection is a non-negotiable runbook. A showcase run is \textbf{invalid} unless the baseline and proposed-system executions use the same immutable experiment manifest: topology, software versions, traffic profile, random seed, warm-up, duration, fault schedule and metric collection configuration. The demonstrator may change only the \emph{treatment}: baseline implementation versus proposed implementation.
-
-\subsubsection{Pre-demo gate}
-
-Before a live presentation, prepare one manifest for each experiment ID. The manifest must be reviewed on screen or in the appendix before execution.
-
-\begin{table}[H]
-\centering
-\small
-\renewcommand{\arraystretch}{1.15}
-\begin{tabularx}{\textwidth}{@{}p{0.20\textwidth}p{0.35\textwidth}X@{}}
-\toprule
-Gate item & Mandatory content & Run is rejected when \\
-\midrule
-Experiment identity & Experiment ID, Git commit/image hash, operator, date/time, random seed and scenario ID. & The implementation or seed cannot be recovered. \\
-Topology lock & Node/link inventory, IP/port map, bandwidth, delay, queue policy and route/policy configuration. & Baseline and proposed topology differ without an explicitly justified treatment reason. \\
-Workload lock & Generator version, source/destination pairs, protocol, payload size, rate/concurrency, warm-up and run duration. & Workload differs between comparison runs or is changed during the run. \\
-Fault lock & One injected fault variable, exact injection timestamp/duration/command and reset command. & More than one causal variable changes, or the fault cannot be replayed. \\
-Measurement lock & Metric definitions, collection points, clock source, sampling interval and output directory. & A reported metric has no raw source, timestamp or unit. \\
-\bottomrule
-\end{tabularx}
-\caption{Mandatory pre-demo gate}
-\label{tab:pre-demo-gate}
+\endgroup
 \end{table}
 
-\todoq{Create a versioned \texttt{experiments/manifest/<experiment-id>.yaml} (or equivalent) for every showcased run. Put the actual path and one example manifest in the appendix.}
+\section{Problem Setup and Evaluation Objectives}
+\subsection{Research Question and Comparison}
+\label{sec:problem-setup}
 
-\subsubsection{Mandatory old-versus-new comparison}
+This project evaluates how HTTP/2 over TCP and TLS and HTTP/3 over QUIC deliver identical web resources under controlled network conditions. The central question is how the two stacks differ in secure connection establishment, first-response latency, and multi-resource retrieval when delay, packet loss, or offered load changes. Packet traces provide supporting evidence for interpreting the observed behavior.
 
-Every important claim must be demonstrated twice:
-\begin{enumerate}[leftmargin=1.8em]
-    \item \textbf{Baseline B0 (the old way):} static/default/manual behaviour or the previous implementation. It must be a credible implementation of the existing approach, not an intentionally weakened straw man.
-    \item \textbf{Proposed P1 (the new way):} enable exactly the new mechanism under evaluation; all other manifest values remain unchanged.
-    \item \textbf{Verdict:} show B0 and P1 on the same time axis, then publish a table containing absolute values, relative delta, target and limitation.
+The baseline B0 is HTTP/2 over TCP with TLS; the comparison P1 is HTTP/3 over QUIC. The treatment is the \emph{complete protocol stack}: the two stacks differ in transport, HTTP framing, loss recovery, and header compression. A B0--P1 result therefore measures their combined effect for the selected implementations and workload. Packet-level evidence can support a mechanism-based interpretation; isolating one mechanism requires an additional controlled experiment.
+
+Let $\mathcal{P}=\{\mathrm{H2},\mathrm{H3}\}$ be the configurations, and let $\mathcal{R}=\{r_0,r_1,\ldots,r_m\}$ contain the main HTML document and its associated resources. A scenario $s$ specifies network conditions and workload; the same resource contents and scenario settings are used for both protocols. For repetition $i$, the measured outcomes are
+\begin{equation}
+\mathbf{y}_{p,s,i}=\bigl(t^{\mathrm{ready}}_{p,s,i},\;
+t^{\mathrm{first}}_{p,s,i},\;t^{\mathrm{page}}_{p,s,i}\bigr).
+\end{equation}
+For a fresh connection, $t^{\mathrm{ready}}$ is the time from the start of transport establishment to client readiness to send an ordinary encrypted request. $t^{\mathrm{first}}$ is the time from the declared request measurement start to the first response byte; $t^{\mathrm{page}}$ spans the declared page-workload start to completion of all required resources. The three quantities are measured in seconds. DNS, redirects, cache, and connection state affect the relevant boundaries and must be recorded. A timed-out or failed run retains a failure status and is counted separately from completed-run timing summaries.
+
+\subsection{Variables, Units, and Outcomes}
+One experimental unit is a separately initiated execution under one stack and one scenario: a request or page retrieval for S0--S2, and a declared batch of concurrent clients for S3. Resources and client requests within a run are nested observations. A B0/P1 pair consists of two adjacent executions under the same declared scenario; pairing helps limit temporal drift and the random order balances possible order effects. The two executions can still share host-level influences and experience different loss events.
+
+The explanatory factors are (i) stack $p$, (ii) added one-way delay $d$ on the declared emulator egress, (iii) configured packet-loss probability $\ell$ on that egress, and (iv) offered load $c$, defined by the selected concurrent-client workload. The experimental outcome for S1 is request TTFB, accompanied by secure-ready time when comparable event instrumentation is available. For S2 it is page completion time among complete runs, reported together with the rate of failed or timed-out runs. S3 reports completion and failure rates against client load. S0 provides the reference measurements. These outcomes support a descriptive comparison of the selected stacks in the testbed.
+
+Let $T_{p,s}$ be a time outcome for completed runs in condition $s$. The primary descriptive contrast is the difference between the two sample medians,
+\begin{equation}
+\Delta_s=\operatorname{median}(T_{\mathrm{H3},s})-
+\operatorname{median}(T_{\mathrm{H2},s}).
+\label{eq:stack-difference}
+\end{equation}
+Its unit is seconds, and a negative value indicates a lower observed HTTP/3 median. The comparison retains completed and attempted counts for both stacks. Within-pair differences may also be shown, but their median is a separate statistic from the difference of the marginal medians.
+
+\subsection{Objectives and Observable Evidence}
+The demonstration and experiments are organized around four objectives:
+\begin{enumerate}
+\item \textbf{Verify protocol operation:} serve the same content with both stacks and confirm the negotiated HTTP version and certificate validation.
+\item \textbf{Compare fresh connections:} measure connection and first-byte timing under a documented delay, using fresh connections and a consistent DNS and cache policy.
+\item \textbf{Examine concurrent delivery under loss:} retrieve the same multi-resource page under controlled packet loss, recording completion time, failures, and packet traces.
+\item \textbf{Inspect QUIC:} capture UDP traffic with a key-log-capable client and inspect decrypted QUIC frames in Wireshark, retaining evidence that identifies the run and packet.
 \end{enumerate}
+A functional objective is met when its specified output and supporting artifact are available. Timing outcomes are reported as measured comparisons; a numerical improvement target requires a threshold chosen before data collection.
 
-\begin{table}[H]
-\centering
+\subsection{Experimental Conditions and Controls}
+Each comparison uses the same page, client and server hosts or resource limits, network path, configured impairments, measurement procedure, and workload. The negotiated protocol version, TLS configuration, server and client versions, congestion-control settings, cache state, DNS treatment, and actual environment are recorded. Protocol-specific settings and implementation differences remain part of the interpretation.
+
+A run is one separately started workload execution under one configuration and scenario. The plan is one warm-up per configuration and condition, followed by a predeclared fixed number of recorded attempts of at least five per stack and condition; five is a demonstration minimum rather than a power calculation. Within each condition, B0 and P1 are run in adjacent pairs with their order randomized using a recorded seed. Each run receives a unique identifier, and connection, cache, impairment, and logging state are reset according to a documented procedure. Failed attempts remain in the ledger and in the failure-rate denominator. A run schedule with too few completed observations for the planned timing summary is reported as incomplete; any additional batch is separately identified and disclosed.
+
+The reference condition uses the unmodified test path, whose measured RTT is recorded. The delay experiment varies $d$ with no added loss; the loss experiment varies $\ell$ with a fixed $d$; the load experiment varies $c$ with a fixed network profile. The configured loss rate describes a random process, so the two protocols can encounter different dropped packets. Client and server resources, page contents, timeout rules, connection state, and measurement software are held consistent where their roles permit; protocol-specific implementation and congestion-control differences are recorded.
+
+\section{Demo and Experimental Design}
+\subsection{Testbed Architecture}
+The planned testbed comprises a client, a Linux network-emulation point, and a web server. The server exposes the same HTTPS origin and resource set through HTTP/2 over TCP and HTTP/3 over UDP. The network-emulation point applies the declared \texttt{tc netem} settings to the selected egress interface; the interface, direction, baseline RTT, and applied configuration are recorded. The client uses an HTTP/2- and HTTP/3-capable \texttt{curl} for single-request timings and a documented browser or multi-resource client for page retrieval. A packet capture records traffic at a declared capture point.
+
+\begin{center}
+\begin{tikzpicture}[font=\small, every node/.style={align=center}]
+\node[draw,rounded corners,fill=blue!7,minimum width=3cm,minimum height=1cm] (client) at (0,0) {Client\\timing + capture};
+\node[draw,rounded corners,fill=orange!10,minimum width=3cm,minimum height=1cm] (network) at (4.3,0) {Linux path\\delay / loss};
+\node[draw,rounded corners,fill=teal!10,minimum width=3cm,minimum height=1cm] (server) at (8.6,0) {Web server\\same origin + content};
+\draw[<->,thick] (client) -- (network);
+\draw[<->,thick] (network) -- (server);
+\end{tikzpicture}
+\end{center}
+
+The reference design selects Caddy on an isolated Linux testbed and an HTTPS origin named \texttt{h3.lab.test} on port 8443. Caddy serves one static resource directory with HTTP/2 over TCP and HTTP/3 over UDP; its installed version and enabled listeners must be verified. Caddy supports both protocols, with HTTP/3 requiring a UDP listener \href{https://caddyserver.com/docs/json/apps/http/servers/protocols/}{(Caddy, server protocols)}. The client resolves the test name to the server's test address and trusts the laboratory CA; hostname and certificate validation remain enabled.
+
+The reference topology places client, emulator and server in three isolated Linux network namespaces connected by two virtual Ethernet pairs. The client uses \texttt{10.77.0.2/24}, the server uses \texttt{10.77.1.2/24}, and the emulator routes between the two subnets. The impairment is applied on the emulator's client-facing egress, so its direction is server to client. Routes, interface names, forwarding, name resolution and absence of address conflicts are validated before measurement. This topology is a design for implementation; actual deployment details are recorded in the run manifest.
+
+The proposed page contains \texttt{/index.html}, one stylesheet, one script, and eight individually identified images, all served from the same origin. The implementation fixes their contents, sizes, URL list, hashes, and expected status codes in a manifest after a pilot. The reference page client is Chromium controlled by Playwright, with DevTools network events supplying resource timestamps, status, protocol and failures. A new process and profile, disabled cache and blocked service workers are specified for each attempt. The actual protocol of every required response is checked, and body hashes are compared with the manifest. Exact client and server versions, certificate, resource files, collection implementation and test addresses remain to be validated and recorded.
+
+\subsection{Assignment Requirements and Acceptance Evidence}
+Table~\ref{tab:demo-requirements} maps each required task to the design and its evidence. A protocol comparison is valid only after the corresponding configuration checks succeed; performance itself is reported as an observation under the declared conditions.
+\begingroup\small\singlespacing
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}P{0.17\textwidth}P{0.37\textwidth}P{0.38\textwidth}@{}}
+\caption{Assignment requirements, planned execution, and observable acceptance evidence.}\label{tab:demo-requirements}\\
+\toprule\textbf{Requirement} & \textbf{Planned execution} & \textbf{Acceptance evidence}\\\midrule\endfirsthead
+\toprule\textbf{Requirement} & \textbf{Planned execution} & \textbf{Acceptance evidence}\\\midrule\endhead
+\bottomrule\endfoot
+Dual-protocol server & Serve the same HTTPS origin and static files with Caddy over TCP and UDP. & Certificate validation succeeds; actual HTTP versions are 2 and 3, with matching resource status and hashes. \\
+\addlinespace
+Connection and TTFB & Issue fresh \texttt{curl --http2} and \texttt{--http3} requests; use \texttt{--http3-only} for strict comparisons. & Each output includes URL, run ID, actual version, timing values and certificate result; fallback is labeled and handshake-event mapping is documented. \\
+\addlinespace
+Loss and page load & Apply \texttt{tc netem} on the isolated server-to-client egress and retrieve the full manifest for both stacks. & Saved qdisc configuration and counter deltas, resource-level waterfall and outcomes, completion/failure counts, repeated-run summary and reset evidence. \\
+\addlinespace
+QUIC frame inspection & Capture the same run, use a verified key-log-capable client, and load its key log in Wireshark. & A decrypted 1-RTT STREAM frame is visible with run ID, packet reference, timestamp and stream ID. \\
+\end{longtable}
+\endgroup
+If key logging or decryption fails, the live presentation can continue using a labeled conceptual illustration, while the frame-inspection requirement remains incomplete until a decoded frame is demonstrated.
+
+Before recorded trials, a preflight checks both listeners and certificate validation, actual HTTP versions and matching body hashes, the complete browser workload in both modes, impairment and restoration, and a decrypted 1-RTT STREAM frame. A failed preflight leaves the associated task incomplete. During scheduled trials, failures remain in the attempt ledger and the failure-rate denominator; only runs satisfying the full page-completion rule enter completed-run timing summaries.
+
+\subsection{Demonstration Flow}
+The proposed visual explanation centers on two “page journeys,” one per protocol. Each journey is rendered from a real execution, aligned to its own start time and identified as a sequential run. The left and right resource waterfalls share the same time scale; bars represent measured request intervals, with timeouts and failures displayed explicitly. A common scenario strip identifies the resource manifest, delay/loss settings, run IDs, and observed HTTP versions.
+
+\begin{tcolorbox}[colback=blue!3,colframe=blue!55!black,boxrule=.5pt,arc=1mm,title={Proposed evidence view: same page, two transport journeys}]
 \small
-\renewcommand{\arraystretch}{1.15}
-\begin{tabularx}{\textwidth}{@{}p{0.18\textwidth}p{0.27\textwidth}p{0.25\textwidth}X@{}}
-\toprule
-Claim family & Baseline B0 must show & Proposed P1 must show & Mandatory verdict \\
-\midrule
-Service quality & Quality degradation under the declared load/fault. & Same service under identical conditions. & p50/p95 latency, throughput/goodput, loss/jitter and success rate, each with unit and delta. \\
-Resilience & Detection/recovery absent, slow or manual under the declared fault. & Detection and mitigation with one visible decision path. & Detection delay, recovery/convergence time, impact window and packets/requests affected. \\
-Scalability & The saturation or degradation curve while one scale variable increases. & The same curve with the proposed mechanism. & Capacity boundary, resource/control overhead and quality at the target load. \\
-Policy/security (only if implemented) & Failure to enforce or limited visibility under the declared event. & Enforced decision with legitimate traffic preserved. & Detection/block rate, false-positive impact, decision latency and audit evidence. \\
-\bottomrule
-\end{tabularx}
-\caption{Minimum evidence for an old-versus-new showcase}
-\label{tab:old-new-showcase}
-\end{table}
+\textbf{Scenario strip:} condition $\mid$ configured delay/loss and direction $\mid$ B0/P1 run IDs $\mid$ protocol verified\\
+\textbf{Side-by-side waterfalls:} resource ID, request start, response headers, completion or failure; identical axes and resource order\\
+\textbf{Evidence timeline:} capture timestamp $\rightarrow$ selected packet/ACK or QUIC frame $\rightarrow$ associated request when a valid mapping exists\\
+\textbf{Scorecard:} TTFB, page completion, completed/attempted runs, median and range, and artifact link
+\end{tcolorbox}
+The visual event markers come from captured packet data or instrumented endpoint logs. Browser request timestamps and packet timestamps are mapped to a common clock or accompanied by a measured offset and uncertainty. When trace decryption or a stream-to-request mapping is unavailable, the view shows the observable request timeline and labels the protocol explanation as conceptual. The visual compares two whole-stack runs; a highlighted event is evidence only for the event actually captured.
 
-\todoq{Name B0 and P1 precisely. State the single mechanism enabled in P1, why B0 is fair, and which metric is expected to improve. A comparison is invalid if B0/P1 differ in more than the treatment.}
-
-\subsubsection{Required scenario matrix and numerical outputs}
-
-The final demo must include all first three scenarios below. The fourth is mandatory only when the project claims a policy/security capability. For each row, execute at least \todoq{[CẦN ĐIỀN: N, minimum 5]} independent repetitions after one warm-up run, and report median plus p95 or range.
-
-\begin{table}[H]
-\centering
-\scriptsize
-\renewcommand{\arraystretch}{1.18}
-\begin{tabularx}{\textwidth}{@{}p{0.11\textwidth}p{0.19\textwidth}p{0.20\textwidth}p{0.24\textwidth}X@{}}
-\toprule
-ID & Fixed conditions & Single injected variable & Required numerical output & Acceptance decision \\
-\midrule
-S0: Normal & Declared topology, steady representative workload, no injected fault. & None; establish reference only. & p50/p95 latency; throughput/goodput; loss/jitter; CPU/memory; control overhead. & P1 may not regress more than \todoq{[CẦN ĐIỀN: X\%]} on any critical metric versus B0. \\
-S1: Load ramp & Same topology; step workload through at least \todoq{[CẦN ĐIỀN: 4]} levels. & Traffic rate, concurrent flows or node count only. & Quality-versus-load curve; saturation point; p95; resource/control overhead. & P1 sustains target service level at \todoq{[CẦN ĐIỀN: target load]} or improves B0 by \todoq{[CẦN ĐIỀN: X\%]}. \\
-S2: Fault recovery & Same workload at steady state; inject exactly one documented fault. & One link/node degradation, loss, delay or outage with fixed start/duration. & Detection time; decision time; recovery time; impact window; affected packets/requests; post-recovery p95. & P1 reaches the declared safe state within \todoq{[CẦN ĐIỀN: Y ms/s]} and preserves \todoq{[CẦN ĐIỀN: priority service target]}. \\
-S3: Policy/security & Same legitimate workload plus one declared invalid/anomalous event. & One unauthorized flow, rule violation or anomaly type only. & Detection/block rate; false positives; decision latency; legitimate-flow quality; audit completeness. & P1 blocks/detects the event within \todoq{[CẦN ĐIỀN: Y ms/s]} without violating \todoq{[CẦN ĐIỀN: legitimate-service target]}. \\
-\bottomrule
-\end{tabularx}
-\caption{Scenario matrix with mandatory numerical outputs and acceptance decisions}
-\label{tab:showcase-acceptance-matrix}
-\end{table}
-
-\subsubsection{Live operator script}
-
-The presenter must be able to execute the showcase without hidden manual repairs. The appendix must provide a command-level runbook in this order:
-\begin{enumerate}[leftmargin=1.8em]
-    \item Reset environment and verify clean state; print experiment ID and manifest checksum.
-    \item Start B0, wait for the fixed warm-up, start collector and workload; export B0 artifacts.
-    \item Reset to the same clean state; start P1 with the same manifest; export P1 artifacts.
-    \item For S1--S3, issue the published traffic/fault command at the published timestamp; do not edit configuration during collection.
-    \item Run the analysis script that produces every displayed chart/table directly from exported raw data.
-    \item Publish a scorecard with Pass/Fail per scenario and link it to raw artifacts.
+The live demonstration follows one comparison from setup to evidence:
+\begin{enumerate}
+\item \textbf{Prepare:} show the resource page, server configuration, client/server roles, protocol selection, and scenario conditions. Confirm certificate trust and negotiated HTTP versions.
+\item \textbf{Measure fresh connections:} issue comparable HTTP/2 and HTTP/3 requests and display the version, connection-related timings, and TTFB for each.
+\item \textbf{Introduce loss:} apply the selected \texttt{tc netem} setting and retrieve the multi-resource workload with both stacks. Show completion time and failed resources.
+\item \textbf{Inspect packets:} open the retained capture and matching key log, associate traffic with the run, and inspect a decrypted QUIC 1-RTT STREAM frame.
+\item \textbf{Compare and conclude:} present repeated-run summaries, the observed difference, failure counts, and a traceable artifact for each displayed value.
 \end{enumerate}
+If a live run fails, retain its logs and show its status. A previously recorded run may be used as a clearly labeled fallback with its own configuration and artifacts.
 
-\subsectioncontract{A copy-pasteable runbook with expected console/output checkpoints, reset/rollback command and maximum allowed human intervention.}{Shell/script paths, manifest checksum, raw artifact directory, generated chart path and a screen recording of one full clean run.}{A live demo that requires editing code/configuration mid-run, manually choosing favourable measurements, or restarting until a good outcome appears.}
+\subsection{Scenarios and Hypotheses}
+\label{sec:scenarios}
+The following are planned scenarios. The actual delay, load, and loss settings are selected and recorded before measurement; the same configured condition is applied to both stacks.
 
-\subsubsection{Artifact package required after every run}
-
-For each experiment ID, retain: \texttt{manifest.yaml}, environment/version record, B0/P1 raw telemetry, traffic/fault logs, decision/audit logs, synchronized timeline, analysis script, generated figures, scorecard and a short readme explaining failures. The result is not considered reproducible until a second team member can regenerate the scorecard from that package.
-
-\subsection{Experimental Architecture}
-
-The demonstration environment should separate workload generation, the network under test, the proposed system, observability and fault injection. This makes the result reproducible and prevents a dashboard-only demo.
-
-\begin{enumerate}[leftmargin=1.8em]
-    \item \textbf{Traffic plane:} clients and servers generate reproducible flows with controlled size, rate, protocol and duration.
-    \item \textbf{Network under test:} a documented physical or virtual topology carries those flows, with explicit bandwidth, delay and queue settings.
-    \item \textbf{Project plane:} the application/controller/algorithm under evaluation receives the same inputs and produces its intended action or output.
-    \item \textbf{Observability plane:} collectors timestamp events and retain flow statistics, resource metrics, decisions and logs in one synchronized timeline.
-    \item \textbf{Fault-injection plane:} a separate controlled mechanism introduces one fault at a time, so cause and effect are attributable.
-\end{enumerate}
-
-\todoq{Specify actual tools and versions: e.g., physical hosts, Docker, Mininet, GNS3, ns-3, Wireshark, iperf3, tc/netem, Prometheus/Grafana, custom scripts. State exact topology, node count, links, bandwidth, delay, workload and random seed.}
-\subsectioncontract{A reproducible topology/deployment figure and environment table: hardware/VM specs, OS, tools+versions, image/commit, node/link parameters, clock/timestamp strategy and reset procedure.}{Compose/Mininet/GNS3/ns-3 files or equivalent, topology config, dependency lockfile and one documented run command.}{``Tested locally'' without machine/network parameters, or a diagram that cannot be recreated from supplied configuration.}
-
-\subsection{Measurement Protocol and Success Criteria}
-
-Every scenario should be repeated under identical conditions and compared against a named baseline (for example, static routing, an unmanaged network, an earlier implementation or a simple policy). Report both central tendency and tail behaviour; a single successful run is not sufficient evidence.
-
-\begin{table}[H]
-\centering
-\small
-\renewcommand{\arraystretch}{1.16}
-\begin{tabularx}{\textwidth}{@{}p{0.25\textwidth}p{0.33\textwidth}X@{}}
+\begingroup\small\singlespacing
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}P{0.13\textwidth}P{0.25\textwidth}P{0.27\textwidth}P{0.27\textwidth}@{}}
+\caption{Planned happy-path and stress scenarios. The outcome depends on the tested stacks and conditions.}\label{tab:scenarios}\\
 \toprule
-Question to answer & Measurement & What demonstrates project value \\
-\midrule
-Does the system preserve service quality? & Throughput, goodput, p50/p95 latency, jitter, packet loss and request success rate. & The proposed system meets a stated target or improves the baseline under the same workload. \\
-Does it react quickly and correctly? & Detection delay, decision time, recovery/convergence time, action success rate and affected packets/requests. & The timeline shows a bounded and repeatable response with no unsafe side effect. \\
-Does it scale? & Metrics above while increasing nodes, flows, traffic rate or data size; CPU, memory and control overhead. & Quality degrades more slowly than the baseline or remains within the acceptance threshold. \\
-Is the result trustworthy? & Repetitions, mean/median, p95, range or confidence interval; raw logs and configuration snapshots. & Another person can rerun the experiment and reach the same qualitative conclusion. \\
-\bottomrule
-\end{tabularx}
-\caption{Evaluation questions, measurements and evidence of value}
-\label{tab:evaluation-metrics}
-\end{table}
-\subsectioncontract{For every metric, specify collection point, sampling frequency, warm-up, run duration, repetitions, aggregation and handling of failed/incomplete runs. Pre-register the acceptance threshold before viewing results.}{Raw data file/schema, analysis script and a manifest mapping each plotted value to experiment IDs.}{Selecting the best run, discarding failures silently, comparing runs with different duration/workload, or deciding the target after seeing results.}
-
-\subsection{What Makes the Demonstration Memorable}
-
-The showpiece is the synchronized before/after comparison, not animation. Use the same seeded workload and the same fault time for the baseline and proposed-system runs. A strong final slide/table should show: the condition tested, baseline value, proposed value, absolute/relative delta, acceptance target, and an honest limitation. This turns a visually attractive sequence into a defensible experimental claim.
-
-To make the demo engaging without sacrificing rigor, give the audience one visible ``mission'' (keep a priority service alive, restore a broken path, contain an anomaly, or keep latency below a threshold). Make the mission status, timer and service-level target visible throughout the scenario. The fault is then a narrative event; the scorecard is the proof of whether the mission succeeded.
-
-\begin{table}[H]
-\centering
-\small
-\renewcommand{\arraystretch}{1.16}
-\begin{tabularx}{\textwidth}{@{}p{0.24\textwidth}p{0.31\textwidth}X@{}}
+\textbf{Case} & \textbf{Condition} & \textbf{Hypothesis} & \textbf{Demonstration and evidence} \\
+\midrule\endfirsthead
 \toprule
-Showcase element & What it demonstrates & Required proof \\
-\midrule
-Live topology and flow path & The system understands or controls concrete network state. & Topology/config snapshot plus timestamped flow/path evidence. \\
-Fault or overload injection & The project is tested beyond the happy path. & Reproducible injection command/configuration and event timestamp. \\
-Decision explanation & The response is attributable to an implemented rule, model or protocol. & Input signal, decision log, chosen action and rejected/alternative option where available. \\
-Side-by-side baseline comparison & The claimed benefit is not an anecdote. & Same topology, workload, seed and fault schedule for both runs. \\
-Service-level scorecard & The project has a measurable acceptance standard. & Targets, repetitions, p50/p95 or range, and explicit limitation/failure boundary. \\
-\bottomrule
-\end{tabularx}
-\caption{Elements that make a demonstration persuasive rather than merely visual}
-\label{tab:showcase-evidence}
-\end{table}
+\textbf{Case} & \textbf{Condition} & \textbf{Hypothesis} & \textbf{Demonstration and evidence} \\
+\midrule\endhead
+\bottomrule\endfoot
+S0: happy path & Same page; no added delay or loss. & Both configured stacks can deliver the required content in the reference environment. & Show actual HTTP versions, certificate status, page completion, failures, and logs. \\
+\addlinespace
+S1: added delay & Fresh full connections; vary delay with no added loss. & QUIC's integrated handshake can reduce secure-ready time; the absolute difference can grow with RTT. & Show handshake traces, observed RTT, TTFB, and secure-ready time where measurable. \\
+\addlinespace
+S2: packet loss & Fixed page and delay; vary configured loss. & Independent stream delivery can limit cross-stream stalls for suitable loss patterns. & Show sequential waterfalls, completion and failure counts, and observed packet/stream events. \\
+\addlinespace
+S3: load stress & Fixed network profile; vary concurrent clients over four levels. & Increasing load can expose a throughput or latency boundary for either stack. & Show latency, completion/failure rates, and CPU or memory when collected. \\
+\addlinespace
+S4: UDP unavailable (optional) & Restrict UDP only on an isolated, documented test path. & HTTP/3 establishment is affected; an application may use HTTP/2 if its fallback policy permits it. & Show attempted and negotiated protocol, error or fallback, and restoration evidence. \\
+\end{longtable}
+\endgroup
+The trace demonstration is a protocol-observation task associated with S1 or S2. Identical configured loss probabilities can produce different packet-loss sequences in the two runs. Aggregate page time reflects the combined effects of head-of-line blocking, congestion control, retransmission, and implementation choices; packet-level evidence helps interpret those effects.
 
-\todoq{Choose the one ``wow'' moment that this project can genuinely support: instant reroute after a link failure, graceful service under congestion, real-time anomaly blocking, multi-node coordination, or an explainable live path/flow decision. Name the exact screenshot, log and chart that will prove it.}
-\subsectioncontract{One signature capability that is technically distinctive, visually legible in under 30 seconds, and backed by a metric comparison. It must also expose its trade-off.}{A before/after screenshot, synchronized event log, one result chart and one sentence describing a limitation.}{Calling a feature ``AI/intelligent/real-time'' without a visible decision rule, response bound or measurement.}
+\paragraph{Proposed pilot matrix.} The initial pilot applies impairment on an isolated emulator interface whose egress points from server to client. S1 proposes additional egress delays of $0$, $50$, and $100$ ms with no added loss; S2 proposes independent loss levels of $0\%$, $1\%$, and $3\%$ at a fixed additional egress delay of $50$ ms. S3 proposes $1$, $4$, $8$, and $16$ concurrent clients at the reference network profile. These are candidate inputs; the final levels, seed, interface, timeout, and attempt limit are frozen after the pilot and before recorded runs. Confirm that TCP and UDP traverse the selected interface and measure realized RTT; the configured one-way delay is an input, not a measured RTT.
 
-\section{Results and Evaluation}
-\subsection{Functional Validation}
-\todoq{FR nào pass/fail? Minh chứng bằng test case, log, screenshot hay video demo nào?}
-\subsectioncontract{Traceability matrix FR $\rightarrow$ test/scenario $\rightarrow$ observed output $\rightarrow$ status. Report every failure and whether it is fixed, deferred or out of scope.}{Executable test result, timestamped log/trace or reproducible demo capture for every Pass; a defect record for every Fail.}{A green checklist without test inputs/expected outputs, or screenshots that do not prove the claimed behavior.}
+\paragraph{Predeclared comparisons.} For each level, S1 compares median TTFB and, where instrumented, secure-ready time; S2 compares median page completion among complete runs and reports failure rates in the same result; S3 compares completion/failure rates and latency across the four loads. The contrast in Equation~\eqref{eq:stack-difference} is computed within a level, with medians and ranges for each stack. Results at the chosen reference condition accompany each stress curve, and every value links to its run records.
 
-\subsection{Quantitative Results}
-\todoq{Bảng/biểu đồ nào trả lời từng metric? Kết quả thay đổi thế nào khi tăng số node, traffic, dữ liệu hoặc lỗi mạng? Có mean, p95, độ biến thiên/khoảng tin cậy không?}
-\subsectioncontract{Each figure/table answers one pre-stated question, labels units/sample size/baseline and explains the observed trend in prose. Separate result from interpretation.}{Raw data, analysis code, experiment IDs and enough repetitions to report variability; retain outliers unless exclusion is pre-specified.}{Unlabelled charts, cherry-picked peak values, screenshots of a dashboard as quantitative evidence, or causal claims from correlation alone.}
+\subsection{Measurement and Analysis}
+For a fresh connection, $t^{\mathrm{ready}}$ starts when transport establishment begins and ends when the client can send an ordinary encrypted HTTP request. TCP connection completion alone excludes the TLS handshake. Tool fields must be mapped to comparable events and documented; where a client does not expose a suitable event, report its native timing with its definition and mark the common metric unavailable.
 
-\subsection{Comparison Against Baselines}
-\todoq{Giải pháp hơn/kém baseline bao nhiêu, trong điều kiện nào và trade-off là gì?}
-\subsectioncontract{A fair comparison table including configuration parity, workload, metrics, absolute values, relative delta and adverse trade-off.}{Same topology/tool versions/workload seed/fault schedule, or an explicit explanation of unavoidable difference.}{Comparing to an undocumented baseline, changing several factors simultaneously, or reporting only the metric on which the proposal wins.}
+TTFB is measured from the declared client timing start to the first response byte; its DNS and connection components depend on the measurement setup. Page retrieval time covers the explicitly enumerated resources and completion rule. A browser or a purpose-built multi-resource client is needed to execute that workload; a single \texttt{curl} request measures only the requested transfer. Record negotiated HTTP version, successful and failed requests, observed RTT, and configured versus observed loss where available.
+
+For each \texttt{curl} request, the planned output records \texttt{http\_version}, \texttt{time\_namelookup}, \texttt{time\_connect}, \texttt{time\_appconnect}, \texttt{time\_starttransfer}, \texttt{time\_total}, response code and certificate-verification result. The time fields are cumulative seconds from the client's transfer start: name resolution, TCP connect, secure handshake, first response byte and transfer completion, respectively, as defined by curl. A fixed \texttt{--resolve} mapping makes the name-lookup field different from an external DNS measurement. \texttt{time\_connect} describes TCP connection timing in curl's documentation and must not automatically be interpreted as the same event for QUIC. The selected HTTP/3 backend and trace are checked before interpreting \texttt{time\_appconnect} as a comparable secure-ready event \href{https://curl.se/docs/manpage.html}{(curl manual, write-out variables)}.
+
+A page run is complete when every required resource meets its predeclared response-status and content-integrity checks before the timeout. A failed resource marks the run incomplete and is counted in its failure rate. For S3, report request-level success counts and run-level completion separately, with the number of clients launched in each run. The strict HTTP/3 case must verify the actual negotiated version; \texttt{curl --http3} can fall back, while \texttt{--http3-only} requests HTTP/3 without fallback \href{https://curl.se/docs/manpage.html}{(curl manual, HTTP/3 options)}. Test fallback as the separate S4 configuration.
+
+For the page workload, the start is the browser's CDP request event for the main document and the end is the last completion event for the 11 required responses, provided their status, protocol and hashes pass. Both use the same CDP monotonic clock; collector startup and subsequent hash processing are outside this timing interval. The waterfall derives from the corresponding request records; an observed response-headers event is identified as such unless a first-byte boundary is independently validated. The network operator records the qdisc before and after each run, including counter deltas and restoration. A drop counter alone does not establish the realized random-loss percentage; estimating that fraction requires validated packet accounting at both sides of the impairment point.
+
+For each scenario and metric, report completed-run count, median and range, together with failure and timeout counts. Use the difference defined in Equation~\eqref{eq:stack-difference}; when a relative difference is useful, divide it by the nonzero HTTP/2 median and multiply by 100. Interpret timing summaries alongside failure rates. The five-run minimum supports a descriptive demonstration; additional repetitions are needed for stronger claims about variability or tail percentiles.
+
+\subsection{Artifacts, Traceability, and Run Procedure}
+Before a run, save a manifest identifying scenario, resource set, topology, configuration, versions, impairment direction and level, clock, randomization seed, and planned measurements. A run record links the experiment and run IDs to protocol, start/end times, exit status, raw timing, traffic capture, server/client logs, and failure details. Session secrets used for authorized decryption are sensitive: store them separately with restricted access, and keep them out of shared artifacts.
+
+The reproducible procedure is: reset state; validate the manifest and protocol support; start capture; run the selected configuration and scenario; save outputs and status; reset; run the paired configuration; then generate a scorecard from retained raw data. The accompanying demo specification defines the required collector interface, acceptance suite, proposed Caddy configuration and command templates for curl, isolated netem, capture and key logging. The workload, collector, runner, analyzer and testbed acceptance suite are implementation deliverables. The operator must validate the environment and record actual commands, impairment levels, timeouts and artifact paths. A reviewer should be able to trace each scorecard value to its source and rerun the documented procedure.
+
+\section{Results}
+\subsection{Protocol and Setup Validation}
+Report negotiated versions, certificate-validation outcomes, access to identical resources, and capture/decryption status. Link each outcome to its run ID and retained evidence.
+
+\subsection{Connection and Page Performance}
+Present measured S0--S3 results by condition and protocol: run counts, medians, ranges, failures, and the defined differences. Include S4 outcomes if that optional case is executed. Figures should label units, workload, and impairment settings. Show the data even when HTTP/3 performs worse.
+
+\subsection{Packet-Level Observations}
+Use timestamped trace evidence to describe the handshake and, where visible, stream and recovery events. Relate each observation to the corresponding scenario and run; distinguish direct observations from interpretations.
 
 \section{Discussion}
-\todoq{Điều gì giải thích các kết quả? Trường hợp nào hệ thống hoạt động kém, chưa hỗ trợ hoặc chưa được kiểm chứng? Rủi ro khi áp dụng thực tế và giới hạn về tính khái quát là gì?}
-\subsectioncontract{Interpret results against the design hypothesis, name observed failure boundaries and distinguish implementation limitation, experimental limitation and external-validity limitation.}{Forward references to concrete results, failed runs or missing experiments; no new experiment result may appear first here.}{Repeating Section~7, dismissing negative results, or presenting speculation as measured fact.}
+Interpret the results against the hypotheses in Section~\ref{sec:scenarios}. Discuss the contributions of RTT, loss, workload, congestion control, client/server implementations, and measurement boundaries. Address cost and deployment constraints using evidence actually collected, and identify which conclusions extend only to the tested environment.
 
 \section{Conclusion and Future Work}
-\todoq{Tóm tắt vấn đề, giải pháp và bằng chứng mạnh nhất; không nêu claim mới. Dự án đã trả lời câu hỏi ban đầu tới đâu và ba hướng phát triển tiếp theo là gì?}
-\subsectioncontract{A short answer to the original problem statement, limited to supported results; 2--3 future experiments/features with measurable success criteria.}{Every conclusion points back to a result/requirement; future work names what would be measured next.}{A sales pitch, a list of unsupported achievements, or vague future work such as ``improve performance''.}
+Answer the research question using the measured comparisons and their conditions. Summarize the strongest evidence, the observed limitations, and specific follow-up experiments. Complete this section after the results are available.
 
 \section*{References}
 \addcontentsline{toc}{section}{References}
+\begin{itemize}
+\item curl project, ``curl manual,'' options \texttt{--http3} and \texttt{--http3-only}. \url{https://curl.se/docs/manpage.html}.
+\item Brutlag, J., ``Speed Matters,'' Google Research, 2009. \url{https://research.google/blog/speed-matters/}.
+\item Postel, J., ``User Datagram Protocol,'' RFC 768, 1980. \url{https://www.rfc-editor.org/rfc/rfc768.html}.
+\item Dierks, T. and Rescorla, E., ``The Transport Layer Security (TLS) Protocol Version 1.2,'' RFC 5246, 2008. \url{https://www.rfc-editor.org/rfc/rfc5246.html}.
+\item Rescorla, E., ``The Transport Layer Security (TLS) Protocol Version 1.3,'' RFC 8446, 2018. \url{https://www.rfc-editor.org/rfc/rfc8446.html}.
+\item Iyengar, J. and Swett, I. (eds.), ``QUIC Loss Detection and Congestion Control,'' RFC 9002, 2021. \url{https://www.rfc-editor.org/rfc/rfc9002.html}.
+\item Krasic, C., Bishop, M., and Frindell, A. (ed.), ``QPACK: Field Compression for HTTP/3,'' RFC 9204, 2022. \url{https://www.rfc-editor.org/rfc/rfc9204.html}.
+\item Eddy, W. (ed.), ``Transmission Control Protocol (TCP),'' RFC 9293, 2022. \url{https://www.rfc-editor.org/rfc/rfc9293.html}.
+\item HTTP Archive, ``Page Weight,'' \textit{The 2024 Web Almanac}, 2024. \url{https://almanac.httparchive.org/en/2024/page-weight}.
+\item Meta Engineering, ``How Facebook is bringing QUIC to billions,'' 2020. \url{https://engineering.fb.com/2020/10/21/networking-traffic/how-facebook-is-bringing-quic-to-billions/}.
+\item Iyengar, J. and Thomson, M. (eds.), ``QUIC: A UDP-Based Multiplexed and Secure Transport,'' RFC 9000, 2021. \url{https://www.rfc-editor.org/rfc/rfc9000.html}.
+\item Thomson, M. and Turner, S. (eds.), ``Using TLS to Secure QUIC,'' RFC 9001, 2021. \url{https://www.rfc-editor.org/rfc/rfc9001.html}.
+\item Thomson, M. and Benfield, C. (eds.), ``HTTP/2,'' RFC 9113, 2022. \url{https://www.rfc-editor.org/rfc/rfc9113.html}.
+\item Bishop, M. (ed.), ``HTTP/3,'' RFC 9114, 2022. \url{https://www.rfc-editor.org/rfc/rfc9114.html}.
+\item Trevisan, M., Giordano, D., Drago, I. and Khatouni, A. S., ``Measuring HTTP/3: Adoption and Performance,'' 2021. \url{https://arxiv.org/abs/2102.12358}.
+\item Zhang, X. et al., ``QUIC is not Quick Enough over Fast Internet,'' Proceedings of the ACM Web Conference 2024, pp. 2713--2722. \url{https://doi.org/10.1145/3589334.3645323}.
+\item Zhang, Z. et al., ``PBQ-Enhanced QUIC: QUIC with Deep Reinforcement Learning Congestion Control Mechanism,'' \textit{Entropy}, vol. 25, no. 2, 294, 2023. \url{https://doi.org/10.3390/e25020294}.
+\end{itemize}
 \todoq{Thêm các paper, RFC, documentation và tài liệu tool đã trích dẫn theo một chuẩn thống nhất.}
 \subsectioncontract{One consistent citation style; cite RFCs, external theory, datasets, tools and claims that are not derived by the project.}{Bibliography source file and resolved DOI/URL/RFC identifiers where applicable.}{A references dump never cited in text, unverifiable links, or citations that do not support the adjacent claim.}
 

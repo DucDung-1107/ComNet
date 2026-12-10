@@ -1,38 +1,40 @@
 \contentsline {section}{\numberline {1}Introduction}{1}{section.2}%
-\contentsline {subsection}{\numberline {1.1}Motivation and Context}{1}{subsection.3}%
-\contentsline {subsection}{\numberline {1.2}Problem Statement}{1}{subsection.4}%
-\contentsline {subsection}{\numberline {1.3}Contributions and Report Organization}{1}{subsection.5}%
-\contentsline {section}{\numberline {2}Background and Preliminaries}{2}{section.6}%
-\contentsline {subsection}{\numberline {2.1}Networking Concepts and Protocols}{2}{subsection.7}%
-\contentsline {subsection}{\numberline {2.2}Metrics and Baselines}{2}{subsection.8}%
-\contentsline {subsection}{\numberline {2.3}Related Approaches}{2}{subsection.9}%
-\contentsline {section}{\numberline {3}Problem Setup and Requirements}{3}{section.10}%
-\contentsline {subsection}{\numberline {3.1}Scope, Actors and Use Cases}{3}{subsection.11}%
-\contentsline {subsection}{\numberline {3.2}Functional Requirements}{3}{subsection.12}%
-\contentsline {subsection}{\numberline {3.3}Non-functional Requirements}{3}{subsection.13}%
-\contentsline {section}{\numberline {4}Proposed System and Design}{4}{section.14}%
-\contentsline {subsection}{\numberline {4.1}System Overview}{4}{subsection.15}%
-\contentsline {subsection}{\numberline {4.2}Component Design}{4}{subsection.16}%
-\contentsline {subsection}{\numberline {4.3}Reliability and Security Design}{4}{subsection.17}%
-\contentsline {section}{\numberline {5}System Demonstration and Evaluation Methodology}{5}{section.18}%
-\contentsline {subsection}{\numberline {5.1}High-Impact Demonstration Design}{5}{subsection.19}%
-\contentsline {subsection}{\numberline {5.2}Demonstration Storyboard}{6}{subsection.20}%
-\contentsline {subsection}{\numberline {5.3}Demonstration Story: Observe, Stress, Recover, Verify}{7}{subsection.22}%
-\contentsline {subsection}{\numberline {5.4}Showcase Scenarios}{8}{subsection.27}%
-\contentsline {subsection}{\numberline {5.5}Showcase Acceptance Protocol}{8}{subsection.29}%
-\contentsline {subsubsection}{\numberline {5.5.1}Pre-demo gate}{8}{subsubsection.30}%
-\contentsline {subsubsection}{\numberline {5.5.2}Mandatory old-versus-new comparison}{9}{subsubsection.32}%
-\contentsline {subsubsection}{\numberline {5.5.3}Required scenario matrix and numerical outputs}{10}{subsubsection.37}%
-\contentsline {subsubsection}{\numberline {5.5.4}Live operator script}{11}{subsubsection.39}%
-\contentsline {subsubsection}{\numberline {5.5.5}Artifact package required after every run}{12}{subsubsection.46}%
-\contentsline {subsection}{\numberline {5.6}Experimental Architecture}{12}{subsection.47}%
-\contentsline {subsection}{\numberline {5.7}Measurement Protocol and Success Criteria}{13}{subsection.53}%
-\contentsline {subsection}{\numberline {5.8}What Makes the Demonstration Memorable}{13}{subsection.55}%
-\contentsline {section}{\numberline {6}Results and Evaluation}{14}{section.57}%
-\contentsline {subsection}{\numberline {6.1}Functional Validation}{14}{subsection.58}%
-\contentsline {subsection}{\numberline {6.2}Quantitative Results}{15}{subsection.59}%
-\contentsline {subsection}{\numberline {6.3}Comparison Against Baselines}{15}{subsection.60}%
-\contentsline {section}{\numberline {7}Discussion}{15}{section.61}%
-\contentsline {section}{\numberline {8}Conclusion and Future Work}{16}{section.62}%
-\contentsline {section}{References}{16}{section*.63}%
-\contentsline {section}{\numberline {A}Supplementary Material}{16}{appendix.64}%
+\contentsline {subsection}{\numberline {1.1}Motivation and Problem Statement}{1}{subsection.3}%
+\contentsline {subsection}{\numberline {1.2}Contributions}{2}{subsection.4}%
+\contentsline {section}{\numberline {2}Background and Preliminaries}{3}{section.5}%
+\contentsline {subsection}{\numberline {2.1}Networking Concepts and Protocols}{3}{subsection.6}%
+\contentsline {subsubsection}{\numberline {2.1.1}Web delivery and the protocol stack}{3}{subsubsection.7}%
+\contentsline {subsubsection}{\numberline {2.1.2}TCP: connection establishment and reliable delivery}{4}{subsubsection.9}%
+\contentsline {subsubsection}{\numberline {2.1.3}TLS: authentication and encrypted records}{5}{subsubsection.11}%
+\contentsline {subsubsection}{\numberline {2.1.4}HTTP/2 multiplexing and transport head-of-line blocking}{5}{subsubsection.13}%
+\contentsline {subsubsection}{\numberline {2.1.5}Four limitations of the traditional stack}{6}{subsubsection.15}%
+\contentsline {subsubsection}{\numberline {2.1.6}QUIC: transport and security over UDP}{6}{subsubsection.20}%
+\contentsline {paragraph}{Faster secure establishment.}{7}{section*.21}%
+\contentsline {paragraph}{Packet protection and evolution.}{7}{section*.22}%
+\contentsline {paragraph}{Independent stream delivery and recovery.}{7}{section*.24}%
+\contentsline {paragraph}{Connection migration.}{8}{section*.25}%
+\contentsline {subsubsection}{\numberline {2.1.7}HTTP/3: mapping HTTP onto QUIC}{8}{subsubsection.27}%
+\contentsline {paragraph}{Header compression with QPACK.}{9}{section*.28}%
+\contentsline {subsubsection}{\numberline {2.1.8}Comparison and implications}{9}{subsubsection.29}%
+\contentsline {section}{\numberline {3}Problem Setup and Evaluation Objectives}{10}{section.31}%
+\contentsline {subsection}{\numberline {3.1}Research Question and Comparison}{10}{subsection.32}%
+\contentsline {subsection}{\numberline {3.2}Variables, Units, and Outcomes}{11}{subsection.34}%
+\contentsline {subsection}{\numberline {3.3}Objectives and Observable Evidence}{11}{subsection.36}%
+\contentsline {subsection}{\numberline {3.4}Experimental Conditions and Controls}{12}{subsection.41}%
+\contentsline {section}{\numberline {4}Demo and Experimental Design}{12}{section.42}%
+\contentsline {subsection}{\numberline {4.1}Testbed Architecture}{12}{subsection.43}%
+\contentsline {subsection}{\numberline {4.2}Assignment Requirements and Acceptance Evidence}{13}{subsection.44}%
+\contentsline {subsection}{\numberline {4.3}Demonstration Flow}{14}{subsection.46}%
+\contentsline {subsection}{\numberline {4.4}Scenarios and Hypotheses}{15}{subsection.52}%
+\contentsline {paragraph}{Proposed pilot matrix.}{16}{section*.54}%
+\contentsline {paragraph}{Predeclared comparisons.}{16}{section*.55}%
+\contentsline {subsection}{\numberline {4.5}Measurement and Analysis}{16}{subsection.56}%
+\contentsline {subsection}{\numberline {4.6}Artifacts, Traceability, and Run Procedure}{17}{subsection.57}%
+\contentsline {section}{\numberline {5}Results}{18}{section.58}%
+\contentsline {subsection}{\numberline {5.1}Protocol and Setup Validation}{18}{subsection.59}%
+\contentsline {subsection}{\numberline {5.2}Connection and Page Performance}{18}{subsection.60}%
+\contentsline {subsection}{\numberline {5.3}Packet-Level Observations}{18}{subsection.61}%
+\contentsline {section}{\numberline {6}Discussion}{18}{section.62}%
+\contentsline {section}{\numberline {7}Conclusion and Future Work}{18}{section.63}%
+\contentsline {section}{References}{19}{section*.64}%
+\contentsline {section}{\numberline {A}Supplementary Material}{20}{appendix.65}%
