@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "encoding": "identity",
+  "resources": [
+    {
+      "id": "R01",
+      "path": "/index.html",
+      "status": 200,
+      "bytes": 1541,
+      "sha256": "10f2eb060a03885e611ff7288ee3c5abfd43535d89b5abb6eb7ba9c4428fe44b"
+    },
+    {
+      "id": "R02",
+      "path": "/assets/site.css",
+      "status": 200,
+      "bytes": 700,
+      "sha256": "d20e0862174c67d0e142f6dd431b9a92d0563db986c1d98ab46b33974ef0026d"
+    },
+    {
+      "id": "R03",
+      "path": "/assets/site.js",
+      "status": 200,
+      "bytes": 427,
+      "sha256": "e64a55f7d43351d8dea5fd48263b049ac0824b3dcd7bf18875c01c603968fec1"
+    },
+    {
+      "id": "R04",
+      "path": "/assets/image-01.png",
+      "status": 200,
+      "bytes": 96985,
+      "sha256": "917b611087adf7a84a5b6153325017378294999f521502a6dab8821cd424df09"
+    },
+    {
+      "id": "R05",
+      "path": "/assets/image-02.png",
+      "status": 200,
+      "bytes": 96985,
+      "sha256": "5268374dbdbc8ae4236996a1b253650f82aac6a5938911fd16e6147955d050f9"
+    },
+    {
+      "id": "R06",
+      "path": "/assets/image-03.png",
+      "status": 200,
+      "bytes": 96985,
+      "sha256": "31ace7d5436cb6e3ca9e3dbdb8c0c4c35695f3add493529e464075ae9232fe6d"
+    },
+    {
+      "id": "R07",
+      "path": "/assets/image-04.png",
+      "status": 200,
+      "bytes": 96985,
+      "sha256": "c3292f07820de666d3321e80a058d53451d15ddedc87e3bdf579b5886be3a19a"
+    },
+    {
+      "id": "R08",
+      "path": "/assets/image-05.png",
+      "status": 200,
+      "bytes": 96985,
+      "sha256": "87ff3650be192c1a7afc0243065256814181bf6497c1bcb74332066c8ec2e8dd"
+    },
+    {
+      "id": "R09",
+      "path": "/assets/image-06.png",
+      "status": 200,
+      "bytes": 96985,
+      "sha256": "e27ea5b3f53743b6d4d0295587fdb294329def718755b848b765f4092a5c5a6c"
+    },
+    {
+      "id": "R10",
+      "path": "/assets/image-07.png",
+      "status": 200,
+      "bytes": 96985,
+      "sha256": "a7140cfc714bc711acb944be1de30bf051b8993a6e9197f4bb56e1dbd7e48c37"
+    },
+    {
+      "id": "R11",
+      "path": "/assets/image-08.png",
+      "status": 200,
+      "bytes": 96985,
+      "sha256": "2c845d4f37fe78199170fd360deaba8c67e564004133ed9dc561d2e98bf5fedd"
+    }
+  ]
+}

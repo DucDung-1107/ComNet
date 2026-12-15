@@ -1,0 +1,4 @@
+site/*.html text eol=lf
+site/assets/*.css text eol=lf
+site/assets/*.js text eol=lf
+site/assets/*.png binary

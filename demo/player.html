@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page journey · ComNet</title>
+<style>
+  :root { font-family: system-ui, sans-serif; color: #dbe8ee; background: #111b23; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { max-width: 1260px; margin: auto; padding: clamp(16px, 4vw, 48px); }
+  h1 { font-size: clamp(2rem, 5vw, 3.6rem); margin: .4rem 0; letter-spacing: -.045em; }
+  h2, h3 { margin-top: 0; }
+  p { line-height: 1.45; }
+  a { color: #a5d9f4; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .15em; color: #a4bbca; font-size: .78rem; }
+  .toolbar, .comparison { display: flex; gap: .8rem; flex-wrap: wrap; align-items: center; }
+  .comparison { align-items: stretch; margin: 1rem 0; }
+  label { display: grid; gap: .25rem; font-size: .82rem; }
+  select, button, .action { font: inherit; padding: .45rem .65rem; border: 1px solid #547080; border-radius: .35rem;
+    color: inherit; background: #243643; }
+  button, select, summary { cursor: pointer; }
+  button:hover, button:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid #a5d9f4; }
+  .toolbar button, .toolbar a { align-self: end; }
+  .card { background: #192732; padding: 1rem; border: 1px solid #384e5c; border-radius: .7rem; min-width: 0; }
+  .comparison .card { flex: 1 1 405px; border-top: 4px solid var(--stack); }
+  .b0 { --stack: #78b8ff; } .p1 { --stack: #5bdac4; }
+  .muted { color: #adbfcc; font-size: .85rem; }
+  .stats { font-variant-numeric: tabular-nums; }
+  .axis, .waterfall-row { display: grid; grid-template-columns: minmax(85px, 28%) 1fr; gap: .45rem; align-items: center; }
+  .axis-scale { display: flex; justify-content: space-between; font-size: .75rem; }
+  .waterfall-row { margin: .32rem 0; }
+  .waterfall-row button { font-size: .75rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
+  .track { position: relative; height: .68rem; background: repeating-linear-gradient(90deg,#365161 0 1px,transparent 1px 25%); }
+  .bar { position: absolute; height: 100%; border-radius: .25rem; background: var(--stack); min-width: 2px; }
+  .bar.failed { background: #ff9a88; } .bar.pending { opacity: .2; } .bar.active { opacity: .55; }
+  .failure { color: #ffb0a4; }
+  .trace-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,330px),1fr)); gap: .9rem; }
+  .trace-layout label { margin-bottom: .6rem; }
+  section { margin: 1rem 0; }
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; min-width: 100%; font-size: .86rem; font-variant-numeric: tabular-nums; }
+  th, td { padding: .6rem .55rem; border-bottom: 1px solid #384e5c; white-space: nowrap; text-align: left; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; color: #c6d9e4; }
+  .links { display: flex; gap: .65rem; flex-wrap: wrap; }
+  img { display: block; max-width: min(100%, 460px); margin-top: .5rem; border-radius: .4rem; }
+</style>
+<header>
+  <div class="eyebrow" id="experiment">Recorded evidence</div>
+  <h1>Page journey</h1>
+  <p class="muted" id="condition"></p>
+  <div class="toolbar">
+    <label>Condition<select id="scene"></select></label>
+    <label>Recorded pair<select id="pair"></select></label>
+    <button type="button" id="play">Play waterfall</button>
+    <a class="action" href="#verdict">Scorecard</a>
+  </div>
+</header>
+<main>
+  <div class="comparison" id="comparison"></div>
+  <section class="card trace-layout" aria-label="Evidence details">
+    <div><h2>Packet evidence</h2><label>Captured event<select id="events"></select></label>
+      <div class="links" id="trace-links"></div><pre id="packet"></pre>
+    </div>
+    <div><h2>Resource evidence</h2><div id="resource-link"></div><pre id="resource">Select a waterfall row.</pre></div>
+  </section>
+  <section class="card" id="verdict"><h2>Scorecard</h2>
+    <p class="muted">Timing cells show a median and [minimum, maximum]. Select a value to inspect the included runs.</p>
+    <div class="links"><a href="ledger.csv">Attempt ledger</a><a href="manifest.yaml">Experiment manifest</a>
+      <a href="scorecard.md">Markdown scorecard</a><a href="validation.json">Acceptance gates</a></div>
+    <div class="table-wrap" id="score"></div><pre id="membership"></pre>
+  </section>
+</main>
+<script>
+const data = /* EXPERIMENT_DATA */null;
+const $ = id => document.getElementById(id);
+const element = (tag, text, className) => {
+  const node = document.createElement(tag);
+  if (text != null) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+};
+const link = (label, url) => Object.assign(element('a', label), {href: url});
+const option = (label, value) => Object.assign(element('option', label), {value});
+const ms = value => value === '' || value == null ? 'Unavailable' : `${Number(value).toFixed(2)} ms`;
+const delta = (point, start) => point == null || start == null ? null : (point - start) * 1000;
+let bars = [], axis = 1, timer = null, playStart = 0, position = 0, selectedEvents = [];
+
+function setBars(elapsed) {
+  for (const {bar, start, end} of bars) {
+    bar.classList.toggle('pending', elapsed < start);
+    bar.classList.toggle('active', start <= elapsed && elapsed < end);
+    bar.style.width = `${100 * Math.max(0, Math.min(end, elapsed) - start) / axis}%`;
+  }
+}
+function stopPlayback(reset) {
+  clearInterval(timer); timer = null;
+  if (reset) { position = 0; setBars(axis); }
+  $('play').textContent = reset ? 'Play waterfall' : 'Resume waterfall';
+}
+$('play').onclick = () => {
+  if (!bars.length) return;
+  if (timer) { stopPlayback(false); return; }
+  const scale = Math.max(1, 2500 / axis);
+  playStart = performance.now() - position * scale;
+  $('play').textContent = 'Pause waterfall';
+  timer = setInterval(() => {
+    position = (performance.now() - playStart) / scale;
+    setBars(position);
+    if (position >= axis) stopPlayback(true);
+  }, 33);
+};
+
+function watercard(stack, run, clientIndex) {
+  const card = element('article', null, `card ${stack.toLowerCase()}`);
+  const name = stack === 'B0' ? 'HTTP/2' : 'HTTP/3';
+  card.append(element('h2', `${name} · ${stack}`));
+  if (!run) { card.append(element('p', 'No attempt in this pair.')); return card; }
+  const client = run.page[clientIndex];
+  const expected = stack === 'B0' ? 'h2' : 'h3';
+  const versions = [...new Set((client?.resources || []).map(r => r.protocol).filter(Boolean))];
+  const protocol = versions.length ? versions.join(', ') : run.curl?.actual_version || 'Unavailable';
+  card.append(element('p', `${run.run_id} · ${run.state} · observed ${protocol}`, run.state === 'complete' ? 'muted' : 'failure'));
+  card.append(element('p', `TTFB ${ms(run.ttfb_ms)}  /  Page ${ms(run.page_ms)}`, 'stats'));
+  if (run.tcp_connect_ms) card.append(element('p', `TCP connect ${ms(run.tcp_connect_ms)}`, 'muted stats'));
+  if (run.reason) {
+    const details = element('details');
+    details.append(element('summary', 'Failure details', 'failure'), element('p', run.reason));
+    card.append(details);
+  }
+  if (!client) return card;
+  if (client.resources.length) {
+    const scale = element('div', null, 'axis');
+    const ticks = element('div', null, 'axis-scale');
+    ticks.append(...[0, .25, .5, .75, 1].map(t => element('span', `${Math.round(axis * t)}`)));
+    scale.append(element('span', 'Request / ms', 'muted'), ticks);
+    card.append(scale);
+  }
+  for (const item of client.resources) {
+    const line = element('div', null, 'waterfall-row'), track = element('div', null, 'track');
+    const start = delta(item.start, client.page_start), end = delta(item.finish ?? item.failed_at, client.page_start);
+    const failed = item.state !== 'complete' || item.protocol !== expected;
+    const name = element('button', `${item.resource_id} ${item.path.split('/').at(-1)}${failed ? ' ×' : ''}`, failed ? 'failure' : '');
+    name.type = 'button';
+    name.title = `${item.path} · ${item.state}`;
+    name.onclick = () => {
+      $('resource').textContent = `${run.run_id}\n${item.url}\nRequest ID ${item.request_id ?? 'unavailable'}\n` +
+        `Start ${ms(start)} · response event ${ms(delta(item.headers, client.page_start))} · end ${ms(end)}\n` +
+        `HTTP ${item.protocol ?? 'unavailable'} · status ${item.status ?? 'unavailable'} · ${item.state}\n` +
+        `Connection ID ${item.connection_id ?? 'unavailable'} · bytes ${item.body_bytes ?? 'unavailable'}\n${item.reasons.join('\n')}`;
+      $('resource-link').replaceChildren(link('Open CDP record', `${run.artifact}/page/resources.json`));
+    };
+    if (start != null && end != null && end >= start) {
+      const bar = element('span', null, `bar${failed ? ' failed' : ''}`);
+      bar.style.left = `${start / axis * 100}%`;
+      track.append(bar); bars.push({bar, start, end});
+    }
+    line.append(name, track); card.append(line);
+  }
+  if (run.page.length > 1) {
+    const label = element('label', `${run.page_clients_complete}/${run.page_client_attempts} clients completed`);
+    const picker = element('select');
+    picker.append(...run.page.map((page, index) => option(`Client ${page.client}`, index)));
+    picker.value = clientIndex;
+    picker.onchange = () => { chosenClients[stack] = Number(picker.value); renderPair(); };
+    label.append(picker); card.append(label);
+  }
+  if (run.screenshot) {
+    const details = element('details');
+    details.append(element('summary', 'Recorded page preview'), Object.assign(element('img'), {src: run.screenshot, alt: 'Captured page'}));
+    card.append(details);
+  }
+  return card;
+}
+
+function showPacket() {
+  const event = selectedEvents[$('events').value];
+  if (!event) { $('packet').textContent = 'No trace event available for this pair.'; $('trace-links').replaceChildren(); return; }
+  const p = event.packet;
+  $('packet').textContent = `${event.run}\n${event.label}\nFrame ${p['frame.number']} · capture epoch ${p['frame.time_epoch']} s\n` +
+    `${p['ip.src']} → ${p['ip.dst']}\n` + (p['quic.stream.stream_id'] ? `Stream ID(s) ${p['quic.stream.stream_id']}\n` : '') +
+    'CDP and packet clocks are displayed independently.';
+  const capture = event.capture_available ? link('Open capture', event.capture) :
+    element('span', 'Raw capture available in the full local experiment.', 'muted');
+  $('trace-links').replaceChildren(capture, link('Open decoded fields', event.export));
+}
+$('events').onchange = showPacket;
+const chosenClients = {B0: 0, P1: 0};
+function renderPair() {
+  stopPlayback(true); bars = [];
+  $('resource').textContent = 'Select a waterfall row.'; $('resource-link').replaceChildren();
+  const pair = data.runs.filter(run => run.condition === $('scene').value && run.pair === $('pair').value);
+  const first = pair[0];
+  $('condition').textContent = first ?
+    `${first.scenario} · ${first.delay_ms} ms added delay · ${first.loss_percent}% configured loss · server → client · sequential runs, relative to each navigation` : 'No recorded runs.';
+  axis = Math.max(1, ...pair.flatMap(run => {
+    const page = run.page[chosenClients[run.stack]];
+    return (page?.resources || []).map(item => delta(item.finish ?? item.failed_at, page.page_start) ?? 0);
+  }));
+  $('comparison').replaceChildren(...['B0', 'P1'].map(stack => watercard(stack, pair.find(run => run.stack === stack), chosenClients[stack])));
+  $('play').disabled = bars.length === 0;
+  setBars(axis);
+  selectedEvents = pair.flatMap(run => run.traces.map(event => ({...event, run: run.run_id, stack: run.stack})));
+  $('events').replaceChildren(...selectedEvents.map((event, index) => option(`${event.stack} · ${event.label}`, index)));
+  showPacket();
+}
+function chooseCondition() {
+  const pairs = [...new Set(data.runs.filter(run => run.condition === $('scene').value).map(run => run.pair))];
+  $('pair').replaceChildren(...pairs.map(value => option(`Pair ${value}`, value)));
+  changePair();
+}
+function changePair() { chosenClients.B0 = chosenClients.P1 = 0; renderPair(); }
+
+function renderScore() {
+  const table = element('table'), head = element('tr');
+  head.append(...['Condition', 'Metric', 'HTTP/2', 'HTTP/3', 'Δ H3 − H2', 'Complete / attempted / scheduled'].map(t => element('th', t)));
+  const thead = element('thead'), tbody = element('tbody'); thead.append(head); table.append(thead, tbody);
+  const membership = (stack, stat, group) => {
+    const node = $('membership');
+    const ids = stat?.run_ids || group.stacks[stack].run_ids;
+    node.replaceChildren(element('strong', `${group.condition} · ${stack}`), document.createTextNode('\n'));
+    for (const id of ids) {
+      const run = data.runs.find(row => row.run_id === id);
+      node.append(link(id, `${run.artifact}/outcome.json`), document.createTextNode(` · ${run.state}\n`));
+    }
+    if (group.stacks[stack].failed.length) node.append(`Failed attempts: ${group.stacks[stack].failed.join(', ')}`);
+  };
+  for (const group of data.scorecard) {
+    for (const [key, label] of Object.entries(data.metrics)) {
+      const stacks = ['B0','P1'];
+      const stats = stacks.map(stack => group.stacks[stack].metrics[key]);
+      if (!stats.some(Boolean)) continue;
+      const row = element('tr'); row.append(element('td', group.condition), element('td', label));
+      for (const [index, stat] of stats.entries()) {
+        const cell = element('td');
+        if (stat) {
+          const button = element('button', `${stat.median.toFixed(2)} [${stat.min.toFixed(2)}, ${stat.max.toFixed(2)}]`);
+          button.onclick = () => membership(stacks[index], stat, group); cell.append(button);
+        } else cell.textContent = 'Unavailable';
+        row.append(cell);
+      }
+      row.append(element('td', ms(group.delta[key])));
+      const counts = element('td');
+      for (const stack of stacks) {
+        const result = group.stacks[stack];
+        const clients = result.attempted_clients > result.attempted ? `; clients ${result.complete_clients}/${result.attempted_clients}` : '';
+        const button = element('button', `${stack} ${result.complete}/${result.attempted}/${result.scheduled}${clients}`);
+        button.onclick = () => membership(stack, null, group); counts.append(button, ' ');
+      }
+      row.append(counts); tbody.append(row);
+    }
+  }
+  $('score').replaceChildren(table);
+}
+if (data) {
+  $('experiment').textContent = `Recorded · ${data.manifest.experiment_id} · ${data.manifest.started_utc.slice(0, 10)} · ${data.workload.length} resources`;
+  $('scene').append(...data.scorecard.map(group => option(group.condition, group.condition)));
+  $('scene').onchange = chooseCondition; $('pair').onchange = changePair;
+  chooseCondition(); renderScore();
+}
+</script>
+</html>
