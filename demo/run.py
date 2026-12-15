@@ -151,12 +151,14 @@ def browser_request(lab, directory, stack, clients, deadline, manifest, screensh
     return outcomes
 
 
-def attempt(lab, state, deadline, resources, manifest, screenshot=False):
+def attempt(lab, state, deadline, resources, manifest, screenshot=False, preflight=False):
     stack = state['stack']
-    directory = lab.artifact / ('warmup' if state['warmup'] else stack.lower()) / state['run_id']
+    folder = 'preflight' if preflight else 'warmup' if state['warmup'] else stack.lower()
+    directory = lab.artifact / folder / state['run_id']
     directory.mkdir(parents=True)
-    row = {**state, 'state': 'failed', 'artifact': directory.relative_to(lab.artifact).as_posix()}
-    print(f"{state['run_id']} {'(warm-up)' if state['warmup'] else ''}", flush=True)
+    row = {**state, 'state': 'failed', 'artifact': directory.relative_to(lab.artifact).as_posix(),
+           'started_utc': datetime.now(timezone.utc).isoformat()}
+    print(f"{state['run_id']} ({folder})", flush=True)
     reasons = []
     timed_out = False
     try:
@@ -197,6 +199,7 @@ def attempt(lab, state, deadline, resources, manifest, screenshot=False):
             row['state'] = 'timed_out'
     finally:
         row['reason'] = ' | '.join(reasons)
+        row['ended_utc'] = datetime.now(timezone.utc).isoformat()
         write_json(directory / 'outcome.json', row)
         if not state['warmup']:
             with (lab.artifact / 'ledger.csv').open('a', newline='', encoding='utf-8') as file:
@@ -204,6 +207,19 @@ def attempt(lab, state, deadline, resources, manifest, screenshot=False):
         print(f"  {row['state']}: {row.get('ttfb_ms', '')} TTFB ms / {row.get('page_ms', '')} page ms "
               + row['reason'][:600], flush=True)
     return row
+
+
+def validate_preflight(lab, deadline, resources, manifest):
+    warmups = schedule([CONDITIONS[0], CONDITIONS[5]], 0)
+    outcomes = [attempt(lab, item, deadline, resources, manifest, preflight=True) for item in warmups]
+    trace_file = lab.artifact / 'preflight/S0-d0-l0-c1-p00-p1/curl/trace.json'
+    trace = json.loads(trace_file.read_text(encoding='utf-8')) if trace_file.is_file() else {}
+    decoded = bool(trace.get('key_log_nonempty') and trace.get('first_1rtt_stream'))
+    passed = all(row['state'] == 'complete' for row in outcomes) and decoded
+    write_json(lab.artifact / 'preflight/result.json', {'passed': passed, 'decoded_1rtt_stream': decoded,
+               'runs': [row['artifact'] for row in outcomes]})
+    if not passed:
+        raise RuntimeError('Preflight failed. See preflight/result.json and the linked attempts')
 
 
 def main():
@@ -230,6 +246,7 @@ def main():
     resources = verify()
     retained = args.keep_keys.resolve() if args.keep_keys else None
     if retained and (retained == output or output in retained.parents or retained in output.parents
+                     or retained == ROOT.parent or ROOT.parent in retained.parents
                      or re.match(r'/mnt/[a-z](/|$)', str(retained))):
         parser.error('--keep-keys requires a separate private Linux directory')
     output.mkdir(parents=True)
@@ -259,6 +276,8 @@ def main():
     (output / 'environment.txt').write_text('\n\n'.join(environment) + '\n', encoding='utf-8')
     outcomes = []
     with Lab(output, args.curl) as lab:
+        if args.profile == 'full':
+            validate_preflight(lab, deadline, resources, manifest)
         lab.retained_keys = retained
         for run in plan:
             outcomes.append(attempt(lab, run, deadline, resources, manifest, screenshot=args.profile != 'full'))

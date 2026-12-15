@@ -136,6 +136,7 @@ class Lab:
         (network / 'listeners.txt').write_text(listeners, encoding='utf-8')
         fingerprint = shell(['openssl', 'x509', '-in', self.ca, '-noout', '-fingerprint', '-sha256']).stdout
         (network / 'ca-fingerprint.txt').write_text(fingerprint, encoding='utf-8')
+        shutil.copyfile(self.ca, network / 'lab-ca.crt')
         db = self.private / 'home/.pki/nssdb'
         db.mkdir(parents=True)
         self.env['COMNET_NSS_DB'] = str(db)

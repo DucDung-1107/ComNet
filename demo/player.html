@@ -119,7 +119,10 @@ function watercard(stack, run, clientIndex) {
   const versions = [...new Set((client?.resources || []).map(r => r.protocol).filter(Boolean))];
   const protocol = versions.length ? versions.join(', ') : run.curl?.actual_version || 'Unavailable';
   card.append(element('p', `${run.run_id} · ${run.state} · observed ${protocol}`, run.state === 'complete' ? 'muted' : 'failure'));
-  card.append(element('p', `TTFB ${ms(run.ttfb_ms)}  /  Page ${ms(run.page_ms)}`, 'stats'));
+  const metrics = [];
+  if (run.curl) metrics.push(`TTFB ${ms(run.ttfb_ms)}`);
+  if (run.page_client_attempts) metrics.push(`Page ${ms(run.page_ms)}`);
+  if (metrics.length) card.append(element('p', metrics.join('  /  '), 'stats'));
   if (run.tcp_connect_ms) card.append(element('p', `TCP connect ${ms(run.tcp_connect_ms)}`, 'muted stats'));
   if (run.reason) {
     const details = element('details');
@@ -127,6 +130,8 @@ function watercard(stack, run, clientIndex) {
     card.append(details);
   }
   if (!client) return card;
+  const completed = client.resources.filter(item => item.state === 'complete').length;
+  card.append(element('p', `${completed}/${data.workload.length} resources complete`, 'muted stats'));
   if (client.resources.length) {
     const scale = element('div', null, 'axis');
     const ticks = element('div', null, 'axis-scale');

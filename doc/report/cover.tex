@@ -60,6 +60,7 @@
     positioning,
     shapes.geometric,
     shapes.misc,
+    plotmarks,
     calc,
     fit
 }
@@ -725,21 +726,7 @@ Before a run, save a manifest identifying scenario, resource set, topology, conf
 
 The reproducible procedure is: reset state; validate the manifest and protocol support; start capture; run the selected configuration and scenario; save outputs and status; reset; run the paired configuration; then generate a scorecard from retained raw data. The accompanying demo specification defines the required collector interface, acceptance suite, proposed Caddy configuration and command templates for curl, isolated netem, capture and key logging. The workload, collector, runner, analyzer and testbed acceptance suite are implementation deliverables. The operator must validate the environment and record actual commands, impairment levels, timeouts and artifact paths. A reviewer should be able to trace each scorecard value to its source and rerun the documented procedure.
 
-\section{Results}
-\subsection{Protocol and Setup Validation}
-Report negotiated versions, certificate-validation outcomes, access to identical resources, and capture/decryption status. Link each outcome to its run ID and retained evidence.
-
-\subsection{Connection and Page Performance}
-Present measured S0--S3 results by condition and protocol: run counts, medians, ranges, failures, and the defined differences. Include S4 outcomes if that optional case is executed. Figures should label units, workload, and impairment settings. Show the data even when HTTP/3 performs worse.
-
-\subsection{Packet-Level Observations}
-Use timestamped trace evidence to describe the handshake and, where visible, stream and recovery events. Relate each observation to the corresponding scenario and run; distinguish direct observations from interpretations.
-
-\section{Discussion}
-Interpret the results against the hypotheses in Section~\ref{sec:scenarios}. Discuss the contributions of RTT, loss, workload, congestion control, client/server implementations, and measurement boundaries. Address cost and deployment constraints using evidence actually collected, and identify which conclusions extend only to the tested environment.
-
-\section{Conclusion and Future Work}
-Answer the research question using the measured comparisons and their conditions. Summarize the strongest evidence, the observed limitations, and specific follow-up experiments. Complete this section after the results are available.
+\input{evaluation.tex}
 
 \section*{References}
 \addcontentsline{toc}{section}{References}

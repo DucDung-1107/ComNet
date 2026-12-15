@@ -8,7 +8,7 @@ import re
 import shutil
 import subprocess
 import sys
-from tempfile import TemporaryDirectory
+from tempfile import TemporaryDirectory, mkdtemp
 
 from analyze import ledger, read, summarize
 from lab import ENTRY, EGRESS, ORIGIN, write_json
@@ -134,8 +134,7 @@ def evaluate(root):
 
 
 def interruption_check(root, curl):
-    output = root / 'network/interruption-check'
-    output.mkdir()
+    output = Path(mkdtemp(prefix='interruption-check-', dir=root / 'network'))
     command = [sys.executable, Path(__file__).resolve(), str(output), '--hold-netem', curl]
     process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
     try:
@@ -153,9 +152,9 @@ def interruption_check(root, curl):
     restored = (process.returncode == 130 and [q['kind'] for q in qdisc.get('profile', [])] == ['netem']
                 and [q['kind'] for q in qdisc.get('restored', [])] == ['noqueue'] and len(cleanup) == 3
                 and all(item['exit'] == 0 for item in cleanup.values()))
+    evidence = [(output / name).relative_to(root).as_posix() for name in ('qdisc.json', 'network/cleanup.json')]
     write_json(root / 'network/interruption-check.json', {'restored': restored, 'command': list(map(str, command)),
-               'exit': process.returncode, 'stderr': stderr, 'stdout': stdout,
-               'evidence': ['network/interruption-check/qdisc.json', 'network/interruption-check/network/cleanup.json']})
+               'exit': process.returncode, 'stderr': stderr, 'stdout': stdout, 'evidence': evidence})
 
 
 if __name__ == '__main__':

@@ -49,6 +49,7 @@ def check(full, live):
         page.locator('.waterfall-row button').first.click()
         expect(page.locator('#resource')).to_contain_text('Request ID')
         expect(page.get_by_role('link', name='Open CDP record')).to_have_attribute('href', 'b0/S2-d50-l1-c1-p01-b0/page/resources.json')
+        expect(page.get_by_role('button', name='Play waterfall')).to_be_visible(timeout=6000)
         page.screenshot(path=full / 'analysis/player-desktop.png', animations='disabled')
         page.set_viewport_size({'width': 420, 'height': 900})
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'Mobile view has page-level overflow'

@@ -1,0 +1,124 @@
+\section{Results}
+\label{sec:results}
+\input{evaluation-data.tex}
+
+\subsection{Protocol and Setup Validation}
+The recorded experiment, \path{wsl2-20261215}, ran on Ubuntu 24.04.4 under WSL2 with kernel 6.6.87.2. The VM exposed 20 logical CPUs and about 15.5 GiB of RAM. Caddy 2.6.2 served the same origin on TCP and UDP port 8443. The single-transfer client was Debian curl 8.14.1 with OpenSSL 3.5.9 and nghttp3 1.8.0. The page client was Chromium 145.0.7632.6 driven by Playwright 1.58.0. The frozen workload contained 778,548 body bytes across one HTML document, one CSS file, one JavaScript file and eight PNGs.
+
+The lab used three Linux network namespaces linked by two veth pairs. Each run applied its profile only to \texttt{emu-client}, the emulator's server-to-client egress. The capture point was the client-side \texttt{client0}. GRO, GSO and TSO were disabled on the four veth endpoints. The client pinned the test hostname to the server address and verified Caddy's lab CA. Chromium used an isolated trust database and a fresh process for each page client.
+
+\begin{table}[H]
+\centering\small\singlespacing
+\caption{Assignment validation in the recorded Linux testbed. Evidence paths are relative to the experiment root.}
+\label{tab:assignment-validation}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}X@{}}
+\toprule
+\textbf{Check} & \textbf{Observed result and artifact} \\
+\midrule
+Dual-protocol origin & TCP and UDP listeners on port 8443 appear in \path{network/listeners.txt}. S0 pair 01 returned HTTP versions 2 and 3, status 200, TLS verification code 0 and identical HTML SHA-256 hashes. Both Chromium clients verified all 11 responses against the workload manifest. \\
+Fresh connection timing & S1 curl records validate negotiated protocol, fresh connections and full handshakes. The separate \texttt{--http3} check in \path{network/fallback/} negotiated version 3 with UDP available. \\
+Controlled loss and page loads & S2 pair 01 at 1\% configured loss retained all 11 resource outcomes per stack. \path{qdisc.json} shows the 50 ms / 1\% configuration, six B0 drops and two P1 drops, and restoration to \texttt{noqueue}. \\
+Decrypted QUIC frame & S0 run \path{S0-d0-l0-c1-p01-p1} retained a capture and decoded QUIC 1-RTT STREAM frame 6. The capture epoch was 1797344478.674659 s and the stream ID was 3. The matching \path{curl/trace.json} contains the decoded fields. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+All \RecordedAttempts{} recorded attempts completed. The 22 warm-ups are stored separately. The order was randomized within pairs with seed 20261210 and frozen before the recorded batch. The runner used a 30 s deadline per transfer or page attempt. The optional S4 UDP-blocking case is outside this data set.
+
+\subsection{Connection and Page Performance}
+Tables~\ref{tab:connection-results}--\ref{tab:load-results} report medians with minimum and maximum. Each condition scheduled five B0/P1 pairs. Table cells give completed/attempted counts. The signed difference is the P1 median minus the B0 median. The runner used separate capture and CDP clocks, preserving each run's original timestamps and aligning waterfall panels to their own navigation starts.
+
+\begin{table}[H]
+\centering\small\singlespacing
+\caption{Fresh curl GET of \texttt{/index.html}. Timings and ranges are in milliseconds. RTT is the median of the B0/P1 per-attempt ICMP means at each level.}
+\label{tab:connection-results}
+\begin{tabularx}{\textwidth}{@{}lrrrrX@{}}
+\toprule
+\textbf{Case} & \textbf{RTT} & \textbf{B0 TTFB} & \textbf{P1 TTFB} & \textbf{$\Delta$} & \textbf{B0/P1 runs} \\
+\midrule
+\ConnectionRows
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The S1 B0 TCP-connect medians at 0, 50 and 100 ms of configured delay were \TcpConnectList{} ms. These values come from \texttt{time\_connect} and describe the TCP stage. The output also preserves both stacks' native \texttt{time\_appconnect} values. A common secure-ready timestamp remains unavailable because an equivalent end event was not validated across the two client paths. Under the fixed hostname mapping, \texttt{time\_namelookup} excludes a public DNS exchange.
+
+\begin{table}[H]
+\centering\small\singlespacing
+\caption{Browser completion time for the 11-resource page in milliseconds. All S2 conditions add 50 ms to server-to-client egress.}
+\label{tab:page-results}
+\begin{tabularx}{\textwidth}{@{}lrrrX@{}}
+\toprule
+\textbf{Case} & \textbf{B0 page time} & \textbf{P1 page time} & \textbf{$\Delta$} & \textbf{B0/P1 runs} \\
+\midrule
+\PageRows
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering\small\singlespacing
+\caption{S3 batch latency in milliseconds at the reference network profile. Each complete batch contributes one median across its clients.}
+\label{tab:load-results}
+\begin{tabularx}{\textwidth}{@{}rrrrlX@{}}
+\toprule
+\textbf{Clients} & \textbf{B0 latency} & \textbf{P1 latency} & \textbf{$\Delta$} & \textbf{B0/P1 batches} & \textbf{B0/P1 clients} \\
+\midrule
+\LoadRows
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=2.05cm,y=.017cm,font=\small]
+  \foreach \height in {0,50,100,150,200} {
+    \draw[MondGray!25] (.52,\height) -- (4.48,\height);
+    \node[anchor=east] at (.48,\height) {\height};
+  }
+  \draw (.52,200) -- (.52,0) -- (4.48,0);
+  \node[anchor=south west] at (.52,207) {Page batch latency (ms)};
+  \foreach \slot/\size in {1/1,2/4,3/8,4/16} {\node[anchor=north] at (\slot,-3) {\size};}
+  \node[anchor=north] at (2.5,-24) {Concurrent Chromium clients};
+  \edef\drawRanges{\noexpand\foreach\noexpand\x/\noexpand\lo/\noexpand\hi in {\LoadBRange}}
+  \drawRanges {\draw[MondBlue,semithick] (\x-.06,\lo) -- (\x-.06,\hi);}
+  \edef\drawRanges{\noexpand\foreach\noexpand\x/\noexpand\lo/\noexpand\hi in {\LoadPRange}}
+  \drawRanges {\draw[MondTeal,semithick] (\x+.06,\lo) -- (\x+.06,\hi);}
+  \draw[MondBlue,very thick] plot[mark=*,mark size=2pt] coordinates {\LoadBMedian};
+  \draw[MondTeal,very thick,dashed] plot[mark=square*,mark size=2pt,mark options={solid}] coordinates {\LoadPMedian};
+  \draw[MondBlue,very thick] (1,178) -- (1.25,178) node[right,text=black] {B0 / HTTP/2};
+  \draw[MondTeal,very thick,dashed] (1,156) -- (1.25,156) node[right,text=black] {P1 / HTTP/3};
+\end{tikzpicture}
+\caption{S3 medians and observed ranges. Each marker summarizes five complete batches.}
+\label{fig:s3-latency}
+\end{figure}
+
+The timing tables are reproducible from \path{ledger.csv} and \path{analysis/summary.json} in \path{demo/evidence/wsl2-20261215.zip}. The evidence player shows the same statistics with sample membership, resource waterfalls and packet references. In S2 pair 01 the page finished in 591.42 ms over B0 and 491.44 ms over P1. Across five trials at that setting, the difference of medians was \LossOneDelta{} ms.
+
+\subsection{Packet-Level Observations}
+In S0 pair 01, the B0 capture shows a client SYN in frame 1 and a server SYN-ACK in frame 2. The TLS ClientHello appears in frame 5 and the server TLS flight in frame 8. In the P1 capture, frame 2 carries the ClientHello in a QUIC Initial packet and frame 4 carries the server's Initial/Handshake response. The decrypted short-header packet in frame 6 contains a STREAM frame on stream 3. Stream 3 is server-initiated and unidirectional under RFC~9000, Section~2.1. Its presence confirms visibility into 1-RTT stream data. This example does not identify a particular page resource. \href{https://www.rfc-editor.org/rfc/rfc9000.html#section-2.1}{(RFC 9000, Section 2.1)}
+
+At 1\% configured loss, the B0 S2 pair 01 capture flags frame 702 at epoch 1797344577.644109 s as a TCP retransmission. The separate P1 S2 capture decodes server-to-client 1-RTT STREAM frames on IDs 4 and 8 at frames 26 and 28, respectively. The qdisc counters identify drops during the two measurement windows. The packet traces identify transport events and active streams. The experiment did not validate a packet-gap-to-CDP-request mapping or a shared clock across packet and browser records. These observations cannot identify which browser request stalled due to a particular missing packet.
+
+\section{Discussion}
+\subsection{Connection Establishment and Network Delay}
+The S1 TTFB comparison changes with delay. At the untreated reference, the observed times are a few milliseconds and their ranges overlap. At +50 and +100 ms, the median P1 advantages were \DelayFiftyBenefit{} ms and \DelayHundredBenefit{} ms, respectively. This is consistent with an integrated QUIC/TLS handshake eliminating a separate TCP establishment exchange before the secure request. TTFB also includes the response path and server processing. The observed difference therefore characterizes these two fresh, verified stacks and the fixed discovery policy. Persistent connections, cached sessions, 0-RTT and HTTP/3 discovery across the public Internet could produce different boundaries and results. \href{https://www.rfc-editor.org/rfc/rfc9001.html#section-4}{(RFC 9001, Section 4)}
+
+\subsection{Loss, Multiplexing and Load}
+\LossDiscussion
+
+QUIC orders bytes within a stream. A gap can delay delivery of bytes on that stream, while available bytes on another stream can be delivered independently. One QUIC datagram can carry frames for multiple streams, and congestion control and the connection's shared resources can affect all of them. HTTP/2 on TCP still depends on ordered delivery from a shared TCP byte stream. The measured page result combines those mechanisms with each implementation's loss recovery, request scheduling and transfer behavior. Five observations per stack give descriptive ranges. They do not establish a reliable tail distribution or isolate the contribution of transport head-of-line blocking. \href{https://www.rfc-editor.org/rfc/rfc9000.html#section-2}{(RFC 9000, Section 2)} \href{https://www.rfc-editor.org/rfc/rfc9002.html#section-6}{(RFC 9002, Section 6)}
+
+\LoadDiscussion{} Caddy and the concurrent Chromium clients shared the same WSL2 host, so contention can occur in the client, server or virtualization layer. The experiment did not sample CPU time or memory per endpoint. CPU efficiency and the onset of saturation therefore remain unquantified. The veth path lacks a provisioned WAN bottleneck, varied cross traffic and bidirectional loss. Measurements support claims within this reference implementation and workload.
+
+\subsection{Deployment and Observability}
+Both stacks relied on a verified server certificate. The forced QUIC browser run and strict curl mode provided a reproducible comparison with the HTTP/3 endpoint known. In a deployment where UDP is unavailable, the strict mode can fail while an application configured for TCP fallback may reach the same origin through HTTP/2. The observed \texttt{--http3} execution used available UDP, so the lab offers no measurement of fallback delay or success under a blocking policy. The private session key log enabled 1-RTT inspection only for the matching lab session. The evidence bundle contains decoded frame fields and captures without embedded secrets. \href{https://www.rfc-editor.org/rfc/rfc9114.html#section-3.1}{(RFC 9114, Section 3.1)} \href{https://curl.se/docs/manpage.html#--http3}{(curl manual)}
+
+\section{Conclusion and Future Work}
+The testbed verified TLS, status codes and matching bodies on one Caddy origin over HTTP/2 and HTTP/3. Across the recorded S1 trials, HTTP/3 reduced median first-byte time under both added-delay levels. The S2 results varied by loss setting, including a slower HTTP/3 median at 1\% configured loss. The packet capture documented the different handshake sequences and a decrypted 1-RTT STREAM frame. Together these results establish the behavior of the tested workloads and provide a repeatable method for measuring other environments.
+
+\begin{enumerate}
+\item Repeat S1 with instrumented client-ready events, separate cold and resumed samples, and both one-way and symmetric delay profiles.
+\item Repeat S2 with more paired trials and synchronized ingress/egress captures. Use endpoint stream logs to match specific transport delivery events to HTTP requests and account for capture drops.
+\item Separate the browser load generator and server onto dedicated hosts. Sample CPU per transferred byte and memory alongside batch latencies, then run the optional UDP-blocked case to measure actual fallback behavior.
+\end{enumerate}
