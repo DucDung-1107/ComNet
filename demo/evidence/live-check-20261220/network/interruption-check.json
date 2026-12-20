@@ -1,0 +1,17 @@
+{
+  "restored": true,
+  "command": [
+    "/opt/comnet-lab/browser-alt/bin/python",
+    "/mnt/d/ComNetProject/demo/validate.py",
+    "/mnt/d/ComNetProject/demo/evidence/live-check-20261220/network/interruption-check-hmiz_r8i",
+    "--hold-netem",
+    "/opt/comnet-lab/curl-h3"
+  ],
+  "exit": 130,
+  "stderr": "",
+  "stdout": "",
+  "evidence": [
+    "network/interruption-check-hmiz_r8i/qdisc.json",
+    "network/interruption-check-hmiz_r8i/network/cleanup.json"
+  ]
+}

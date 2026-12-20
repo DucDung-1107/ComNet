@@ -1,0 +1,5 @@
+frame.number	frame.time_epoch	ip.src	tcp.flags.syn	tls.handshake.type	quic.long.packet_type	http2.streamid	http2.headers.method	http3.headers.method	quic.stream.stream_id
+1	1797772920.020753000	10.77.0.2	True						
+5	1797772920.081228000	10.77.0.2	False	1					
+10	1797772920.148961000	10.77.0.2	False	20					
+11	1797772920.150529000	10.77.0.2	False			0,0,1	GET		

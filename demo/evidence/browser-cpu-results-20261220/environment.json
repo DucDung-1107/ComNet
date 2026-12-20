@@ -1,0 +1,6 @@
+{
+  "kernel": "Linux DESKTOP-OCVVFS3 6.6.87.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Mon Apr 21 17:08:54 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux",
+  "ticks_per_second": 100,
+  "method": "process CPU ticks, sampled Chromium descendants at 2ms; Caddy delta around collector",
+  "sample_seconds": 0.002
+}

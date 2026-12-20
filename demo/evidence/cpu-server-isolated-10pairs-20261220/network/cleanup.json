@@ -1,0 +1,14 @@
+{
+  "comnet-9ef0488f-server": {
+    "exit": 0,
+    "stderr": ""
+  },
+  "comnet-9ef0488f-emulator": {
+    "exit": 0,
+    "stderr": ""
+  },
+  "comnet-9ef0488f-client": {
+    "exit": 0,
+    "stderr": ""
+  }
+}

@@ -1,0 +1,202 @@
+[
+  {
+    "pair": 1,
+    "protocol": "h2",
+    "exit": 0,
+    "browser_cpu_s": 0.47,
+    "caddy_cpu_s": 0.03,
+    "sampled_browser_processes": 6,
+    "complete": true,
+    "duration_ms": 65.42199999998388
+  },
+  {
+    "pair": 1,
+    "protocol": "h3",
+    "exit": 0,
+    "browser_cpu_s": 0.33,
+    "caddy_cpu_s": 0.03,
+    "sampled_browser_processes": 6,
+    "complete": true,
+    "duration_ms": 37.03400000000556
+  },
+  {
+    "pair": 2,
+    "protocol": "h3",
+    "exit": 0,
+    "browser_cpu_s": 0.33,
+    "caddy_cpu_s": 0.02,
+    "sampled_browser_processes": 6,
+    "complete": true,
+    "duration_ms": 31.23500000000945
+  },
+  {
+    "pair": 2,
+    "protocol": "h2",
+    "exit": 0,
+    "browser_cpu_s": 0.36,
+    "caddy_cpu_s": 0.03,
+    "sampled_browser_processes": 6,
+    "complete": true,
+    "duration_ms": 34.851000000003296
+  },
+  {
+    "pair": 3,
+    "protocol": "h2",
+    "exit": 0,
+    "browser_cpu_s": 0.26,
+    "caddy_cpu_s": 0.02,
+    "sampled_browser_processes": 6,
+    "complete": true,
+    "duration_ms": 23.767999999989797
+  },
+  {
+    "pair": 3,
+    "protocol": "h3",
+    "exit": 0,
+    "browser_cpu_s": 0.39,
+    "caddy_cpu_s": 0.03,
+    "sampled_browser_processes": 6,
+    "complete": true,
+    "duration_ms": 44.946000000010145
+  },
+  {
+    "pair": 4,
+    "protocol": "h3",
+    "exit": 0,
+    "browser_cpu_s": 0.42,
+    "caddy_cpu_s": 0.02,
+    "sampled_browser_processes": 6,
+    "complete": true,
+    "duration_ms": 33.90200000001187
+  },
+  {
+    "pair": 4,
+    "protocol": "h2",
+    "exit": 0,
+    "browser_cpu_s": 0.33,
+    "caddy_cpu_s": 0.02,
+    "sampled_browser_processes": 6,
+    "complete": true,
+    "duration_ms": 30.867000000000644
+  },
+  {
+    "pair": 5,
+    "protocol": "h2",
+    "exit": 0,
+    "browser_cpu_s": 0.25,
+    "caddy_cpu_s": 0.01,
+    "sampled_browser_processes": 6,
+    "complete": true,
+    "duration_ms": 24.272999999993772
+  },
+  {
+    "pair": 5,
+    "protocol": "h3",
+    "exit": 0,
+    "browser_cpu_s": 0.3,
+    "caddy_cpu_s": 0.03,
+    "sampled_browser_processes": 6,
+    "complete": true,
+    "duration_ms": 32.45099999998047
+  },
+  {
+    "pair": 6,
+    "protocol": "h3",
+    "exit": 0,
+    "browser_cpu_s": 0.44,
+    "caddy_cpu_s": 0.03,
+    "sampled_browser_processes": 6,
+    "complete": true,
+    "duration_ms": 44.72899999998958
+  },
+  {
+    "pair": 6,
+    "protocol": "h2",
+    "exit": 0,
+    "browser_cpu_s": 0.48,
+    "caddy_cpu_s": 0.02,
+    "sampled_browser_processes": 6,
+    "complete": true,
+    "duration_ms": 38.612000000000535
+  },
+  {
+    "pair": 7,
+    "protocol": "h2",
+    "exit": 0,
+    "browser_cpu_s": 0.72,
+    "caddy_cpu_s": 0.04,
+    "sampled_browser_processes": 6,
+    "complete": true,
+    "duration_ms": 54.01599999999007
+  },
+  {
+    "pair": 7,
+    "protocol": "h3",
+    "exit": 0,
+    "browser_cpu_s": 0.51,
+    "caddy_cpu_s": 0.04,
+    "sampled_browser_processes": 6,
+    "complete": true,
+    "duration_ms": 45.483999999987645
+  },
+  {
+    "pair": 8,
+    "protocol": "h3",
+    "exit": 0,
+    "browser_cpu_s": 0.45,
+    "caddy_cpu_s": 0.04,
+    "sampled_browser_processes": 6,
+    "complete": true,
+    "duration_ms": 46.60799999999199
+  },
+  {
+    "pair": 8,
+    "protocol": "h2",
+    "exit": 0,
+    "browser_cpu_s": 0.53,
+    "caddy_cpu_s": 0.03,
+    "sampled_browser_processes": 6,
+    "complete": true,
+    "duration_ms": 37.16199999999503
+  },
+  {
+    "pair": 9,
+    "protocol": "h2",
+    "exit": 0,
+    "browser_cpu_s": 0.56,
+    "caddy_cpu_s": 0.01,
+    "sampled_browser_processes": 6,
+    "complete": true,
+    "duration_ms": 34.32900000001382
+  },
+  {
+    "pair": 9,
+    "protocol": "h3",
+    "exit": 0,
+    "browser_cpu_s": 0.66,
+    "caddy_cpu_s": 0.08,
+    "sampled_browser_processes": 6,
+    "complete": true,
+    "duration_ms": 71.18299999999067
+  },
+  {
+    "pair": 10,
+    "protocol": "h3",
+    "exit": 0,
+    "browser_cpu_s": 0.5,
+    "caddy_cpu_s": 0.06,
+    "sampled_browser_processes": 6,
+    "complete": true,
+    "duration_ms": 63.223999999991065
+  },
+  {
+    "pair": 10,
+    "protocol": "h2",
+    "exit": 0,
+    "browser_cpu_s": 0.68,
+    "caddy_cpu_s": 0.01,
+    "sampled_browser_processes": 6,
+    "complete": true,
+    "duration_ms": 45.304000000015776
+  }
+]

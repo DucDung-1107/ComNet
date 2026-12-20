@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "live_id": "live-check-20261220",
+  "full_id": "wsl2-20261215",
+  "live_attempts": 6,
+  "replay_check_elapsed_s": 19.875,
+  "checks": [
+    "S0 verified both observed page stacks and 22 waterfall rows",
+    "S0 opened a real decoded P1 event and located its pcap",
+    "S1 showed B0 TCP connection timing and TTFB for both stacks",
+    "S2 played and paused the waterfall, inspected a CDP record and verified responsive layout",
+    "Regenerated full scorecard matched saved aggregates and exposed run membership"
+  ],
+  "command": "python demo/handoff.py wsl2-20261215 live-check-20261220"
+}

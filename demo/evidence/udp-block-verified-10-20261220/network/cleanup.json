@@ -1,0 +1,14 @@
+{
+  "comnet-d49c4c66-server": {
+    "exit": 0,
+    "stderr": ""
+  },
+  "comnet-d49c4c66-emulator": {
+    "exit": 0,
+    "stderr": ""
+  },
+  "comnet-d49c4c66-client": {
+    "exit": 0,
+    "stderr": ""
+  }
+}

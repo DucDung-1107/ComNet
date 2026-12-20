@@ -1,0 +1,102 @@
+[
+  {
+    "pair": 1,
+    "protocol": "h2",
+    "exit": 0,
+    "browser_cpu_s": 1.06,
+    "caddy_cpu_s": 0.05,
+    "sampled_browser_processes": 6,
+    "complete": true,
+    "duration_ms": 74.72400000000334
+  },
+  {
+    "pair": 1,
+    "protocol": "h3",
+    "exit": 0,
+    "browser_cpu_s": 0.51,
+    "caddy_cpu_s": 0.05,
+    "sampled_browser_processes": 6,
+    "complete": true,
+    "duration_ms": 55.10799999996152
+  },
+  {
+    "pair": 2,
+    "protocol": "h3",
+    "exit": 0,
+    "browser_cpu_s": 0.6,
+    "caddy_cpu_s": 0.04,
+    "sampled_browser_processes": 6,
+    "complete": true,
+    "duration_ms": 46.92800000003672
+  },
+  {
+    "pair": 2,
+    "protocol": "h2",
+    "exit": 0,
+    "browser_cpu_s": 0.45,
+    "caddy_cpu_s": 0.02,
+    "sampled_browser_processes": 6,
+    "complete": true,
+    "duration_ms": 31.97699999998349
+  },
+  {
+    "pair": 3,
+    "protocol": "h2",
+    "exit": 0,
+    "browser_cpu_s": 0.52,
+    "caddy_cpu_s": 0.03,
+    "sampled_browser_processes": 6,
+    "complete": true,
+    "duration_ms": 44.58700000003546
+  },
+  {
+    "pair": 3,
+    "protocol": "h3",
+    "exit": 0,
+    "browser_cpu_s": 0.54,
+    "caddy_cpu_s": 0.05,
+    "sampled_browser_processes": 6,
+    "complete": true,
+    "duration_ms": 53.11100000000124
+  },
+  {
+    "pair": 4,
+    "protocol": "h3",
+    "exit": 0,
+    "browser_cpu_s": 0.64,
+    "caddy_cpu_s": 0.08,
+    "sampled_browser_processes": 6,
+    "complete": true,
+    "duration_ms": 67.19800000001896
+  },
+  {
+    "pair": 4,
+    "protocol": "h2",
+    "exit": 0,
+    "browser_cpu_s": 0.59,
+    "caddy_cpu_s": 0.02,
+    "sampled_browser_processes": 6,
+    "complete": true,
+    "duration_ms": 42.77700000000095
+  },
+  {
+    "pair": 5,
+    "protocol": "h2",
+    "exit": 0,
+    "browser_cpu_s": 0.63,
+    "caddy_cpu_s": 0.02,
+    "sampled_browser_processes": 6,
+    "complete": true,
+    "duration_ms": 43.06000000002541
+  },
+  {
+    "pair": 5,
+    "protocol": "h3",
+    "exit": 0,
+    "browser_cpu_s": 0.59,
+    "caddy_cpu_s": 0.06,
+    "sampled_browser_processes": 6,
+    "complete": true,
+    "duration_ms": 69.76500000001806
+  }
+]

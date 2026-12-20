@@ -1,0 +1,14 @@
+{
+  "comnet-62a77125-server": {
+    "exit": 0,
+    "stderr": ""
+  },
+  "comnet-62a77125-emulator": {
+    "exit": 0,
+    "stderr": ""
+  },
+  "comnet-62a77125-client": {
+    "exit": 0,
+    "stderr": ""
+  }
+}

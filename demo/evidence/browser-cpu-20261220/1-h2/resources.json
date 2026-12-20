@@ -1,0 +1,10 @@
+[
+  {
+    "client": 1,
+    "complete": false,
+    "duration_ms": null,
+    "reason": "BrowserType.launch: Executable doesn't exist at /tmp/comnet-private-tosia6bm/home/.cache/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-linux64/chrome-headless-shell\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     playwright install                                     ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝",
+    "resources": [],
+    "events": []
+  }
+]

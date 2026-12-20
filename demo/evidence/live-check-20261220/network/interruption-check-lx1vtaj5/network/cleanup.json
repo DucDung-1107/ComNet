@@ -1,0 +1,14 @@
+{
+  "comnet-a5179f65-server": {
+    "exit": 0,
+    "stderr": ""
+  },
+  "comnet-a5179f65-emulator": {
+    "exit": 0,
+    "stderr": ""
+  },
+  "comnet-a5179f65-client": {
+    "exit": 0,
+    "stderr": ""
+  }
+}

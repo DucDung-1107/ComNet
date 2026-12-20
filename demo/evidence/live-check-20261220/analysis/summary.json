@@ -1,0 +1,242 @@
+[
+  {
+    "condition": "S0-d0-l0-c1",
+    "stacks": {
+      "B0": {
+        "attempted": 1,
+        "complete": 1,
+        "scheduled": 1,
+        "failed": [],
+        "complete_clients": 1,
+        "attempted_clients": 1,
+        "run_ids": [
+          "S0-d0-l0-c1-p01-b0"
+        ],
+        "metrics": {
+          "ttfb_ms": {
+            "median": 29.076,
+            "min": 29.076,
+            "max": 29.076,
+            "run_ids": [
+              "S0-d0-l0-c1-p01-b0"
+            ]
+          },
+          "tcp_connect_ms": {
+            "median": 0.771,
+            "min": 0.771,
+            "max": 0.771,
+            "run_ids": [
+              "S0-d0-l0-c1-p01-b0"
+            ]
+          },
+          "page_ms": {
+            "median": 65.182,
+            "min": 65.182,
+            "max": 65.182,
+            "run_ids": [
+              "S0-d0-l0-c1-p01-b0"
+            ]
+          },
+          "rtt_ms": {
+            "median": 0.044,
+            "min": 0.044,
+            "max": 0.044,
+            "run_ids": [
+              "S0-d0-l0-c1-p01-b0"
+            ]
+          }
+        },
+        "incomplete": false
+      },
+      "P1": {
+        "attempted": 1,
+        "complete": 1,
+        "scheduled": 1,
+        "failed": [],
+        "complete_clients": 1,
+        "attempted_clients": 1,
+        "run_ids": [
+          "S0-d0-l0-c1-p01-p1"
+        ],
+        "metrics": {
+          "ttfb_ms": {
+            "median": 8.514,
+            "min": 8.514,
+            "max": 8.514,
+            "run_ids": [
+              "S0-d0-l0-c1-p01-p1"
+            ]
+          },
+          "page_ms": {
+            "median": 67.318,
+            "min": 67.318,
+            "max": 67.318,
+            "run_ids": [
+              "S0-d0-l0-c1-p01-p1"
+            ]
+          },
+          "rtt_ms": {
+            "median": 0.06,
+            "min": 0.06,
+            "max": 0.06,
+            "run_ids": [
+              "S0-d0-l0-c1-p01-p1"
+            ]
+          }
+        },
+        "incomplete": false
+      }
+    },
+    "delta": {
+      "ttfb_ms": -20.562,
+      "page_ms": 2.1359999999999957,
+      "rtt_ms": 0.016
+    }
+  },
+  {
+    "condition": "S1-d50-l0-c1",
+    "stacks": {
+      "B0": {
+        "attempted": 1,
+        "complete": 1,
+        "scheduled": 1,
+        "failed": [],
+        "complete_clients": 0,
+        "attempted_clients": 0,
+        "run_ids": [
+          "S1-d50-l0-c1-p01-b0"
+        ],
+        "metrics": {
+          "ttfb_ms": {
+            "median": 155.721,
+            "min": 155.721,
+            "max": 155.721,
+            "run_ids": [
+              "S1-d50-l0-c1-p01-b0"
+            ]
+          },
+          "tcp_connect_ms": {
+            "median": 50.751,
+            "min": 50.751,
+            "max": 50.751,
+            "run_ids": [
+              "S1-d50-l0-c1-p01-b0"
+            ]
+          },
+          "rtt_ms": {
+            "median": 50.216,
+            "min": 50.216,
+            "max": 50.216,
+            "run_ids": [
+              "S1-d50-l0-c1-p01-b0"
+            ]
+          }
+        },
+        "incomplete": false
+      },
+      "P1": {
+        "attempted": 1,
+        "complete": 1,
+        "scheduled": 1,
+        "failed": [],
+        "complete_clients": 0,
+        "attempted_clients": 0,
+        "run_ids": [
+          "S1-d50-l0-c1-p01-p1"
+        ],
+        "metrics": {
+          "ttfb_ms": {
+            "median": 105.856,
+            "min": 105.856,
+            "max": 105.856,
+            "run_ids": [
+              "S1-d50-l0-c1-p01-p1"
+            ]
+          },
+          "rtt_ms": {
+            "median": 50.16,
+            "min": 50.16,
+            "max": 50.16,
+            "run_ids": [
+              "S1-d50-l0-c1-p01-p1"
+            ]
+          }
+        },
+        "incomplete": false
+      }
+    },
+    "delta": {
+      "ttfb_ms": -49.86500000000001,
+      "rtt_ms": -0.05600000000000449
+    }
+  },
+  {
+    "condition": "S2-d50-l1-c1",
+    "stacks": {
+      "B0": {
+        "attempted": 1,
+        "complete": 1,
+        "scheduled": 1,
+        "failed": [],
+        "complete_clients": 1,
+        "attempted_clients": 1,
+        "run_ids": [
+          "S2-d50-l1-c1-p01-b0"
+        ],
+        "metrics": {
+          "page_ms": {
+            "median": 1207.918,
+            "min": 1207.918,
+            "max": 1207.918,
+            "run_ids": [
+              "S2-d50-l1-c1-p01-b0"
+            ]
+          },
+          "rtt_ms": {
+            "median": 50.266,
+            "min": 50.266,
+            "max": 50.266,
+            "run_ids": [
+              "S2-d50-l1-c1-p01-b0"
+            ]
+          }
+        },
+        "incomplete": false
+      },
+      "P1": {
+        "attempted": 1,
+        "complete": 1,
+        "scheduled": 1,
+        "failed": [],
+        "complete_clients": 1,
+        "attempted_clients": 1,
+        "run_ids": [
+          "S2-d50-l1-c1-p01-p1"
+        ],
+        "metrics": {
+          "page_ms": {
+            "median": 1896.235,
+            "min": 1896.235,
+            "max": 1896.235,
+            "run_ids": [
+              "S2-d50-l1-c1-p01-p1"
+            ]
+          },
+          "rtt_ms": {
+            "median": 50.144,
+            "min": 50.144,
+            "max": 50.144,
+            "run_ids": [
+              "S2-d50-l1-c1-p01-p1"
+            ]
+          }
+        },
+        "incomplete": false
+      }
+    },
+    "delta": {
+      "rtt_ms": -0.12199999999999989,
+      "page_ms": 688.317
+    }
+  }
+]

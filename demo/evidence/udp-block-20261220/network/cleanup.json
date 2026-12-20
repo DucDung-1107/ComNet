@@ -1,0 +1,14 @@
+{
+  "comnet-51424345-server": {
+    "exit": 0,
+    "stderr": ""
+  },
+  "comnet-51424345-emulator": {
+    "exit": 0,
+    "stderr": ""
+  },
+  "comnet-51424345-client": {
+    "exit": 0,
+    "stderr": ""
+  }
+}

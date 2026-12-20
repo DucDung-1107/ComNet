@@ -4,6 +4,16 @@ The lab serves one HTTPS page through HTTP/2 over TCP and HTTP/3 over QUIC. It m
 
 The implementation follows [the assignment](../doc/đề.md) and [the demo specification](../doc/report/demo_showcase_spec.md). [Recorded evidence](evidence/) accompanies report sections 5–7.
 
+## Open the recorded presentation
+
+From the repository root on Windows or Linux, run:
+
+```bash
+python demo/launch_showcase.py
+```
+
+The launcher extracts the bundled experiment into a new `demo/artifacts/showcase-*` directory, rebuilds the player with the latest presentation interface, and opens it in the default browser. Use the quick buttons for the reference, delay and loss views; select a pair, play the timeline, and inspect a resource or packet event. The player labels the recorded sequential runs and links to their retained evidence. Run with `--no-open` to print the generated page path without opening the browser.
+
 ## Implementation and verification plan
 
 | Stage | Work and acceptance evidence |
@@ -85,8 +95,8 @@ sudo --preserve-env=PLAYWRIGHT_BROWSERS_PATH demo/.venv/bin/python demo/run.py l
 | Time | Action and evidence |
 | --- | --- |
 | 0:00–0:35 | Open S0 in `index.html`, show the same page and 11 manifest entries, and check the observed versions in the two panels. |
-| 0:35–1:20 | Select S1 with +50 ms. Show the two `curl.json` files, TTFB and the B0 TCP-connect field. Use the TLS and QUIC trace events to explain the setup sequence. A comparable secure-ready interval is unavailable in this run. |
-| 1:20–2:35 | Select S2 with +50 ms and 1% loss. Show the two sequential waterfalls, select a resource, then show `qdisc.json` and the pair's completed/attempted counts. To collect this pair alone, use `live --scenario S2` with a fresh output ID. |
+| 0:35–1:20 | Select **50 ms delay**. Compare the animated TTFB bars and curl-reported secure-handshake values, then open the trace events to explain the setup sequence. The report also gives the capture-to-GET measurements. |
+| 1:20–2:35 | Select **50 ms + 1% loss**. Play the two sequential waterfalls, select a resource, and open its evidence. Show the separate two-sided capture pilot below the comparison and explain its TCP byte gap and QUIC stream observations. To collect this pair alone, use `live --scenario S2` with a fresh output ID. |
 | 2:35–3:40 | Open S0 P1 `curl/traffic.pcap` in Wireshark with the matching secret log. Select a decrypted short-header STREAM frame and show the packet number, epoch timestamp and stream ID. The matching exported fields appear in the player. |
 | 3:40–5:00 | Open the full profile's scorecard. Compare the medians, ranges, differences and attempt counts. Discuss variation and limits using report sections 6–7. Use the S3 rows for Q&A. |
 

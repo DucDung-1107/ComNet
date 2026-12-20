@@ -1,0 +1,151 @@
+{
+  "interface": "emu-client",
+  "added_delay_ms": 50,
+  "configured_loss_percent": 1,
+  "before": [
+    {
+      "kind": "noqueue",
+      "handle": "0:",
+      "root": true,
+      "refcnt": 2,
+      "options": {},
+      "bytes": 0,
+      "packets": 0,
+      "drops": 0,
+      "overlimits": 0,
+      "requeues": 0,
+      "backlog": 0,
+      "qlen": 0
+    }
+  ],
+  "command": [
+    "ip",
+    "netns",
+    "exec",
+    "comnet-37c6493a-emulator",
+    "tc",
+    "qdisc",
+    "add",
+    "dev",
+    "emu-client",
+    "root",
+    "netem",
+    "limit",
+    "5000",
+    "delay",
+    "50ms",
+    "loss",
+    "random",
+    "1%"
+  ],
+  "profile": [
+    {
+      "kind": "netem",
+      "handle": "8001:",
+      "root": true,
+      "refcnt": 21,
+      "options": {
+        "limit": 5000,
+        "delay": {
+          "delay": 0.05,
+          "jitter": 0,
+          "correlation": 0
+        },
+        "loss-random": {
+          "loss": 0.01,
+          "correlation": 0
+        },
+        "ecn": false,
+        "gap": 0
+      },
+      "bytes": 0,
+      "packets": 0,
+      "drops": 0,
+      "overlimits": 0,
+      "requeues": 0,
+      "backlog": 0,
+      "qlen": 0
+    }
+  ],
+  "profile_text": "qdisc netem 8001: root refcnt 21 limit 5000 delay 50ms loss 1%\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n",
+  "ping_mean_rtt_ms": 66.794,
+  "start": [
+    {
+      "kind": "netem",
+      "handle": "8001:",
+      "root": true,
+      "refcnt": 21,
+      "options": {
+        "limit": 5000,
+        "delay": {
+          "delay": 0.05,
+          "jitter": 0,
+          "correlation": 0
+        },
+        "loss-random": {
+          "loss": 0.01,
+          "correlation": 0
+        },
+        "ecn": false,
+        "gap": 0
+      },
+      "bytes": 336,
+      "packets": 4,
+      "drops": 0,
+      "overlimits": 0,
+      "requeues": 0,
+      "backlog": 0,
+      "qlen": 0
+    }
+  ],
+  "end": [
+    {
+      "kind": "netem",
+      "handle": "8001:",
+      "root": true,
+      "refcnt": 21,
+      "options": {
+        "limit": 5000,
+        "delay": {
+          "delay": 0.05,
+          "jitter": 0,
+          "correlation": 0
+        },
+        "loss-random": {
+          "loss": 0.01,
+          "correlation": 0
+        },
+        "ecn": false,
+        "gap": 0
+      },
+      "bytes": 336,
+      "packets": 4,
+      "drops": 0,
+      "overlimits": 0,
+      "requeues": 0,
+      "backlog": 0,
+      "qlen": 0
+    }
+  ],
+  "counter_delta": {
+    "packets": 0,
+    "drops": 0,
+    "overlimits": 0
+  },
+  "restored": [
+    {
+      "kind": "noqueue",
+      "handle": "0:",
+      "root": true,
+      "refcnt": 2,
+      "options": {},
+      "bytes": 0,
+      "packets": 0,
+      "drops": 0,
+      "overlimits": 0,
+      "requeues": 0,
+      "backlog": 0,
+      "qlen": 0
+    }
+  ]
+}

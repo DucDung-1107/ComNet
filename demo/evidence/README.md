@@ -15,3 +15,7 @@ The main experiment recorded 110 attempts and 22 excluded warm-ups. All 110 reco
 Both outputs include the workload manifest, software versions, schedule, raw timings, resource outcomes, per-attempt qdisc configuration and decoded trace fields. To rebuild the summary after extraction, use `python demo/analyze.py /path/to/wsl2-20261215` from the checkout. `analysis/summary.json` identifies the runs included in every timing value. `validation.json` records seven acceptance gates. The handoff and SIGTERM drill results are in `analysis/handoff.json` and `network/interruption-check.json`.
 
 The archive includes selected full pcaps for S0 curl, the S1 +50 ms curl pair, the S2 1% loss page pair and the fallback-capable curl check. The Windows workspace's full run under `demo/artifacts/wsl2-20261215/` retains every pcap and associated capture log. The archive excludes session keys and private CA material. For interactive decryption, obtain a new capture and matching private key log with the runbook. The archived S0 P1 example already contains a Wireshark/TShark export of a decrypted 1-RTT STREAM frame.
+
+## Fresh live-demo check
+
+Extract [live-check-20261220.zip](live-check-20261220.zip) to inspect six completed live attempts, seven passing validation gates, the interruption drill and the automated player replay. The archive includes the corresponding captures.

@@ -134,6 +134,7 @@ def evaluate(root):
 
 
 def interruption_check(root, curl):
+    root = root.resolve()
     output = Path(mkdtemp(prefix='interruption-check-', dir=root / 'network'))
     command = [sys.executable, Path(__file__).resolve(), str(output), '--hold-netem', curl]
     process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)

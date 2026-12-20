@@ -33,6 +33,9 @@
   .bar { position: absolute; height: 100%; border-radius: .25rem; background: var(--stack); min-width: 2px; }
   .bar.failed { background: #ff9a88; } .bar.pending { opacity: .2; } .bar.active { opacity: .55; }
   .failure { color: #ffb0a4; }
+  .pilot-flow { display:grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:12px; margin:16px 0; }
+  .pilot-flow div { padding:14px; border:1px solid #42677b; border-radius:12px; background:#102b3a; line-height:1.45; }
+  .pilot-flow strong { display:block; color:#70e5c6; margin-bottom:5px; }
   .trace-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,330px),1fr)); gap: .9rem; }
   .trace-layout label { margin-bottom: .6rem; }
   section { margin: 1rem 0; }
@@ -42,20 +45,61 @@
   pre { white-space: pre-wrap; overflow-wrap: anywhere; color: #c6d9e4; }
   .links { display: flex; gap: .65rem; flex-wrap: wrap; }
   img { display: block; max-width: min(100%, 460px); margin-top: .5rem; border-radius: .4rem; }
+  /* Presentation layer: large, high-contrast controls and stack identity. */
+  :root { color: #eaf3ff; background: #07101e; font-family: "Segoe UI", system-ui, sans-serif; }
+  body { max-width: 1550px; padding: clamp(20px, 3vw, 46px); background: radial-gradient(ellipse at 13% 0%, #173653 0%, transparent 36%), radial-gradient(ellipse at 91% 10%, #103c3a 0%, transparent 29%); }
+  header { padding: clamp(18px, 2vw, 28px); border: 1px solid #324b65; border-radius: 22px; background: linear-gradient(110deg, #13263c, #0c182b 65%, #102e31); box-shadow: 0 22px 70px #0005; }
+  h1 { font-size: clamp(2.4rem, 4vw, 3.8rem); color: #fff; line-height: 1.05; }
+  h2 { font-size: 1.35rem; letter-spacing: -.025em; }
+  .eyebrow { color: #7ddacb; font-weight: 750; letter-spacing: .2em; }
+  #condition { font-size: 1.02rem; color: #c5d6e6; }
+  .toolbar { gap: 12px; margin-top: 14px; }
+  .toolbar label { min-width: 185px; flex: 1 1 185px; color: #b7cadb; font-weight: 650; }
+  select, button, .action { border-radius: 10px; padding: .72rem .85rem; background: #1b3047; border-color: #415d75; }
+  .toolbar select { width: 100%; min-height: 48px; }
+  #play { min-height: 48px; color: #062329; background: #72e3c7; border-color: #72e3c7; font-weight: 800; }
+  .action { display: inline-flex; align-items: center; min-height: 48px; color: #eaf3ff; text-decoration: none; }
+  .card { border-radius: 18px; padding: clamp(18px, 2vw, 28px); border-color: #314a60; background: linear-gradient(155deg,#14263a,#101d2e); box-shadow: 0 14px 40px #0003; }
+  .comparison { gap: 18px; margin: 22px 0; }
+  .comparison .card { border-top-width: 5px; }
+  .b0 { --stack: #70adff; } .p1 { --stack: #6de7bd; }
+  .comparison h2 { color: var(--stack); font-size: 1.7rem; }
+  .comparison .stats { font-size: 1.1rem; font-weight: 700; }
+  .muted { color: #abc2d4; }
+  .waterfall-row { margin: .5rem 0; }
+  .waterfall-row button { background: #1a3045; padding: .48rem; }
+  .track { height: 1rem; border-radius: 5px; background: repeating-linear-gradient(90deg,#3c586a 0 1px,transparent 1px 25%); }
+  .bar { box-shadow: 0 0 12px color-mix(in srgb,var(--stack) 45%,transparent); }
+  .trace-layout { gap: 24px; }
+  .trace-layout > div { min-width: 0; }
+  .table-wrap { border: 1px solid #314a60; border-radius: 12px; margin-top: 20px; }
+  th { background: #1d344b; color: #d9eaff; }
+  td { background: #122236; }
+  pre { background: #0a1727; padding: 14px; border-radius: 10px; min-height: 44px; }
+  .presets { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+  .presets button[aria-pressed="true"] { background:#275474; border-color:#8cd9ff; }
+  #pair-summary { margin:16px 0 0; font-size:1.05rem; font-weight:700; color:#e7f6ff; }
+  .guide { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; color:#bcd3e2; font-size:.88rem; }
+  .guide span { border:1px solid #3a596b; border-radius:99px; padding:.4rem .75rem; background:#102b39; }
+  @media(max-width:600px) { body { padding:12px; } header { padding:20px; } .toolbar label { flex-basis:100%; } .axis,.waterfall-row { grid-template-columns:minmax(75px,31%) 1fr; } }
 </style>
 <header>
   <div class="eyebrow" id="experiment">Recorded evidence</div>
-  <h1>Page journey</h1>
+  <h1>One page. Two protocols.</h1>
+  <div class="guide" aria-label="Presentation guide"><span>01 - Select a condition</span><span>02 - Play the page load</span><span>03 - Inspect packet evidence</span><span>04 - Compare results</span></div>
   <p class="muted" id="condition"></p>
+  <div class="presets" aria-label="Quick scenarios"><button type="button" data-scene="S0-d0-l0-c1">Baseline</button><button type="button" data-scene="S1-d50-l0-c1">50 ms delay</button><button type="button" data-scene="S2-d50-l1-c1">50 ms + 1% loss</button></div>
   <div class="toolbar">
     <label>Condition<select id="scene"></select></label>
     <label>Recorded pair<select id="pair"></select></label>
     <button type="button" id="play">Play waterfall</button>
     <a class="action" href="#verdict">Scorecard</a>
   </div>
+  <p id="pair-summary" aria-live="polite"></p>
 </header>
 <main>
   <div class="comparison" id="comparison"></div>
+  <!-- HOL_PILOT_SECTION -->
   <section class="card trace-layout" aria-label="Evidence details">
     <div><h2>Packet evidence</h2><label>Captured event<select id="events"></select></label>
       <div class="links" id="trace-links"></div><pre id="packet"></pre>
@@ -120,7 +164,11 @@ function watercard(stack, run, clientIndex) {
   const protocol = versions.length ? versions.join(', ') : run.curl?.actual_version || 'Unavailable';
   card.append(element('p', `${run.run_id} · ${run.state} · observed ${protocol}`, run.state === 'complete' ? 'muted' : 'failure'));
   const metrics = [];
-  if (run.curl) metrics.push(`TTFB ${ms(run.ttfb_ms)}`);
+  if (run.curl) {
+    metrics.push(`TTFB ${ms(run.ttfb_ms)}`);
+    const handshake = run.curl.time_ms?.time_appconnect;
+    if (handshake != null) metrics.push(`curl secure handshake ${ms(handshake)}`);
+  }
   if (run.page_client_attempts) metrics.push(`Page ${ms(run.page_ms)}`);
   if (metrics.length) card.append(element('p', metrics.join('  /  '), 'stats'));
   if (run.tcp_connect_ms) card.append(element('p', `TCP connect ${ms(run.tcp_connect_ms)}`, 'muted stats'));
@@ -129,7 +177,21 @@ function watercard(stack, run, clientIndex) {
     details.append(element('summary', 'Failure details', 'failure'), element('p', run.reason));
     card.append(details);
   }
-  if (!client) return card;
+  if (!client) {
+    const value = run.ttfb_ms === '' || run.ttfb_ms == null ? null : Number(run.ttfb_ms);
+    const valid = value !== null && Number.isFinite(value) && value >= 0;
+    card.append(element('p', 'Fresh request - time to first byte', 'muted'));
+    if (valid) {
+      const scale = element('div', null, 'axis'), ticks = element('div', null, 'axis-scale');
+      ticks.append(...[0, .25, .5, .75, 1].map(t => element('span', `${Math.round(axis * t)}`)));
+      scale.append(element('span', 'TTFB / ms', 'muted'), ticks); card.append(scale);
+      const line = element('div', null, 'waterfall-row'), track = element('div', null, 'track');
+      line.append(element('span', 'First byte', 'muted'), track);
+      const bar = element('span', null, 'bar'); bar.style.left = '0%';
+      track.append(bar); bars.push({bar, start: 0, end: value}); card.append(line);
+    } else card.append(element('p', 'TTFB unavailable for this attempt.', 'failure'));
+    return card;
+  }
   const completed = client.resources.filter(item => item.state === 'complete').length;
   card.append(element('p', `${completed}/${data.workload.length} resources complete`, 'muted stats'));
   if (client.resources.length) {
@@ -194,9 +256,16 @@ function renderPair() {
   $('resource').textContent = 'Select a waterfall row.'; $('resource-link').replaceChildren();
   const pair = data.runs.filter(run => run.condition === $('scene').value && run.pair === $('pair').value);
   const first = pair[0];
+  const baseline = pair.find(run => run.stack === 'B0'), quic = pair.find(run => run.stack === 'P1');
+  const metric = first?.scenario === 'S1' ? 'ttfb_ms' : 'page_ms';
+  const left = baseline?.[metric], right = quic?.[metric];
+  $('pair-summary').textContent = left != null && left !== '' && right != null && right !== ''
+    ? `Selected pair - ${metric === 'ttfb_ms' ? 'TTFB' : 'page completion'}: HTTP/2 ${ms(left)} | HTTP/3 ${ms(right)} | difference ${Number(right-left) >= 0 ? '+' : ''}${ms(Number(right-left))}`
+    : 'Selected pair - inspect each recorded result below.';
+  document.querySelectorAll('[data-scene]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.scene === $('scene').value)));
   $('condition').textContent = first ?
     `${first.scenario} · ${first.delay_ms} ms added delay · ${first.loss_percent}% configured loss · server → client · sequential runs, relative to each navigation` : 'No recorded runs.';
-  axis = Math.max(1, ...pair.flatMap(run => {
+  axis = Math.max(1, ...pair.map(run => Number(run.ttfb_ms) || 0), ...pair.flatMap(run => {
     const page = run.page[chosenClients[run.stack]];
     return (page?.resources || []).map(item => delta(item.finish ?? item.failed_at, page.page_start) ?? 0);
   }));
@@ -258,6 +327,7 @@ function renderScore() {
 if (data) {
   $('experiment').textContent = `Recorded · ${data.manifest.experiment_id} · ${data.manifest.started_utc.slice(0, 10)} · ${data.workload.length} resources`;
   $('scene').append(...data.scorecard.map(group => option(group.condition, group.condition)));
+  document.querySelectorAll('[data-scene]').forEach(button => { button.disabled = ![...$('scene').options].some(item => item.value === button.dataset.scene); button.onclick = () => { $('scene').value = button.dataset.scene; chooseCondition(); }; });
   $('scene').onchange = chooseCondition; $('pair').onchange = changePair;
   chooseCondition(); renderScore();
 }

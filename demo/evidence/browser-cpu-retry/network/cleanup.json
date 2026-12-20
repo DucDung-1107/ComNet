@@ -1,0 +1,14 @@
+{
+  "comnet-cf12f8cd-server": {
+    "exit": 0,
+    "stderr": ""
+  },
+  "comnet-cf12f8cd-emulator": {
+    "exit": 0,
+    "stderr": ""
+  },
+  "comnet-cf12f8cd-client": {
+    "exit": 0,
+    "stderr": ""
+  }
+}

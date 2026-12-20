@@ -4,75 +4,249 @@
 \providecommand\HyField@AuxAddToFields[1]{}
 \providecommand\HyField@AuxAddToCoFields[2]{}
 \pgfsyspdfmark {pgfid1}{3729359}{51424609}
+\citation{brutlag}
+\citation{httparchive}
+\citation{rfc9113}
+\citation{rfc9001}
 \@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {1.1}Motivation and Problem Statement}{1}{subsection.3}\protected@file@percent }
+\citation{rfc9114}
+\citation{rfc9000}
+\citation{rfc9114}
+\citation{meta}
+\citation{trevisan}
+\citation{zhang2024}
 \@writefile{toc}{\contentsline {subsection}{\numberline {1.2}Contributions}{2}{subsection.4}\protected@file@percent }
+\citation{rfc9113}
+\citation{rfc9114}
+\citation{rfc9114}
+\citation{kurose}
+\citation{rfc9293}
 \@writefile{toc}{\contentsline {section}{\numberline {2}Background and Preliminaries}{3}{section.5}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Networking Concepts and Protocols}{3}{subsection.6}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {2.1.1}Web delivery and the protocol stack}{3}{subsubsection.7}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Protocol stacks in typical HTTPS deployments. The diagram depicts HTTP/2 over TLS; cleartext HTTP/2 is also specified. Author-created schematic based on RFC 9113 and RFC 9114.}}{3}{figure.caption.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.1.2}TCP: connection establishment and reliable delivery}{3}{subsubsection.9}\protected@file@percent }
+\citation{rfc9293}
+\citation{rfc9000}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Protocol stacks in typical HTTPS deployments. The diagram depicts HTTP/2 over TLS; cleartext HTTP/2 is also specified. Author-created schematic based on RFC 9113 and RFC 9114.}}{4}{figure.caption.8}\protected@file@percent }
 \providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
-\newlabel{fig:bg-stack}{{1}{3}{Protocol stacks in typical HTTPS deployments. The diagram depicts HTTP/2 over TLS; cleartext HTTP/2 is also specified. Author-created schematic based on RFC 9113 and RFC 9114}{figure.caption.8}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.1.2}TCP: connection establishment and reliable delivery}{4}{subsubsection.9}\protected@file@percent }
+\newlabel{fig:bg-stack}{{1}{4}{Protocol stacks in typical HTTPS deployments. The diagram depicts HTTP/2 over TLS; cleartext HTTP/2 is also specified. Author-created schematic based on RFC 9113 and RFC 9114}{figure.caption.8}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces TCP three-way handshake with example initial sequence numbers. Author-created schematic based on RFC 9293, Section 3.5.}}{4}{figure.caption.10}\protected@file@percent }
 \newlabel{fig:bg-tcp-handshake}{{2}{4}{TCP three-way handshake with example initial sequence numbers. Author-created schematic based on RFC 9293, Section 3.5}{figure.caption.10}{}}
+\citation{rfc8446}
+\citation{rfc5246}
+\citation{rfc8446}
+\citation{rfc9113}
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {2.1.3}TLS: authentication and encrypted records}{5}{subsubsection.11}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Simplified loss-free fresh full handshakes without Retry; arrows show flights rather than individual packets. The response and its server processing follow the request. Author-created schematic based on RFC 8446, Section 2 and RFC 9001, Section 2.}}{5}{figure.caption.12}\protected@file@percent }
-\newlabel{fig:bg-handshake}{{3}{5}{Simplified loss-free fresh full handshakes without Retry; arrows show flights rather than individual packets. The response and its server processing follow the request. Author-created schematic based on RFC 8446, Section 2 and RFC 9001, Section 2}{figure.caption.12}{}}
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {2.1.4}HTTP/2 multiplexing and transport head-of-line blocking}{5}{subsubsection.13}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Illustrative application-data chunks A1, A2, B1, and C1 from streams A, B, and C; the blocks represent data rather than packet boundaries. A2 is missing while B1 and C1 have arrived. Shared congestion control and losses affecting B or C can still delay them. Based on RFC 9000 and RFC 9114.}}{6}{figure.caption.14}\protected@file@percent }
-\newlabel{fig:bg-hol}{{4}{6}{Illustrative application-data chunks A1, A2, B1, and C1 from streams A, B, and C; the blocks represent data rather than packet boundaries. A2 is missing while B1 and C1 have arrived. Shared congestion control and losses affecting B or C can still delay them. Based on RFC 9000 and RFC 9114}{figure.caption.14}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.1.5}Four limitations of the traditional stack}{6}{subsubsection.15}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.1.6}QUIC: transport and security over UDP}{6}{subsubsection.20}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.1.5}Four limitations of the traditional stack}{5}{subsubsection.15}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Simplified loss-free fresh full handshakes without Retry; arrows show handshake flights. The response and its server processing follow the request. Author-created schematic based on RFC 8446, Section 2 and RFC 9001, Section 2.}}{6}{figure.caption.12}\protected@file@percent }
+\newlabel{fig:bg-handshake}{{3}{6}{Simplified loss-free fresh full handshakes without Retry; arrows show handshake flights. The response and its server processing follow the request. Author-created schematic based on RFC 8446, Section 2 and RFC 9001, Section 2}{figure.caption.12}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Illustrative application-data chunks A1, A2, B1, and C1 from streams A, B, and C; the blocks represent application-data chunks. A2 is missing while B1 and C1 have arrived. Shared congestion control and losses affecting B or C can still delay them. Based on RFC 9000 and RFC 9114.}}{6}{figure.caption.14}\protected@file@percent }
+\newlabel{fig:bg-hol}{{4}{6}{Illustrative application-data chunks A1, A2, B1, and C1 from streams A, B, and C; the blocks represent application-data chunks. A2 is missing while B1 and C1 have arrived. Shared congestion control and losses affecting B or C can still delay them. Based on RFC 9000 and RFC 9114}{figure.caption.14}{}}
+\citation{rfc768}
+\citation{rfc9002}
+\citation{rfc9000}
+\citation{rfc9001}
+\citation{rfc9001}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.1.6}QUIC: transport and security over UDP}{7}{subsubsection.20}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Faster secure establishment.}{7}{section*.21}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Packet protection and evolution.}{7}{section*.22}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Independent stream delivery and recovery.}{7}{section*.24}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Simplified logical contents and protected short-header packet; boxes do not imply literal wire boundaries. \textsuperscript  {*}Selected header bits are masked. Author-created schematic based on RFC 9001, Section 5.}}{8}{figure.caption.23}\protected@file@percent }
-\newlabel{fig:bg-quic-frames}{{5}{8}{Simplified logical contents and protected short-header packet; boxes do not imply literal wire boundaries. \textsuperscript {*}Selected header bits are masked. Author-created schematic based on RFC 9001, Section 5}{figure.caption.23}{}}
-\@writefile{toc}{\contentsline {paragraph}{Connection migration.}{8}{section*.25}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.1.7}HTTP/3: mapping HTTP onto QUIC}{8}{subsubsection.27}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Example of QUIC connection migration and path-validation exchanges. Source: Zhang et al. (2023), Figure 2, \href  {https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. \href  {https://doi.org/10.3390/e25020294}{doi:10.3390/e25020294}.}}{9}{figure.caption.26}\protected@file@percent }
-\newlabel{fig:bg-migration}{{6}{9}{Example of QUIC connection migration and path-validation exchanges. Source: Zhang et al. (2023), Figure 2, \href {https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. \href {https://doi.org/10.3390/e25020294}{doi:10.3390/e25020294}}{figure.caption.26}{}}
-\@writefile{toc}{\contentsline {paragraph}{Header compression with QPACK.}{9}{section*.28}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.1.8}Comparison and implications}{9}{subsubsection.29}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Comparison of the protocol stacks and the conditions affecting their behavior.}}{10}{table.caption.30}\protected@file@percent }
-\newlabel{tab:bg-compare}{{1}{10}{Comparison of the protocol stacks and the conditions affecting their behavior}{table.caption.30}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {3}Problem Setup and Evaluation Objectives}{10}{section.31}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Research Question and Comparison}{10}{subsection.32}\protected@file@percent }
-\newlabel{sec:problem-setup}{{3.1}{10}{Research Question and Comparison}{subsection.32}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Variables, Units, and Outcomes}{11}{subsection.34}\protected@file@percent }
-\newlabel{eq:stack-difference}{{2}{11}{Variables, Units, and Outcomes}{equation.35}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Objectives and Observable Evidence}{11}{subsection.36}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Experimental Conditions and Controls}{12}{subsection.41}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {4}Demo and Experimental Design}{12}{section.42}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Testbed Architecture}{12}{subsection.43}\protected@file@percent }
-\gdef \LT@i {\LT@entry 
-    {1}{86.22757pt}\LT@entry 
-    {1}{186.96547pt}\LT@entry 
-    {1}{187.80716pt}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Assignment Requirements and Acceptance Evidence}{13}{subsection.44}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Assignment requirements, planned execution, and observable acceptance evidence.}}{13}{table.45}\protected@file@percent }
-\newlabel{tab:demo-requirements}{{2}{13}{Assignment requirements, planned execution, and observable acceptance evidence}{table.45}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Demonstration Flow}{14}{subsection.46}\protected@file@percent }
-\gdef \LT@ii {\LT@entry 
-    {1}{66.88295pt}\LT@entry 
-    {1}{128.92421pt}\LT@entry 
-    {1}{138.60022pt}\LT@entry 
-    {1}{134.60022pt}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Scenarios and Hypotheses}{15}{subsection.52}\protected@file@percent }
-\newlabel{sec:scenarios}{{4.4}{15}{Scenarios and Hypotheses}{subsection.52}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Planned happy-path and stress scenarios. The outcome depends on the tested stacks and conditions.}}{15}{table.53}\protected@file@percent }
-\newlabel{tab:scenarios}{{3}{15}{Planned happy-path and stress scenarios. The outcome depends on the tested stacks and conditions}{table.53}{}}
-\@writefile{toc}{\contentsline {paragraph}{Proposed pilot matrix.}{16}{section*.54}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Predeclared comparisons.}{16}{section*.55}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Measurement and Analysis}{16}{subsection.56}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}Artifacts, Traceability, and Run Procedure}{17}{subsection.57}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {5}Results}{18}{section.58}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Protocol and Setup Validation}{18}{subsection.59}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Connection and Page Performance}{18}{subsection.60}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Packet-Level Observations}{18}{subsection.61}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {6}Discussion}{18}{section.62}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {7}Conclusion and Future Work}{18}{section.63}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{References}{19}{section*.64}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {A}Supplementary Material}{20}{appendix.65}\protected@file@percent }
-\gdef \@abspage@last{22}
+\citation{rfc9001}
+\citation{rfc9001}
+\citation{rfc9002}
+\citation{rfc9000}
+\@writefile{toc}{\contentsline {paragraph}{Packet protection and evolution.}{8}{section*.22}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Simplified logical contents and protected short-header packet; boxes show logical fields. \textsuperscript  {*}Selected header bits are masked. Author-created schematic based on RFC 9001, Section 5.}}{8}{figure.caption.23}\protected@file@percent }
+\newlabel{fig:bg-quic-frames}{{5}{8}{Simplified logical contents and protected short-header packet; boxes show logical fields. \textsuperscript {*}Selected header bits are masked. Author-created schematic based on RFC 9001, Section 5}{figure.caption.23}{}}
+\@writefile{toc}{\contentsline {paragraph}{Independent stream delivery and recovery.}{8}{section*.24}\protected@file@percent }
+\citation{zhang2023}
+\citation{zhang2023}
+\citation{rfc9114}
+\citation{rfc9114}
+\citation{rfc9204}
+\@writefile{toc}{\contentsline {paragraph}{Connection migration.}{9}{section*.25}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Example of QUIC connection migration and path-validation exchanges. Source: \citet  [Figure 2]{zhang2023}, \href  {https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. \href  {https://doi.org/10.3390/e25020294}{doi:10.3390/e25020294}.}}{9}{figure.caption.26}\protected@file@percent }
+\newlabel{fig:bg-migration}{{6}{9}{Example of QUIC connection migration and path-validation exchanges. Source: \citet [Figure 2]{zhang2023}, \href {https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. \href {https://doi.org/10.3390/e25020294}{doi:10.3390/e25020294}}{figure.caption.26}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.1.7}HTTP/3: mapping HTTP onto QUIC}{9}{subsubsection.27}\protected@file@percent }
+\citation{rfc9000}
+\citation{rfc9204}
+\citation{rfc9001}
+\@writefile{toc}{\contentsline {paragraph}{Header compression with QPACK.}{10}{section*.28}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.1.8}Comparison and implications}{10}{subsubsection.29}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Comparison of the protocol stacks and the conditions affecting their behavior.}}{11}{table.caption.30}\protected@file@percent }
+\newlabel{tab:bg-compare}{{1}{11}{Comparison of the protocol stacks and the conditions affecting their behavior}{table.caption.30}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Problem Setup and Evaluation Objectives}{11}{section.31}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Research Question and Comparison}{11}{subsection.32}\protected@file@percent }
+\newlabel{sec:problem-setup}{{3.1}{11}{Research Question and Comparison}{subsection.32}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Variables, Units, and Outcomes}{12}{subsection.34}\protected@file@percent }
+\newlabel{eq:stack-difference}{{2}{12}{Variables, Units, and Outcomes}{equation.35}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Objectives and Observable Evidence}{12}{subsection.36}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Experimental Conditions and Controls}{13}{subsection.41}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Implementation and Experimental Design}{13}{section.42}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Objective and Architecture}{13}{subsection.43}\protected@file@percent }
+\citation{caddy,netem}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Implementation Components}{14}{subsection.44}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Code components and their responsibilities. Paths are relative to \texttt  {demo/}.}}{14}{table.caption.45}\protected@file@percent }
+\newlabel{tab:implementation-components}{{2}{14}{Code components and their responsibilities. Paths are relative to \texttt {demo/}}{table.caption.45}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Testbed and Origin Implementation}{14}{subsection.46}\protected@file@percent }
+\citation{cdp}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Clients and Protocol Verification}{15}{subsection.47}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Network Impairment, Capture and Recovery}{15}{subsection.48}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}Scheduling, Outputs and Analysis}{15}{subsection.52}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Main artifacts produced by the implementation.}}{16}{table.caption.53}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.7}Handshake and Request-Trace Implementation}{16}{subsection.54}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.8}Two-Sided Packet-to-Request Mapping}{16}{subsection.55}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.9}Follow-up Measurement Tools}{17}{subsection.56}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Follow-up implementations and their recorded outputs. All paths are relative to \texttt  {demo/}.}}{17}{table.caption.57}\protected@file@percent }
+\newlabel{tab:followup-tools}{{4}{17}{Follow-up implementations and their recorded outputs. All paths are relative to \texttt {demo/}}{table.caption.57}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.10}Presentation Player}{17}{subsection.58}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.11}Measurement Pipeline}{17}{subsection.59}\protected@file@percent }
+\citation{curl,cdp}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.12}Experimental Questions and Conditions}{18}{subsection.64}\protected@file@percent }
+\newlabel{sec:scenarios}{{4.12}{18}{Experimental Questions and Conditions}{subsection.64}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Recorded experiment matrix. Each condition has five pairs and one separate warm-up pair.}}{18}{table.caption.65}\protected@file@percent }
+\newlabel{tab:scenarios}{{5}{18}{Recorded experiment matrix. Each condition has five pairs and one separate warm-up pair}{table.caption.65}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.13}Follow-up Experimental Design}{19}{subsection.66}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Additional experiments: objectives, configurations and result locations.}}{19}{table.caption.67}\protected@file@percent }
+\newlabel{tab:followup-design}{{6}{19}{Additional experiments: objectives, configurations and result locations}{table.caption.67}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Results}{19}{section.68}\protected@file@percent }
+\newlabel{sec:results}{{5}{19}{Results}{section.68}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Protocol and Setup Validation}{19}{subsection.69}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Objective.}{19}{section*.70}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Experimental question.}{20}{section*.71}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Results.}{20}{section*.72}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Baseline and integrity checks; paths are relative to the experiment root.}}{20}{table.caption.73}\protected@file@percent }
+\newlabel{tab:assignment-validation}{{7}{20}{Baseline and integrity checks; paths are relative to the experiment root}{table.caption.73}{}}
+\@writefile{toc}{\contentsline {paragraph}{Outcome.}{20}{section*.74}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Fresh Connections Under Delay}{20}{subsection.75}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Objective.}{20}{section*.76}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Experimental question.}{20}{section*.77}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Fresh curl GET of \texttt  {/index.html}. Timings and ranges are in milliseconds. RTT is the median of the B0/P1 per-attempt ICMP means at each level.}}{20}{table.caption.79}\protected@file@percent }
+\newlabel{tab:connection-results}{{8}{20}{Fresh curl GET of \texttt {/index.html}. Timings and ranges are in milliseconds. RTT is the median of the B0/P1 per-attempt ICMP means at each level}{table.caption.79}{}}
+\@writefile{toc}{\contentsline {paragraph}{Results.}{20}{table.caption.79}\protected@file@percent }
+\citation{curlappconnect}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces TTFB medians and observed ranges, five attempts per stack and condition.}}{21}{figure.caption.80}\protected@file@percent }
+\newlabel{fig:s1-delay}{{7}{21}{TTFB medians and observed ranges, five attempts per stack and condition}{figure.caption.80}{}}
+\@writefile{toc}{\contentsline {paragraph}{Client-reported secure connection completion.}{21}{section*.81}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Curl-reported secure handshake completion, milliseconds: median [minimum, maximum], five verified requests per stack.}}{21}{table.caption.82}\protected@file@percent }
+\newlabel{tab:appconnect}{{9}{21}{Curl-reported secure handshake completion, milliseconds: median [minimum, maximum], five verified requests per stack}{table.caption.82}{}}
+\@writefile{toc}{\contentsline {paragraph}{Packet-level request verification.}{21}{section*.83}\protected@file@percent }
+\citation{rfc9001}
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Client-side capture of one fresh request per stack at +50 ms.}}{22}{table.caption.84}\protected@file@percent }
+\newlabel{tab:ready-trace}{{10}{22}{Client-side capture of one fresh request per stack at +50 ms}{table.caption.84}{}}
+\@writefile{toc}{\contentsline {paragraph}{Handshake-flight timing from captured packets.}{22}{section*.85}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces Client capture: first transport packet to client Finished, milliseconds, median [minimum, maximum], five runs per stack.}}{22}{table.caption.86}\protected@file@percent }
+\newlabel{tab:flight}{{11}{22}{Client capture: first transport packet to client Finished, milliseconds, median [minimum, maximum], five runs per stack}{table.caption.86}{}}
+\@writefile{toc}{\contentsline {paragraph}{Outcome.}{22}{section*.87}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Page Completion Under Loss}{22}{subsection.88}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Objective.}{22}{section*.89}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Experimental question.}{23}{section*.90}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {12}{\ignorespaces Browser completion time for the 11-resource page in milliseconds. Loss conditions add 50 ms to server-to-client egress; the baseline has no added delay or loss.}}{23}{table.caption.92}\protected@file@percent }
+\newlabel{tab:page-results}{{12}{23}{Browser completion time for the 11-resource page in milliseconds. Loss conditions add 50 ms to server-to-client egress; the baseline has no added delay or loss}{table.caption.92}{}}
+\@writefile{toc}{\contentsline {paragraph}{Results.}{23}{table.caption.92}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Resource request-to-finish intervals for pair 01 at 50 ms added delay and 1\% configured loss. The runs are sequential and aligned to their own navigation starts. These intervals do not identify which packet caused a delay.}}{23}{figure.caption.93}\protected@file@percent }
+\newlabel{fig:loss-waterfall}{{8}{23}{Resource request-to-finish intervals for pair 01 at 50 ms added delay and 1\% configured loss. The runs are sequential and aligned to their own navigation starts. These intervals do not identify which packet caused a delay}{figure.caption.93}{}}
+\citation{rfc9000,rfc9002}
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Page-time medians and observed ranges at 50 ms added delay. Loss values specify the configured netem probability.}}{24}{figure.caption.94}\protected@file@percent }
+\newlabel{fig:s2-loss}{{9}{24}{Page-time medians and observed ranges at 50 ms added delay. Loss values specify the configured netem probability}{figure.caption.94}{}}
+\@writefile{toc}{\contentsline {paragraph}{Outcome.}{24}{section*.95}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Within-Pair Differences}{24}{subsection.96}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {13}{\ignorespaces Descriptive within-pair differences in milliseconds, recomputed from the recorded ledger. Negative values mean HTTP/3 was faster in that pair.}}{25}{table.caption.97}\protected@file@percent }
+\newlabel{tab:paired}{{13}{25}{Descriptive within-pair differences in milliseconds, recomputed from the recorded ledger. Negative values mean HTTP/3 was faster in that pair}{table.caption.97}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Concurrent Browser Load}{25}{subsection.98}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Objective.}{25}{section*.99}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Experimental question.}{25}{section*.100}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {14}{\ignorespaces Batch latency in milliseconds at the reference network profile. Each complete batch contributes one median across its clients.}}{25}{table.caption.102}\protected@file@percent }
+\newlabel{tab:load-results}{{14}{25}{Batch latency in milliseconds at the reference network profile. Each complete batch contributes one median across its clients}{table.caption.102}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Batch latency medians and observed ranges. Each marker summarizes five complete batches.}}{26}{figure.caption.103}\protected@file@percent }
+\newlabel{fig:s3-latency}{{10}{26}{Batch latency medians and observed ranges. Each marker summarizes five complete batches}{figure.caption.103}{}}
+\@writefile{toc}{\contentsline {paragraph}{Results.}{26}{figure.caption.103}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Outcome.}{26}{section*.104}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.6}UDP Blocking and HTTP/3 Fallback}{26}{subsection.105}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Objective.}{26}{section*.106}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Experimental question.}{26}{section*.107}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Method.}{26}{section*.108}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {15}{\ignorespaces UDP-blocking experiment: ten requests per condition. Transfer times are medians, except for the timeout range.}}{27}{table.caption.109}\protected@file@percent }
+\newlabel{tab:udp-block}{{15}{27}{UDP-blocking experiment: ten requests per condition. Transfer times are medians, except for the timeout range}{table.caption.109}{}}
+\@writefile{toc}{\contentsline {paragraph}{Outcome.}{27}{section*.110}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.7}Client and Server CPU Cost}{27}{subsection.111}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Objective.}{27}{section*.112}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Experimental question.}{27}{section*.113}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Method.}{27}{section*.114}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {16}{\ignorespaces Curl and Caddy CPU time per 16 MiB transfer, seconds: median [minimum, maximum], ten transfers per mode.}}{27}{table.caption.115}\protected@file@percent }
+\newlabel{tab:cpu-followup}{{16}{27}{Curl and Caddy CPU time per 16 MiB transfer, seconds: median [minimum, maximum], ten transfers per mode}{table.caption.115}{}}
+\@writefile{toc}{\contentsline {paragraph}{Outcome.}{27}{section*.116}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.8}Browser and Server CPU for Page Retrieval}{28}{subsection.117}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Objective.}{28}{section*.118}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Experimental question.}{28}{section*.119}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Method.}{28}{section*.120}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {17}{\ignorespaces CPU per page attempt, seconds, median [minimum, maximum], ten attempts per protocol.}}{28}{table.caption.121}\protected@file@percent }
+\newlabel{tab:browser-cpu}{{17}{28}{CPU per page attempt, seconds, median [minimum, maximum], ten attempts per protocol}{table.caption.121}{}}
+\@writefile{toc}{\contentsline {paragraph}{Outcome.}{28}{section*.122}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.9}Packet-Level Inspection}{28}{subsection.123}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Objective.}{28}{section*.124}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Experimental question.}{28}{section*.125}\protected@file@percent }
+\citation{rfc9000}
+\@writefile{lot}{\contentsline {table}{\numberline {18}{\ignorespaces Selected transport events from recorded captures.}}{29}{table.caption.127}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Results.}{29}{table.caption.127}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Outcome.}{29}{section*.128}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.10}TCP Head-of-Line Blocking in the Capture}{29}{subsection.129}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Objective.}{29}{section*.130}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Experimental question.}{29}{section*.131}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Method.}{29}{section*.132}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {19}{\ignorespaces TCP byte-gap observations for the HTTP/2 page; sequence numbers are relative to the connection.}}{29}{table.caption.133}\protected@file@percent }
+\newlabel{tab:tcp-hol-trace}{{19}{29}{TCP byte-gap observations for the HTTP/2 page; sequence numbers are relative to the connection}{table.caption.133}{}}
+\@writefile{toc}{\contentsline {paragraph}{Outcome.}{30}{section*.134}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.11}Mapping QUIC Packets to Page Requests}{30}{subsection.135}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Objective.}{30}{section*.136}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Experimental question.}{30}{section*.137}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Method.}{30}{section*.138}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {20}{\ignorespaces Selected observations from the two-sided HTTP/3 capture. Packet numbers are for server-to-client traffic.}}{30}{table.caption.139}\protected@file@percent }
+\newlabel{tab:hol-map}{{20}{30}{Selected observations from the two-sided HTTP/3 capture. Packet numbers are for server-to-client traffic}{table.caption.139}{}}
+\@writefile{toc}{\contentsline {paragraph}{Outcome.}{30}{section*.140}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.12}Live Demo Validation}{30}{subsection.141}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Objective.}{30}{section*.142}\protected@file@percent }
+\citation{rfc9114}
+\citation{curl}
+\@writefile{toc}{\contentsline {paragraph}{Experimental question.}{31}{section*.143}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Method.}{31}{section*.144}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {21}{\ignorespaces Fresh live-run validation; evidence is retained in \texttt  {live-check-20261220.zip}.}}{31}{table.caption.145}\protected@file@percent }
+\newlabel{tab:live-validation}{{21}{31}{Fresh live-run validation; evidence is retained in \texttt {live-check-20261220.zip}}{table.caption.145}{}}
+\@writefile{toc}{\contentsline {paragraph}{Outcome.}{31}{section*.146}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}Conclusion}{31}{section.147}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Summary}{31}{subsection.148}\protected@file@percent }
+\bibcite{kurose}{{1}{2021}{{Kurose and Ross}}{{}}}
+\bibcite{curl}{{2}{n.d.}{{curl project}}{{}}}
+\bibcite{brutlag}{{3}{2009}{{Brutlag}}{{}}}
+\bibcite{rfc768}{{4}{1980}{{Postel}}{{}}}
+\bibcite{rfc5246}{{5}{2008}{{Dierks and Rescorla}}{{}}}
+\bibcite{rfc8446}{{6}{2018}{{Rescorla}}{{}}}
+\bibcite{rfc9002}{{7}{2021}{{Iyengar and Swett}}{{}}}
+\bibcite{rfc9204}{{8}{2022}{{Krasic et al.}}{{}}}
+\bibcite{rfc9293}{{9}{2022}{{Eddy}}{{}}}
+\bibcite{httparchive}{{10}{2024}{{HTTP Archive}}{{}}}
+\bibcite{meta}{{11}{2020}{{Meta Engineering}}{{}}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Future Work}{32}{subsection.149}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{References}{32}{Item.152}\protected@file@percent }
+\bibcite{rfc9000}{{12}{2021}{{Iyengar and Thomson}}{{}}}
+\bibcite{rfc9001}{{13}{2021}{{Thomson and Turner}}{{}}}
+\bibcite{rfc9113}{{14}{2022}{{Thomson and Benfield}}{{}}}
+\bibcite{rfc9114}{{15}{2022}{{Bishop}}{{}}}
+\bibcite{trevisan}{{16}{2021}{{Trevisan et al.}}{{}}}
+\bibcite{zhang2024}{{17}{2024}{{Zhang et al.}}{{}}}
+\bibcite{zhang2023}{{18}{2023}{{Zhang et al.}}{{}}}
+\bibcite{caddy}{{19}{n.d.}{{Caddy}}{{}}}
+\bibcite{netem}{{20}{n.d.}{{Linux man-pages}}{{}}}
+\bibcite{cdp}{{21}{n.d.}{{Chrome DevTools}}{{}}}
+\bibcite{wireshark}{{22}{n.d.}{{Wireshark}}{{}}}
+\bibcite{curlappconnect}{{23}{n.d.}{{curl project}}{{}}}
+\citation{netem}
+\citation{cdp}
+\@writefile{toc}{\contentsline {section}{\numberline {A}Supplementary Material}{34}{appendix.154}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.1}Testbed and configuration}{34}{subsection.155}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.2}Reproduction and test cases}{34}{subsection.156}\protected@file@percent }
+\citation{wireshark}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.3}Evidence, formats and provenance}{35}{subsection.157}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.4}Follow-up Experiment Index}{35}{subsection.158}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {22}{\ignorespaces Follow-up experiment artifacts and measurements.}}{36}{table.caption.159}\protected@file@percent }
+\gdef \@abspage@last{39}

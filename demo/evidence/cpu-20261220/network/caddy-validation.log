@@ -1,0 +1,5 @@
+Valid configuration
+{"level":"info","ts":1797761057.1067975,"msg":"using provided configuration","config_file":"/mnt/d/ComNetProject/demo/evidence/cpu-20261220/Caddyfile","config_adapter":"caddyfile"}
+{"level":"info","ts":1797761057.1094165,"logger":"tls.cache.maintenance","msg":"started background certificate maintenance","cache":"0xc000378000"}
+{"level":"warn","ts":1797761057.1124144,"logger":"http","msg":"automatic HTTP->HTTPS redirects are disabled","server_name":"srv0"}
+{"level":"info","ts":1797761057.1126208,"logger":"tls.cache.maintenance","msg":"stopped background certificate maintenance","cache":"0xc000378000"}

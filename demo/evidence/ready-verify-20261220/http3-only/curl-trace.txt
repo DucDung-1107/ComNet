@@ -1,0 +1,79 @@
+20:22:01.468889 == Info: Added h3.lab.test:8443:10.77.1.2 to DNS cache
+20:22:01.474214 == Info: Hostname h3.lab.test was found in DNS cache
+20:22:01.474357 == Info:   Trying 10.77.1.2:8443...
+20:22:01.476450 == Info:  CAfile: /tmp/comnet-private-_ypz754a/data/caddy/pki/authorities/local/root.crt
+20:22:01.476453 == Info:  CApath: /etc/ssl/certs
+20:22:01.529793 == Info: Server certificate:
+20:22:01.529799 == Info:  subject: 
+20:22:01.529801 == Info:  start date: Dec 20 13:21:59 2026 GMT
+20:22:01.529802 == Info:  expire date: Dec 21 01:21:59 2026 GMT
+20:22:01.529804 == Info:  subjectAltName: host "h3.lab.test" matched cert's "h3.lab.test"
+20:22:01.529808 == Info:  issuer: CN=Caddy Local Authority - ECC Intermediate
+20:22:01.529809 == Info:  SSL certificate verify ok.
+20:22:01.529814 == Info:   Certificate level 0: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA256
+20:22:01.529817 == Info:   Certificate level 1: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA256
+20:22:01.529819 == Info:   Certificate level 2: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA256
+20:22:01.529831 == Info: Connected to h3.lab.test (10.77.1.2) port 8443
+20:22:01.529832 == Info: using HTTP/3
+20:22:01.529973 == Info: [HTTP/3] [0] OPENED stream for https://h3.lab.test:8443/index.html
+20:22:01.529976 == Info: [HTTP/3] [0] [:method: GET]
+20:22:01.529977 == Info: [HTTP/3] [0] [:scheme: https]
+20:22:01.529978 == Info: [HTTP/3] [0] [:authority: h3.lab.test:8443]
+20:22:01.529979 == Info: [HTTP/3] [0] [:path: /index.html]
+20:22:01.529980 == Info: [HTTP/3] [0] [user-agent: curl/8.14.1]
+20:22:01.529980 == Info: [HTTP/3] [0] [accept: */*]
+20:22:01.530007 => Send header, 88 bytes (0x58)
+0000: GET /index.html HTTP/3
+0018: Host: h3.lab.test:8443
+0030: User-Agent: curl/8.14.1
+0049: Accept: */*
+0056: 
+20:22:01.530745 == Info: Request completely sent off
+20:22:01.581085 <= Recv header, 13 bytes (0xd)
+0000: HTTP/3 200 
+20:22:01.581509 <= Recv header, 15 bytes (0xf)
+0000: server: Caddy
+20:22:01.582150 <= Recv header, 25 bytes (0x19)
+0000: cache-control: no-store
+20:22:01.582614 <= Recv header, 19 bytes (0x13)
+0000: etag: "tqc6si16t"
+20:22:01.583317 <= Recv header, 40 bytes (0x28)
+0000: content-type: text/html; charset=utf-8
+20:22:01.583862 <= Recv header, 46 bytes (0x2e)
+0000: last-modified: Sun, 20 Dec 2026 09:09:54 GMT
+20:22:01.584594 <= Recv header, 22 bytes (0x16)
+0000: accept-ranges: bytes
+20:22:01.585190 <= Recv header, 22 bytes (0x16)
+0000: content-length: 1541
+20:22:01.585685 <= Recv header, 37 bytes (0x25)
+0000: date: Sun, 20 Dec 2026 13:22:01 GMT
+20:22:01.586211 <= Recv header, 2 bytes (0x2)
+0000: 
+20:22:01.586681 <= Recv data, 1541 bytes (0x605)
+0000: <!doctype html>.<html lang="vi">.<meta charset="utf-8">.<meta na
+0040: me="viewport" content="width=device-width, initial-scale=1">.<me
+0080: ta http-equiv="Content-Security-Policy" content="default-src 'se
+00c0: lf'; img-src 'self' data:; object-src 'none'; base-uri 'none'">.
+0100: <link rel="icon" href="data:,">.<link rel="stylesheet" href="/as
+0140: sets/site.css">.<script defer src="/assets/site.js"></script>.<t
+0180: itle>Atlas .....a h..nh .. ComNet</title>.<main>.  <header><p>CO
+01c0: MNET / HTTP LAB</p><h1>Atlas .....a h..nh</h1></header>.  <secti
+0200: on aria-label="T..m m...u .....a h..nh">.    <figure><img src="/
+0240: assets/image-01.png" alt=".....a h..nh m...u 01"><figcaption>M..
+0280: .u 01</figcaption></figure>.    <figure><img src="/assets/image-
+02c0: 02.png" alt=".....a h..nh m...u 02"><figcaption>M...u 02</figcap
+0300: tion></figure>.    <figure><img src="/assets/image-03.png" alt="
+0340: .....a h..nh m...u 03"><figcaption>M...u 03</figcaption></figure
+0380: >.    <figure><img src="/assets/image-04.png" alt=".....a h..nh 
+03c0: m...u 04"><figcaption>M...u 04</figcaption></figure>.    <figure
+0400: ><img src="/assets/image-05.png" alt=".....a h..nh m...u 05"><fi
+0440: gcaption>M...u 05</figcaption></figure>.    <figure><img src="/a
+0480: ssets/image-06.png" alt=".....a h..nh m...u 06"><figcaption>M...
+04c0: u 06</figcaption></figure>.    <figure><img src="/assets/image-0
+0500: 7.png" alt=".....a h..nh m...u 07"><figcaption>M...u 07</figcapt
+0540: ion></figure>.    <figure><img src="/assets/image-08.png" alt=".
+0580: ....a h..nh m...u 08"><figcaption>M...u 08</figcaption></figure>
+05c0: .  </section>.  <output aria-live="polite"></output>.</main>.</h
+0600: tml>.
+20:22:01.591352 <= Recv data, 0 bytes (0x0)
+20:22:01.591964 == Info: Connection #0 to host h3.lab.test left intact

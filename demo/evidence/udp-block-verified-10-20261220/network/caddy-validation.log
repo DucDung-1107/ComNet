@@ -1,0 +1,5 @@
+Valid configuration
+{"level":"info","ts":1797762721.0188787,"msg":"using provided configuration","config_file":"/mnt/d/ComNetProject/demo/evidence/udp-block-verified-10-20261220/Caddyfile","config_adapter":"caddyfile"}
+{"level":"info","ts":1797762721.0212195,"logger":"tls.cache.maintenance","msg":"started background certificate maintenance","cache":"0xc00037cf50"}
+{"level":"warn","ts":1797762721.0231285,"logger":"http","msg":"automatic HTTP->HTTPS redirects are disabled","server_name":"srv0"}
+{"level":"info","ts":1797762721.023313,"logger":"tls.cache.maintenance","msg":"stopped background certificate maintenance","cache":"0xc00037cf50"}

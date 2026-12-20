@@ -1,0 +1,5 @@
+﻿# UDP blocked with packet and integrity evidence
+
+On WSL2 kernel 6.6.87.1, Caddy 2.6.2, curl 8.14.1: three trials per mode and network state. Run from repository root with `sudo python3 demo/udp_evidence_experiment.py --output /tmp/udp-verify --curl /opt/comnet-lab/curl-h3`. Each successful response was SHA-256 checked against the served index file. Results.json has protocol, status, certificate result, timing and integrity; each directory records iptables counters and tshark-extracted outgoing UDP/TCP SYN event timestamps. captures.zip preserves the per-trial packet captures, and each directory records the matching event and rule-counter text.
+
+Blocked strict HTTP/3: three timeouts, 5 UDP packets dropped in each trial. Blocked fallback-capable curl: HTTP/2 status 200 and matching hash in three trials; two UDP packets dropped in each. UDP-first to TCP SYN was 48.419, 48.504 and 47.488 ms (median 48.419 ms). This interval shows launch timing in the client capture, not completion of fallback; elapsed transfer median was 60.344 ms. Fixed-order trials and this local path limit generality.

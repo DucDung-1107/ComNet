@@ -1,0 +1,14 @@
+{
+  "comnet-6e05a8af-server": {
+    "exit": 0,
+    "stderr": ""
+  },
+  "comnet-6e05a8af-emulator": {
+    "exit": 0,
+    "stderr": ""
+  },
+  "comnet-6e05a8af-client": {
+    "exit": 0,
+    "stderr": ""
+  }
+}

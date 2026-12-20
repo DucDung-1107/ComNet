@@ -1,0 +1,50 @@
+﻿\section{Supplementary Material}
+\subsection{Testbed and configuration}
+The isolated Linux testbed comprises a client, a forwarding emulator and a server namespace. The client interface \texttt{client0} is \texttt{10.77.0.2/24}; the emulator interfaces \texttt{emu-client} and \texttt{emu-server} are \texttt{10.77.0.1/24} and \texttt{10.77.1.1/24}; the server interface \texttt{server0} is \texttt{10.77.1.2/24}. Two veth pairs connect the namespaces. The emulator forwards packets and applies impairment on \texttt{emu-client}, in the server-to-client direction. Capture takes place on \texttt{client0}. The generated \texttt{network/topology.json} records namespace names, addresses, routes and offload settings.
+
+The versioned \texttt{demo/Caddyfile} serves \texttt{h3.lab.test:8443} with TLS 1.3, HTTP/2 on TCP and HTTP/3 on UDP. The internal CA is trusted for the test; certificate and host-name checks remain enabled. The versioned \texttt{demo/site/} workload contains 11 responses, with hashes in \texttt{demo/workload.json}. The netem queue holds up to 5,000 packets; configured loss specifies the input probability \citep{netem}. Browser network events are collected using the Chrome DevTools Protocol \citep{cdp}.
+
+\subsection{Reproduction and test cases}
+The prerequisites and installation instructions are in \texttt{demo/README.md}. Use a Linux host with network namespaces, root access, Chromium and curl supporting HTTP/2 and HTTP/3. From the repository root, after setup, run the following with a fresh output path and replace the curl path if necessary:
+\begin{verbatim}
+demo/.venv/bin/python demo/workload.py verify
+demo/.venv/bin/python demo/validate.py --fixtures-only
+sudo --preserve-env=PLAYWRIGHT_BROWSERS_PATH \
+  demo/.venv/bin/python demo/run.py full \
+  --curl /opt/comnet-lab/curl-h3 --output demo/artifacts/full
+sudo demo/.venv/bin/python demo/validate.py demo/artifacts/full \
+  --check-interrupt /opt/comnet-lab/curl-h3
+\end{verbatim}
+The full profile uses a 30-second deadline and comparison-order seed 20261210. It records five pairs per condition, plus one warm-up pair per condition. The baseline exercises curl and page retrieval; the delay experiment varies added one-way delay over 0, 50 and 100 ms; the loss experiment combines 50 ms with configured loss of 0, 1 and 3\%; the load experiment uses 1, 4, 8 and 16 concurrent browser instances without added impairment. The 110 recorded attempts and 22 warm-ups include both baseline workloads. Validation checks the artifacts and interruption cleanup; the fixture-only command exercises collector rejection cases. The schedule and outcomes are retained so incomplete attempts can be distinguished from successful measurements.
+
+\subsection{Evidence, formats and provenance}
+The recorded WSL2 experiment is distributed as \texttt{demo/evidence/wsl2-20261215.zip}; \texttt{demo/evidence/README.md} describes its capture selection. Its SHA-256 is:
+\begin{verbatim}
+de8cb0cebf86e695e4780ce9df7e7fa5
+252b51d1256ec053d3ea9034adfaca46
+\end{verbatim}
+The two lines concatenate to the 64-character digest. The repository baseline inspected for this appendix is commit \texttt{25a326cd4e44c07407695930741462dc1ee69818}; the archive and its own manifest, schedule and environment records are the evidence for the recorded run. The exact experiment commit remains unidentified.
+
+After extraction, open the experiment's \texttt{index.html}. The JSON-formatted \texttt{manifest.yaml} describes the run; \texttt{schedule.json} contains planned trials; \texttt{ledger.csv} contains attempt outcomes; \texttt{analysis/summary.json} identifies observations behind the summary; and \texttt{validation.json} records acceptance gates. Per-attempt \texttt{curl/curl.json} provides timing and protocol data; \texttt{page/resources.json} contains browser request events, response integrity and batch outcomes; \texttt{qdisc.json} records impairment configuration and counters. Regenerate the scorecard with \texttt{python demo/analyze.py <experiment-directory>}.
+
+Selected captures and decoded trace fields accompany the archive; session keys and private CA material remain private. The runbook describes collecting a fresh capture and matching key log for Wireshark inspection \citep{wireshark}. Mapping QUIC streams to browser resources requires additional evidence. A short live demonstration can be reproduced with the \texttt{live} profile and the five-minute walkthrough in \texttt{demo/README.md}; the supplied artifacts include the runbook and recorded evidence.
+
+\subsection{Follow-up Experiment Index}
+The following artifacts preserve the additional experiments, their individual outcomes and their exact reproduction commands. All paths are relative to the repository root.
+\begin{table}[H]
+\centering\small\singlespacing
+\caption{Follow-up experiment artifacts and measurements.}
+\begin{tabularx}{\textwidth}{@{}p{.22\textwidth}X@{}}
+\toprule \textbf{Experiment} & \textbf{Artifacts and measurements} \\
+\midrule
+UDP blocking & \path{demo/evidence/udp-block-verified-10-20261220/}: 40 outcomes, packet events, firewall counters, response hashes and \path{captures.zip}. \\
+Bulk CPU & \path{demo/evidence/cpu-server-isolated-10pairs-20261220/}: 20 transfers, client and server CPU, response integrity and environment. \\
+Browser CPU & \path{demo/evidence/browser-cpu-10pairs-20261220/}: 20 page attempts, sampled Chromium and Caddy CPU and per-resource records. \\
+Live validation & \path{demo/evidence/live-check-20261220.zip}: six attempts, seven validation gates, interruption drill, player replay and captures. \\
+Request trace & \path{demo/evidence/ready-verify-20261220/}: curl timing, decoded GET frames and matching captures. \\
+QUIC request map & \path{demo/evidence/hol-prototype-20261220/}: two-sided captures, decoded stream fields, request records and impairment counters. \\
+Trace analysis & \path{demo/handshake_analysis.py}, \path{demo/appconnect_analysis.py} and \path{demo/paired_analysis.py}: reproducible analyses of the archived baseline traces and ledger. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+Each follow-up directory includes a README with a command using a fresh output directory. The UDP run used a fixed trial order and shared its host with other measurements during part of the batch; the CPU batches were run separately.

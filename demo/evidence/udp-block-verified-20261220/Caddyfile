@@ -1,0 +1,17 @@
+{
+	admin off
+	auto_https disable_redirects
+	skip_install_trust
+	servers :8443 {
+		protocols h1 h2 h3
+	}
+}
+
+h3.lab.test:8443 {
+	tls internal {
+		protocols tls1.3
+	}
+	root * {$COMNET_SITE}
+	header Cache-Control "no-store"
+	file_server
+}

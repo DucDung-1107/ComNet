@@ -1,0 +1,14 @@
+{
+  "comnet-f5a6f0e8-server": {
+    "exit": 0,
+    "stderr": ""
+  },
+  "comnet-f5a6f0e8-emulator": {
+    "exit": 0,
+    "stderr": ""
+  },
+  "comnet-f5a6f0e8-client": {
+    "exit": 0,
+    "stderr": ""
+  }
+}

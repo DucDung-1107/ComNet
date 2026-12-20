@@ -1,0 +1,28 @@
+[
+  {
+    "mode": "--http2",
+    "exit": 0,
+    "version": "2",
+    "verify": 0,
+    "status": 200,
+    "hash_match": true,
+    "time_connect": 0.050578,
+    "time_appconnect": 0.128667,
+    "time_pretransfer": 0.130724,
+    "time_starttransfer": 0.190056,
+    "tshark_exit": 0
+  },
+  {
+    "mode": "--http3-only",
+    "exit": 0,
+    "version": "3",
+    "verify": 0,
+    "status": 200,
+    "hash_match": true,
+    "time_connect": 0.054068,
+    "time_appconnect": 0.054513,
+    "time_pretransfer": 0.056387,
+    "time_starttransfer": 0.107095,
+    "tshark_exit": 0
+  }
+]

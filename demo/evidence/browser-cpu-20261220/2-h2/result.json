@@ -1,0 +1,27 @@
+{
+  "run_id": "2-h2",
+  "url": "https://h3.lab.test:8443/index.html",
+  "requested_protocol": "h2",
+  "complete": false,
+  "deadline_s": 30.0,
+  "clock_id": "Chromium CDP monotonic seconds",
+  "browser_settings": {
+    "protocol_flag": "--disable-quic",
+    "cache_disabled": true,
+    "service_workers": "block",
+    "ignore_https_errors": false
+  },
+  "clients": [
+    {
+      "client": 1,
+      "outcome": "collector_or_resource",
+      "failed_checks": "BrowserType.launch: Executable doesn't exist at /tmp/comnet-private-tosia6bm/home/.cache/ms-playwright/chromium_headless_shell-1208/chrome-headless-shell-linux64/chrome-headless-shell\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     playwright install                                     ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝",
+      "page_start_ts": null,
+      "page_end_ts": null,
+      "duration_seconds": null,
+      "expected_resources": 11,
+      "observed_resources": 0,
+      "browser": null
+    }
+  ]
+}

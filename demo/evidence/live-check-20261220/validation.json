@@ -1,0 +1,58 @@
+[
+  {
+    "gate": "workload",
+    "status": "PASS",
+    "command": "python demo/validate.py <experiment>",
+    "artifact": "workload/manifest.json",
+    "software_versions": "environment.txt",
+    "reason": "11 frozen resources checked and a mutated copy rejected"
+  },
+  {
+    "gate": "network",
+    "status": "PASS",
+    "command": "python demo/validate.py <experiment>",
+    "artifact": "network/",
+    "software_versions": "environment.txt",
+    "reason": "Listeners, isolated veth, paired nonzero profile and teardown checked. SIGTERM cleanup is verified by the separate interruption drill."
+  },
+  {
+    "gate": "protocol",
+    "status": "PASS",
+    "command": "python demo/validate.py <experiment>",
+    "artifact": "ledger.csv",
+    "software_versions": "environment.txt",
+    "reason": "Strict HTTP/2 and HTTP/3, TLS and body checks plus --http3 classification"
+  },
+  {
+    "gate": "collector",
+    "status": "PASS",
+    "command": "python demo/validate.py <experiment>",
+    "artifact": "ledger.csv",
+    "software_versions": "environment.txt",
+    "reason": "Browser outcomes and CDP integrity, timing, cache and protocol rejection fixtures"
+  },
+  {
+    "gate": "trace",
+    "status": "PASS",
+    "command": "python demo/validate.py <experiment>",
+    "artifact": "ledger.csv",
+    "software_versions": "environment.txt",
+    "reason": "Verified HTTP/3 and a matched capture with a decrypted 1-RTT STREAM frame"
+  },
+  {
+    "gate": "analysis",
+    "status": "PASS",
+    "command": "python demo/validate.py <experiment>",
+    "artifact": "analysis/summary.json",
+    "software_versions": "environment.txt",
+    "reason": "Schedule membership and statistic fixture checked"
+  },
+  {
+    "gate": "handoff",
+    "status": "PASS",
+    "command": "python demo/validate.py <experiment>",
+    "artifact": "analysis/handoff.json",
+    "software_versions": "environment.txt",
+    "reason": "Independent live run, cleanup and browser evidence replay check"
+  }
+]

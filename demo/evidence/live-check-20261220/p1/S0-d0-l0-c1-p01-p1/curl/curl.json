@@ -1,0 +1,46 @@
+{
+  "complete": true,
+  "checks": {
+    "exit": true,
+    "http_200": true,
+    "certificate_verified": true,
+    "body_hash": true,
+    "negotiated": true,
+    "new_connection": true,
+    "full_handshake": true,
+    "timings": true
+  },
+  "command": [
+    "/opt/comnet-lab/curl-h3",
+    "-q",
+    "--http3-only",
+    "--noproxy",
+    "*",
+    "--no-sessionid",
+    "--max-time",
+    "30",
+    "--cacert",
+    "/tmp/comnet-private-kzhoqqev/data/caddy/pki/authorities/local/root.crt",
+    "--resolve",
+    "h3.lab.test:8443:10.77.1.2",
+    "-sS",
+    "-o",
+    "/mnt/d/ComNetProject/demo/evidence/live-check-20261220/p1/S0-d0-l0-c1-p01-p1/curl/body.html",
+    "-w",
+    "%{json}\n",
+    "https://h3.lab.test:8443/index.html"
+  ],
+  "actual_version": "3",
+  "exit": 0,
+  "sha256": "10f2eb060a03885e611ff7288ee3c5abfd43535d89b5abb6eb7ba9c4428fe44b",
+  "mode": "--http3-only",
+  "classification": "requested protocol",
+  "time_ms": {
+    "time_namelookup": 0.024,
+    "time_connect": 6.375,
+    "time_appconnect": 6.795,
+    "time_pretransfer": 8.161,
+    "time_starttransfer": 8.514,
+    "time_total": 13.422
+  }
+}

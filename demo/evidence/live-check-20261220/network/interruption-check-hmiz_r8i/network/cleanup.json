@@ -1,0 +1,14 @@
+{
+  "comnet-37c6493a-server": {
+    "exit": 0,
+    "stderr": ""
+  },
+  "comnet-37c6493a-emulator": {
+    "exit": 0,
+    "stderr": ""
+  },
+  "comnet-37c6493a-client": {
+    "exit": 0,
+    "stderr": ""
+  }
+}

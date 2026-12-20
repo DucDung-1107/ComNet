@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/opt/comnet-lab/browser-alt/bin/python",
+    "/mnt/d/ComNetProject/demo/collector.py",
+    "--run-id",
+    "S2-d50-l1-c1-p01-p1",
+    "--url",
+    "https://h3.lab.test:8443/index.html",
+    "--protocol",
+    "h3",
+    "--manifest",
+    "/mnt/d/ComNetProject/demo/evidence/live-check-20261220/workload/manifest.json",
+    "--out-dir",
+    "/mnt/d/ComNetProject/demo/evidence/live-check-20261220/p1/S2-d50-l1-c1-p01-p1/page",
+    "--clients",
+    "1",
+    "--timeout-ms",
+    "30000",
+    "--screenshot"
+  ],
+  "exit": 0
+}

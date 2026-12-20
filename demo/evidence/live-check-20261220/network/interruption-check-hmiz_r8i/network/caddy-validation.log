@@ -1,0 +1,5 @@
+Valid configuration
+{"level":"info","ts":1797770683.3921518,"msg":"using provided configuration","config_file":"/mnt/d/ComNetProject/demo/evidence/live-check-20261220/network/interruption-check-hmiz_r8i/Caddyfile","config_adapter":"caddyfile"}
+{"level":"info","ts":1797770683.3945084,"logger":"tls.cache.maintenance","msg":"started background certificate maintenance","cache":"0xc00037d420"}
+{"level":"warn","ts":1797770683.3968062,"logger":"http","msg":"automatic HTTP->HTTPS redirects are disabled","server_name":"srv0"}
+{"level":"info","ts":1797770683.3970077,"logger":"tls.cache.maintenance","msg":"stopped background certificate maintenance","cache":"0xc00037d420"}

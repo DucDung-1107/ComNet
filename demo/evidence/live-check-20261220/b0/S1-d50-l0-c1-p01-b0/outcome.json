@@ -1,0 +1,21 @@
+{
+  "run_id": "S1-d50-l0-c1-p01-b0",
+  "condition": "S1-d50-l0-c1",
+  "scenario": "S1",
+  "delay_ms": 50,
+  "loss_percent": 0,
+  "clients": 1,
+  "workload": "curl",
+  "pair": 1,
+  "stack": "B0",
+  "warmup": false,
+  "state": "complete",
+  "artifact": "b0/S1-d50-l0-c1-p01-b0",
+  "started_utc": "2026-12-20T10:47:34.676143+00:00",
+  "ttfb_ms": 155.721,
+  "tcp_connect_ms": 50.751,
+  "rtt_ms": 50.216,
+  "qdisc_drops": 0,
+  "reason": "",
+  "ended_utc": "2026-12-20T10:47:35.637797+00:00"
+}

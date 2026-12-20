@@ -1,0 +1,35 @@
+\begin{figure}[H]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[x=.015cm,y=.42cm,font=\small]
+\foreach \v in {0,100,...,600} {\draw[MondGray!25] (\v,.5)--(\v,11.5); \node[anchor=north] at (\v,.4) {\v};}
+\foreach \y/\r in {11/R01,10/R02,9/R03,8/R04,7/R05,6/R06,5/R07,4/R08,3/R09,2/R10,1/R11} {\node[anchor=east] at (-8,\y) {\r};}
+\draw[MondBlue,line width=2.3pt] (0.00,11.10) -- (172.78,11.10);
+\draw[MondBlue,line width=2.3pt] (199.33,10.10) -- (256.93,10.10);
+\draw[MondBlue,line width=2.3pt] (199.97,9.10) -- (273.46,9.10);
+\draw[MondBlue,line width=2.3pt] (200.83,8.10) -- (590.73,8.10);
+\draw[MondBlue,line width=2.3pt] (201.19,7.10) -- (458.27,7.10);
+\draw[MondBlue,line width=2.3pt] (201.29,6.10) -- (459.29,6.10);
+\draw[MondBlue,line width=2.3pt] (201.38,5.10) -- (586.85,5.10);
+\draw[MondBlue,line width=2.3pt] (201.52,4.10) -- (590.39,4.10);
+\draw[MondBlue,line width=2.3pt] (202.03,3.10) -- (558.89,3.10);
+\draw[MondBlue,line width=2.3pt] (202.45,2.10) -- (589.40,2.10);
+\draw[MondBlue,line width=2.3pt] (202.65,1.10) -- (591.42,1.10);
+\draw[MondTeal,line width=2.3pt] (0.00,10.90) -- (106.85,10.90);
+\draw[MondTeal,line width=2.3pt] (111.49,9.90) -- (163.64,9.90);
+\draw[MondTeal,line width=2.3pt] (111.73,8.90) -- (165.24,8.90);
+\draw[MondTeal,line width=2.3pt] (112.01,7.90) -- (459.08,7.90);
+\draw[MondTeal,line width=2.3pt] (112.10,6.90) -- (431.53,6.90);
+\draw[MondTeal,line width=2.3pt] (112.15,5.90) -- (459.30,5.90);
+\draw[MondTeal,line width=2.3pt] (112.18,4.90) -- (467.45,4.90);
+\draw[MondTeal,line width=2.3pt] (112.27,3.90) -- (489.71,3.90);
+\draw[MondTeal,line width=2.3pt] (112.30,2.90) -- (491.30,2.90);
+\draw[MondTeal,line width=2.3pt] (112.33,1.90) -- (489.56,1.90);
+\draw[MondTeal,line width=2.3pt] (112.48,0.90) -- (491.44,0.90);
+\node[anchor=north] at (300,-.4) {Time from each navigation start (ms)};
+\draw[MondBlue,line width=2.3pt] (30,12.2)--(80,12.2) node[right,text=black] {HTTP/2};
+\draw[MondTeal,line width=2.3pt] (230,12.2)--(280,12.2) node[right,text=black] {HTTP/3};
+\end{tikzpicture}}
+\caption{Resource request-to-finish intervals for pair 01 at 50 ms added delay and 1\% configured loss. The runs are sequential and aligned to their own navigation starts. These intervals do not identify which packet caused a delay.}
+\label{fig:loss-waterfall}
+\end{figure}

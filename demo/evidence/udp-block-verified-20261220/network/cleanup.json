@@ -1,0 +1,14 @@
+{
+  "comnet-0e18f074-server": {
+    "exit": 0,
+    "stderr": ""
+  },
+  "comnet-0e18f074-emulator": {
+    "exit": 0,
+    "stderr": ""
+  },
+  "comnet-0e18f074-client": {
+    "exit": 0,
+    "stderr": ""
+  }
+}

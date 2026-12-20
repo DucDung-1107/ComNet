@@ -1,0 +1,215 @@
+20:22:00.017684 == Info: Added h3.lab.test:8443:10.77.1.2 to DNS cache
+20:22:00.020361 == Info: Hostname h3.lab.test was found in DNS cache
+20:22:00.020673 == Info:   Trying 10.77.1.2:8443...
+20:22:00.078028 == Info: ALPN: curl offers h2,http/1.1
+20:22:00.079699 => Send SSL data, 5 bytes (0x5)
+0000: .....
+20:22:00.080212 == Info: TLSv1.3 (OUT), TLS handshake, Client hello (1):
+20:22:00.080214 => Send SSL data, 1566 bytes (0x61e)
+0000: ......b...q.J......PD....b....KIR....W #..'...{f;7...ej...j/]".q
+0040: ..5 z...<.......,.0.........+./...$.(.k.#.'.g.....9.....3.....=.
+0080: <.5./..................h3.lab.test..............................
+00c0: .......h2.http/1.1.........1.....6.4............................
+0100: .........................+........-.....3..........&.@.].=.....&
+0140: &f.~ts....q..5.:.d#g;r...0}..|d..AS?.$.8..Ec..*||...z~.*...1E%;*
+0180: @..P...d.\...@..;.in..D.E5..g;.\A......c!)...W.OD...v.%.......".
+01c0: %4!..`k......Ek......l'j?.....|.T.~.z.B|:Y..Ppah].y.w|!j.5..U..[
+0200: 2+.}1lLE~g.W..J!H..yd>.Z.tF[..y$Y..B..~.R..!O..k..a.$^.%..w)...3
+0240: ..M<x.I...Q'C......`.+J+...k....)1.U...|+...J.....4.W.Qw.@.m.*..
+0280: .p.Pp0}*xJ..r....._............_....`..O.yZ...G+5Fc\Uu.=L.z.=.#'
+02c0: .[...C+.xR...pm%$.d.....".?}!..IvQ.L....4/......\....M..z.6.O...
+0300: .y...T...{..;..\.....x....-(j...B.w....(...Z......[.............
+0340: ..G..(~.6x.g..ZV..V..2...a..C.A.h.q.F...Z..Y..W.l..#..&.I...h.J.
+0380: B.t.R...OWT3UXB.(.p.R...n......R..Z...S${n...".~......LvZi.`.. .
+03c0: r(.yU../...b#........RZ..%.J.{.X..CqS.V.S....;........|xb....h.2
+0400: .(.n<&N.U. .g.%.|._6.!.%..'.-.......k.|!...kZ..,.1j..3]..DF6.}.k
+0440: ..jF..B.?8#m..x.%.....Cz.....h..j..(.Z..eS.....t................
+0480: w...~Q..T..)....W..b..P.......T..%z.......2mD9p.W......d.k.....V
+04c0: w.8./W...2MBY.....S...nU5.. ...C.>....G.Wh1.V~0+)K..eG.....\..sk
+0500: ...p.|.)dt.).I....Z../.a..S..;..:..#..`k.<....1D.G...4....U3N.*j
+0540: b..U.A.^-Xc;.$3C.....Z)s.9wuR...f......f.......-.s`....i.lX.z..A
+0580: .. IOG.u.......D^.F...y[.m...)h.8x.w.Z.......!X:@.......!.Uh.Azi
+05c0: ....e..#..-....(.....6..&..q...#0H......;..w.:..B... ....}......
+0600: ...n......../t..7...t.........
+20:22:00.082727 == Info:  CAfile: /tmp/comnet-private-_ypz754a/data/caddy/pki/authorities/local/root.crt
+20:22:00.082731 == Info:  CApath: /etc/ssl/certs
+20:22:00.132400 <= Recv SSL data, 5 bytes (0x5)
+0000: ....z
+20:22:00.132977 == Info: TLSv1.3 (IN), TLS handshake, Server hello (2):
+20:22:00.132979 <= Recv SSL data, 122 bytes (0x7a)
+0000: ...v.....8....N...T..c..$.E.Ct.v...U.. #..'...{f;7...ej...j/]".q
+0040: ..5 z........+.....3.$... ...A>._....{.K.z/.?OXY.Z.E..c...
+20:22:00.134452 <= Recv SSL data, 5 bytes (0x5)
+0000: .....
+20:22:00.135187 == Info: TLSv1.3 (IN), TLS change cipher, Change cipher spec (1):
+20:22:00.135192 <= Recv SSL data, 1 bytes (0x1)
+0000: .
+20:22:00.135670 <= Recv SSL data, 5 bytes (0x5)
+0000: .... 
+20:22:00.136161 <= Recv SSL data, 1 bytes (0x1)
+0000: .
+20:22:00.136694 == Info: TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+20:22:00.136696 <= Recv SSL data, 15 bytes (0xf)
+0000: .............h2
+20:22:00.137116 <= Recv SSL data, 5 bytes (0x5)
+0000: .....
+20:22:00.137548 <= Recv SSL data, 1 bytes (0x1)
+0000: .
+20:22:00.137964 == Info: TLSv1.3 (IN), TLS handshake, Certificate (11):
+20:22:00.137968 <= Recv SSL data, 929 bytes (0x3a1)
+0000: ...........0...0..e.......w..Ka.....:.....0...*.H.=...03110/..U.
+0040: ..(Caddy Local Authority - ECC Intermediate0...261220132159Z..26
+0080: 1221012159Z0.0Y0...*.H.=....*.H.=....B..y.\U.d..C....W...b.Xm...
+00c0: ..%.......&J?....G.(.......bqp.=.#.....v...0..0...U...........0.
+0100: ..U.%..0...+.........+.......0...U...........@#...Mul....9.Q0...
+0140: U.#..0...K\.._...I.%k...X..p.0...U.......0...h3.lab.test0...*.H.
+0180: =....I.0F.!....z.s%..H.7[.\7...M....V....#v..!........{V.Q......
+01c0: &...o...9.V..=......0...0..n.........3{.....iVx"H...0...*.H.=...
+0200: 001.0,..U...%Caddy Local Authority - 2026 ECC Root0...2612201321
+0240: 59Z..261227132159Z03110/..U...(Caddy Local Authority - ECC Inter
+0280: mediate0Y0...*.H.=....*.H.=....B......P5.:...( .....~$X..o..v&.W
+02c0: ..Sm..!.No.;.k.Xw.C...s.Sw..gg.;=..f0d0...U...........0...U.....
+0300: ..0.......0...U......K\.._...I.%k...X..p.0...U.#..0...B"q.lwW...
+0340: ....].....0...*.H.=....G.0D. ?0g.g..x.iL..:h....x.r.<.\o3.t... d
+0380: ..0...X..... .pF.N...kA.6i.......
+20:22:00.139863 <= Recv SSL data, 5 bytes (0x5)
+0000: ....a
+20:22:00.140880 <= Recv SSL data, 1 bytes (0x1)
+0000: .
+20:22:00.141376 == Info: TLSv1.3 (IN), TLS handshake, CERT verify (15):
+20:22:00.141378 <= Recv SSL data, 80 bytes (0x50)
+0000: ...L...H0F.!..<..$IM.....!.p..(.;h.r.nxC..Q...!..0.3..3...8...Uf
+0040: (-..P.b>.{..j8..
+20:22:00.142023 <= Recv SSL data, 5 bytes (0x5)
+0000: ....5
+20:22:00.142553 <= Recv SSL data, 1 bytes (0x1)
+0000: .
+20:22:00.143156 == Info: TLSv1.3 (IN), TLS handshake, Finished (20):
+20:22:00.143158 <= Recv SSL data, 36 bytes (0x24)
+0000: ... q.gB...O+/).........j....m.\..D.
+20:22:00.143647 => Send SSL data, 5 bytes (0x5)
+0000: .....
+20:22:00.145754 == Info: TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+20:22:00.145756 => Send SSL data, 1 bytes (0x1)
+0000: .
+20:22:00.146843 => Send SSL data, 5 bytes (0x5)
+0000: ....5
+20:22:00.147687 => Send SSL data, 1 bytes (0x1)
+0000: .
+20:22:00.148505 == Info: TLSv1.3 (OUT), TLS handshake, Finished (20):
+20:22:00.148508 => Send SSL data, 36 bytes (0x24)
+0000: ... +~E...]&=DF-I....l?......P..Pk<.
+20:22:00.149116 == Info: SSL connection using TLSv1.3 / TLS_AES_128_GCM_SHA256 / x25519 / id-ecPublicKey
+20:22:00.149119 == Info: ALPN: server accepted h2
+20:22:00.149225 == Info: Server certificate:
+20:22:00.149226 == Info:  subject: 
+20:22:00.149228 == Info:  start date: Dec 20 13:21:59 2026 GMT
+20:22:00.149229 == Info:  expire date: Dec 21 01:21:59 2026 GMT
+20:22:00.149232 == Info:  subjectAltName: host "h3.lab.test" matched cert's "h3.lab.test"
+20:22:00.149236 == Info:  issuer: CN=Caddy Local Authority - ECC Intermediate
+20:22:00.149238 == Info:  SSL certificate verify ok.
+20:22:00.149247 == Info:   Certificate level 0: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA256
+20:22:00.149249 == Info:   Certificate level 1: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA256
+20:22:00.149251 == Info:   Certificate level 2: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA256
+20:22:00.149293 == Info: Connected to h3.lab.test (10.77.1.2) port 8443
+20:22:00.149294 == Info: using HTTP/2
+20:22:00.149322 == Info: [HTTP/2] [1] OPENED stream for https://h3.lab.test:8443/index.html
+20:22:00.149323 == Info: [HTTP/2] [1] [:method: GET]
+20:22:00.149324 == Info: [HTTP/2] [1] [:scheme: https]
+20:22:00.149325 == Info: [HTTP/2] [1] [:authority: h3.lab.test:8443]
+20:22:00.149326 == Info: [HTTP/2] [1] [:path: /index.html]
+20:22:00.149327 == Info: [HTTP/2] [1] [user-agent: curl/8.14.1]
+20:22:00.149327 == Info: [HTTP/2] [1] [accept: */*]
+20:22:00.149357 => Send SSL data, 5 bytes (0x5)
+0000: ....z
+20:22:00.150134 => Send SSL data, 1 bytes (0x1)
+0000: .
+20:22:00.150586 => Send header, 88 bytes (0x58)
+0000: GET /index.html HTTP/2
+0018: Host: h3.lab.test:8443
+0030: User-Agent: curl/8.14.1
+0049: Accept: */*
+0056: 
+20:22:00.151411 <= Recv SSL data, 5 bytes (0x5)
+0000: .....
+20:22:00.152033 <= Recv SSL data, 1 bytes (0x1)
+0000: .
+20:22:00.152636 == Info: TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+20:22:00.152638 <= Recv SSL data, 122 bytes (0x7a)
+0000: ...v..:.,.....i........V.9V..`)...................l....t...>..!.
+0040: .f.....%.)l.D.....O.(.c..H$...h....tR!....T.G.R...}a...7..
+20:22:00.153152 == Info: Request completely sent off
+20:22:00.200654 <= Recv SSL data, 5 bytes (0x5)
+0000: ....8
+20:22:00.201067 <= Recv SSL data, 1 bytes (0x1)
+0000: .
+20:22:00.201490 <= Recv SSL data, 5 bytes (0x5)
+0000: .....
+20:22:00.201860 <= Recv SSL data, 1 bytes (0x1)
+0000: .
+20:22:00.202266 <= Recv SSL data, 5 bytes (0x5)
+0000: .....
+20:22:00.202643 <= Recv SSL data, 1 bytes (0x1)
+0000: .
+20:22:00.203284 => Send SSL data, 5 bytes (0x5)
+0000: .....
+20:22:00.203577 => Send SSL data, 1 bytes (0x1)
+0000: .
+20:22:00.209161 <= Recv SSL data, 5 bytes (0x5)
+0000: .....
+20:22:00.210003 <= Recv SSL data, 1 bytes (0x1)
+0000: .
+20:22:00.210508 <= Recv header, 13 bytes (0xd)
+0000: HTTP/2 200 
+20:22:00.210780 <= Recv header, 22 bytes (0x16)
+0000: accept-ranges: bytes
+20:22:00.211139 <= Recv header, 33 bytes (0x21)
+0000: alt-svc: h3=":8443"; ma=2592000
+20:22:00.211363 <= Recv header, 25 bytes (0x19)
+0000: cache-control: no-store
+20:22:00.212509 <= Recv header, 40 bytes (0x28)
+0000: content-type: text/html; charset=utf-8
+20:22:00.212820 <= Recv header, 19 bytes (0x13)
+0000: etag: "tqc6si16t"
+20:22:00.213141 <= Recv header, 46 bytes (0x2e)
+0000: last-modified: Sun, 20 Dec 2026 09:09:54 GMT
+20:22:00.213422 <= Recv header, 15 bytes (0xf)
+0000: server: Caddy
+20:22:00.213721 <= Recv header, 22 bytes (0x16)
+0000: content-length: 1541
+20:22:00.214050 <= Recv header, 37 bytes (0x25)
+0000: date: Sun, 20 Dec 2026 13:22:00 GMT
+20:22:00.214293 <= Recv header, 2 bytes (0x2)
+0000: 
+20:22:00.214525 <= Recv SSL data, 5 bytes (0x5)
+0000: .....
+20:22:00.214817 <= Recv SSL data, 1 bytes (0x1)
+0000: .
+20:22:00.215104 <= Recv data, 1541 bytes (0x605)
+0000: <!doctype html>.<html lang="vi">.<meta charset="utf-8">.<meta na
+0040: me="viewport" content="width=device-width, initial-scale=1">.<me
+0080: ta http-equiv="Content-Security-Policy" content="default-src 'se
+00c0: lf'; img-src 'self' data:; object-src 'none'; base-uri 'none'">.
+0100: <link rel="icon" href="data:,">.<link rel="stylesheet" href="/as
+0140: sets/site.css">.<script defer src="/assets/site.js"></script>.<t
+0180: itle>Atlas .....a h..nh .. ComNet</title>.<main>.  <header><p>CO
+01c0: MNET / HTTP LAB</p><h1>Atlas .....a h..nh</h1></header>.  <secti
+0200: on aria-label="T..m m...u .....a h..nh">.    <figure><img src="/
+0240: assets/image-01.png" alt=".....a h..nh m...u 01"><figcaption>M..
+0280: .u 01</figcaption></figure>.    <figure><img src="/assets/image-
+02c0: 02.png" alt=".....a h..nh m...u 02"><figcaption>M...u 02</figcap
+0300: tion></figure>.    <figure><img src="/assets/image-03.png" alt="
+0340: .....a h..nh m...u 03"><figcaption>M...u 03</figcaption></figure
+0380: >.    <figure><img src="/assets/image-04.png" alt=".....a h..nh 
+03c0: m...u 04"><figcaption>M...u 04</figcaption></figure>.    <figure
+0400: ><img src="/assets/image-05.png" alt=".....a h..nh m...u 05"><fi
+0440: gcaption>M...u 05</figcaption></figure>.    <figure><img src="/a
+0480: ssets/image-06.png" alt=".....a h..nh m...u 06"><figcaption>M...
+04c0: u 06</figcaption></figure>.    <figure><img src="/assets/image-0
+0500: 7.png" alt=".....a h..nh m...u 07"><figcaption>M...u 07</figcapt
+0540: ion></figure>.    <figure><img src="/assets/image-08.png" alt=".
+0580: ....a h..nh m...u 08"><figcaption>M...u 08</figcaption></figure>
+05c0: .  </section>.  <output aria-live="polite"></output>.</main>.</h
+0600: tml>.
+20:22:00.218773 <= Recv data, 0 bytes (0x0)
+20:22:00.219292 == Info: Connection #0 to host h3.lab.test left intact

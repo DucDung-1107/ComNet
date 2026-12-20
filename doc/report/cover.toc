@@ -4,37 +4,103 @@
 \contentsline {section}{\numberline {2}Background and Preliminaries}{3}{section.5}%
 \contentsline {subsection}{\numberline {2.1}Networking Concepts and Protocols}{3}{subsection.6}%
 \contentsline {subsubsection}{\numberline {2.1.1}Web delivery and the protocol stack}{3}{subsubsection.7}%
-\contentsline {subsubsection}{\numberline {2.1.2}TCP: connection establishment and reliable delivery}{4}{subsubsection.9}%
+\contentsline {subsubsection}{\numberline {2.1.2}TCP: connection establishment and reliable delivery}{3}{subsubsection.9}%
 \contentsline {subsubsection}{\numberline {2.1.3}TLS: authentication and encrypted records}{5}{subsubsection.11}%
 \contentsline {subsubsection}{\numberline {2.1.4}HTTP/2 multiplexing and transport head-of-line blocking}{5}{subsubsection.13}%
-\contentsline {subsubsection}{\numberline {2.1.5}Four limitations of the traditional stack}{6}{subsubsection.15}%
-\contentsline {subsubsection}{\numberline {2.1.6}QUIC: transport and security over UDP}{6}{subsubsection.20}%
+\contentsline {subsubsection}{\numberline {2.1.5}Four limitations of the traditional stack}{5}{subsubsection.15}%
+\contentsline {subsubsection}{\numberline {2.1.6}QUIC: transport and security over UDP}{7}{subsubsection.20}%
 \contentsline {paragraph}{Faster secure establishment.}{7}{section*.21}%
-\contentsline {paragraph}{Packet protection and evolution.}{7}{section*.22}%
-\contentsline {paragraph}{Independent stream delivery and recovery.}{7}{section*.24}%
-\contentsline {paragraph}{Connection migration.}{8}{section*.25}%
-\contentsline {subsubsection}{\numberline {2.1.7}HTTP/3: mapping HTTP onto QUIC}{8}{subsubsection.27}%
-\contentsline {paragraph}{Header compression with QPACK.}{9}{section*.28}%
-\contentsline {subsubsection}{\numberline {2.1.8}Comparison and implications}{9}{subsubsection.29}%
-\contentsline {section}{\numberline {3}Problem Setup and Evaluation Objectives}{10}{section.31}%
-\contentsline {subsection}{\numberline {3.1}Research Question and Comparison}{10}{subsection.32}%
-\contentsline {subsection}{\numberline {3.2}Variables, Units, and Outcomes}{11}{subsection.34}%
-\contentsline {subsection}{\numberline {3.3}Objectives and Observable Evidence}{11}{subsection.36}%
-\contentsline {subsection}{\numberline {3.4}Experimental Conditions and Controls}{12}{subsection.41}%
-\contentsline {section}{\numberline {4}Demo and Experimental Design}{12}{section.42}%
-\contentsline {subsection}{\numberline {4.1}Testbed Architecture}{12}{subsection.43}%
-\contentsline {subsection}{\numberline {4.2}Assignment Requirements and Acceptance Evidence}{13}{subsection.44}%
-\contentsline {subsection}{\numberline {4.3}Demonstration Flow}{14}{subsection.46}%
-\contentsline {subsection}{\numberline {4.4}Scenarios and Hypotheses}{15}{subsection.52}%
-\contentsline {paragraph}{Proposed pilot matrix.}{16}{section*.54}%
-\contentsline {paragraph}{Predeclared comparisons.}{16}{section*.55}%
-\contentsline {subsection}{\numberline {4.5}Measurement and Analysis}{16}{subsection.56}%
-\contentsline {subsection}{\numberline {4.6}Artifacts, Traceability, and Run Procedure}{17}{subsection.57}%
-\contentsline {section}{\numberline {5}Results}{18}{section.58}%
-\contentsline {subsection}{\numberline {5.1}Protocol and Setup Validation}{18}{subsection.59}%
-\contentsline {subsection}{\numberline {5.2}Connection and Page Performance}{18}{subsection.60}%
-\contentsline {subsection}{\numberline {5.3}Packet-Level Observations}{18}{subsection.61}%
-\contentsline {section}{\numberline {6}Discussion}{18}{section.62}%
-\contentsline {section}{\numberline {7}Conclusion and Future Work}{18}{section.63}%
-\contentsline {section}{References}{19}{section*.64}%
-\contentsline {section}{\numberline {A}Supplementary Material}{20}{appendix.65}%
+\contentsline {paragraph}{Packet protection and evolution.}{8}{section*.22}%
+\contentsline {paragraph}{Independent stream delivery and recovery.}{8}{section*.24}%
+\contentsline {paragraph}{Connection migration.}{9}{section*.25}%
+\contentsline {subsubsection}{\numberline {2.1.7}HTTP/3: mapping HTTP onto QUIC}{9}{subsubsection.27}%
+\contentsline {paragraph}{Header compression with QPACK.}{10}{section*.28}%
+\contentsline {subsubsection}{\numberline {2.1.8}Comparison and implications}{10}{subsubsection.29}%
+\contentsline {section}{\numberline {3}Problem Setup and Evaluation Objectives}{11}{section.31}%
+\contentsline {subsection}{\numberline {3.1}Research Question and Comparison}{11}{subsection.32}%
+\contentsline {subsection}{\numberline {3.2}Variables, Units, and Outcomes}{12}{subsection.34}%
+\contentsline {subsection}{\numberline {3.3}Objectives and Observable Evidence}{12}{subsection.36}%
+\contentsline {subsection}{\numberline {3.4}Experimental Conditions and Controls}{13}{subsection.41}%
+\contentsline {section}{\numberline {4}Implementation and Experimental Design}{13}{section.42}%
+\contentsline {subsection}{\numberline {4.1}Objective and Architecture}{13}{subsection.43}%
+\contentsline {subsection}{\numberline {4.2}Implementation Components}{14}{subsection.44}%
+\contentsline {subsection}{\numberline {4.3}Testbed and Origin Implementation}{14}{subsection.46}%
+\contentsline {subsection}{\numberline {4.4}Clients and Protocol Verification}{15}{subsection.47}%
+\contentsline {subsection}{\numberline {4.5}Network Impairment, Capture and Recovery}{15}{subsection.48}%
+\contentsline {subsection}{\numberline {4.6}Scheduling, Outputs and Analysis}{15}{subsection.52}%
+\contentsline {subsection}{\numberline {4.7}Handshake and Request-Trace Implementation}{16}{subsection.54}%
+\contentsline {subsection}{\numberline {4.8}Two-Sided Packet-to-Request Mapping}{16}{subsection.55}%
+\contentsline {subsection}{\numberline {4.9}Follow-up Measurement Tools}{17}{subsection.56}%
+\contentsline {subsection}{\numberline {4.10}Presentation Player}{17}{subsection.58}%
+\contentsline {subsection}{\numberline {4.11}Measurement Pipeline}{17}{subsection.59}%
+\contentsline {subsection}{\numberline {4.12}Experimental Questions and Conditions}{18}{subsection.64}%
+\contentsline {subsection}{\numberline {4.13}Follow-up Experimental Design}{19}{subsection.66}%
+\contentsline {section}{\numberline {5}Results}{19}{section.68}%
+\contentsline {subsection}{\numberline {5.1}Protocol and Setup Validation}{19}{subsection.69}%
+\contentsline {paragraph}{Objective.}{19}{section*.70}%
+\contentsline {paragraph}{Experimental question.}{20}{section*.71}%
+\contentsline {paragraph}{Results.}{20}{section*.72}%
+\contentsline {paragraph}{Outcome.}{20}{section*.74}%
+\contentsline {subsection}{\numberline {5.2}Fresh Connections Under Delay}{20}{subsection.75}%
+\contentsline {paragraph}{Objective.}{20}{section*.76}%
+\contentsline {paragraph}{Experimental question.}{20}{section*.77}%
+\contentsline {paragraph}{Results.}{20}{table.caption.79}%
+\contentsline {paragraph}{Client-reported secure connection completion.}{21}{section*.81}%
+\contentsline {paragraph}{Packet-level request verification.}{21}{section*.83}%
+\contentsline {paragraph}{Handshake-flight timing from captured packets.}{22}{section*.85}%
+\contentsline {paragraph}{Outcome.}{22}{section*.87}%
+\contentsline {subsection}{\numberline {5.3}Page Completion Under Loss}{22}{subsection.88}%
+\contentsline {paragraph}{Objective.}{22}{section*.89}%
+\contentsline {paragraph}{Experimental question.}{23}{section*.90}%
+\contentsline {paragraph}{Results.}{23}{table.caption.92}%
+\contentsline {paragraph}{Outcome.}{24}{section*.95}%
+\contentsline {subsection}{\numberline {5.4}Within-Pair Differences}{24}{subsection.96}%
+\contentsline {subsection}{\numberline {5.5}Concurrent Browser Load}{25}{subsection.98}%
+\contentsline {paragraph}{Objective.}{25}{section*.99}%
+\contentsline {paragraph}{Experimental question.}{25}{section*.100}%
+\contentsline {paragraph}{Results.}{26}{figure.caption.103}%
+\contentsline {paragraph}{Outcome.}{26}{section*.104}%
+\contentsline {subsection}{\numberline {5.6}UDP Blocking and HTTP/3 Fallback}{26}{subsection.105}%
+\contentsline {paragraph}{Objective.}{26}{section*.106}%
+\contentsline {paragraph}{Experimental question.}{26}{section*.107}%
+\contentsline {paragraph}{Method.}{26}{section*.108}%
+\contentsline {paragraph}{Outcome.}{27}{section*.110}%
+\contentsline {subsection}{\numberline {5.7}Client and Server CPU Cost}{27}{subsection.111}%
+\contentsline {paragraph}{Objective.}{27}{section*.112}%
+\contentsline {paragraph}{Experimental question.}{27}{section*.113}%
+\contentsline {paragraph}{Method.}{27}{section*.114}%
+\contentsline {paragraph}{Outcome.}{27}{section*.116}%
+\contentsline {subsection}{\numberline {5.8}Browser and Server CPU for Page Retrieval}{28}{subsection.117}%
+\contentsline {paragraph}{Objective.}{28}{section*.118}%
+\contentsline {paragraph}{Experimental question.}{28}{section*.119}%
+\contentsline {paragraph}{Method.}{28}{section*.120}%
+\contentsline {paragraph}{Outcome.}{28}{section*.122}%
+\contentsline {subsection}{\numberline {5.9}Packet-Level Inspection}{28}{subsection.123}%
+\contentsline {paragraph}{Objective.}{28}{section*.124}%
+\contentsline {paragraph}{Experimental question.}{28}{section*.125}%
+\contentsline {paragraph}{Results.}{29}{table.caption.127}%
+\contentsline {paragraph}{Outcome.}{29}{section*.128}%
+\contentsline {subsection}{\numberline {5.10}TCP Head-of-Line Blocking in the Capture}{29}{subsection.129}%
+\contentsline {paragraph}{Objective.}{29}{section*.130}%
+\contentsline {paragraph}{Experimental question.}{29}{section*.131}%
+\contentsline {paragraph}{Method.}{29}{section*.132}%
+\contentsline {paragraph}{Outcome.}{30}{section*.134}%
+\contentsline {subsection}{\numberline {5.11}Mapping QUIC Packets to Page Requests}{30}{subsection.135}%
+\contentsline {paragraph}{Objective.}{30}{section*.136}%
+\contentsline {paragraph}{Experimental question.}{30}{section*.137}%
+\contentsline {paragraph}{Method.}{30}{section*.138}%
+\contentsline {paragraph}{Outcome.}{30}{section*.140}%
+\contentsline {subsection}{\numberline {5.12}Live Demo Validation}{30}{subsection.141}%
+\contentsline {paragraph}{Objective.}{30}{section*.142}%
+\contentsline {paragraph}{Experimental question.}{31}{section*.143}%
+\contentsline {paragraph}{Method.}{31}{section*.144}%
+\contentsline {paragraph}{Outcome.}{31}{section*.146}%
+\contentsline {section}{\numberline {6}Conclusion}{31}{section.147}%
+\contentsline {subsection}{\numberline {6.1}Summary}{31}{subsection.148}%
+\contentsline {subsection}{\numberline {6.2}Future Work}{32}{subsection.149}%
+\contentsline {section}{References}{32}{Item.152}%
+\contentsline {section}{\numberline {A}Supplementary Material}{34}{appendix.154}%
+\contentsline {subsection}{\numberline {A.1}Testbed and configuration}{34}{subsection.155}%
+\contentsline {subsection}{\numberline {A.2}Reproduction and test cases}{34}{subsection.156}%
+\contentsline {subsection}{\numberline {A.3}Evidence, formats and provenance}{35}{subsection.157}%
+\contentsline {subsection}{\numberline {A.4}Follow-up Experiment Index}{35}{subsection.158}%

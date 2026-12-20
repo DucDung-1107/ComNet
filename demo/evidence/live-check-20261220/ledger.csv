@@ -1,0 +1,7 @@
+run_id,condition,scenario,delay_ms,loss_percent,clients,pair,stack,state,reason,rtt_ms,tcp_connect_ms,ttfb_ms,page_ms,page_clients_complete,page_client_attempts,qdisc_drops,artifact
+S0-d0-l0-c1-p01-b0,S0-d0-l0-c1,S0,0,0,1,1,B0,complete,,0.044,0.771,29.076,65.182,1,1,0,b0/S0-d0-l0-c1-p01-b0
+S0-d0-l0-c1-p01-p1,S0-d0-l0-c1,S0,0,0,1,1,P1,complete,,0.06,,8.514,67.318,1,1,0,p1/S0-d0-l0-c1-p01-p1
+S1-d50-l0-c1-p01-b0,S1-d50-l0-c1,S1,50,0,1,1,B0,complete,,50.216,50.751,155.721,,,,0,b0/S1-d50-l0-c1-p01-b0
+S1-d50-l0-c1-p01-p1,S1-d50-l0-c1,S1,50,0,1,1,P1,complete,,50.16,,105.856,,,,0,p1/S1-d50-l0-c1-p01-p1
+S2-d50-l1-c1-p01-b0,S2-d50-l1-c1,S2,50,1,1,1,B0,complete,,50.266,,,1207.918,1,1,5,b0/S2-d50-l1-c1-p01-b0
+S2-d50-l1-c1-p01-p1,S2-d50-l1-c1,S2,50,1,1,1,P1,complete,,50.144,,,1896.235,1,1,11,p1/S2-d50-l1-c1-p01-p1

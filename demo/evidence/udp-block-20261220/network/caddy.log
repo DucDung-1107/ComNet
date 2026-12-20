@@ -1,0 +1,23 @@
+{"level":"info","ts":1797760905.3225255,"msg":"using provided configuration","config_file":"/mnt/d/ComNetProject/demo/evidence/udp-block-20261220/Caddyfile","config_adapter":"caddyfile"}
+{"level":"warn","ts":1797760905.3237371,"logger":"admin","msg":"admin endpoint disabled"}
+{"level":"warn","ts":1797760905.3245287,"logger":"http","msg":"automatic HTTP->HTTPS redirects are disabled","server_name":"srv0"}
+{"level":"info","ts":1797760905.3246274,"logger":"tls.cache.maintenance","msg":"started background certificate maintenance","cache":"0xc0002550a0"}
+{"level":"info","ts":1797760905.3251262,"logger":"tls","msg":"cleaning storage unit","description":"FileStorage:/tmp/comnet-private-z28ctnet/data/caddy"}
+{"level":"info","ts":1797760905.3257465,"logger":"tls","msg":"finished cleaning storage units"}
+{"level":"info","ts":1797760905.3253067,"logger":"http","msg":"enabling HTTP/3 listener","addr":":8443"}
+{"level":"info","ts":1797760905.3269355,"msg":"connection doesn't allow setting of send buffer size. Not a *net.UDPConn?. See https://github.com/quic-go/quic-go/wiki/UDP-Buffer-Sizes for details."}
+{"level":"info","ts":1797760905.3277674,"logger":"http.log","msg":"server running","name":"srv0","protocols":["h1","h2","h3"]}
+{"level":"info","ts":1797760905.328051,"logger":"http","msg":"enabling automatic TLS certificate management","domains":["h3.lab.test"]}
+{"level":"info","ts":1797760905.3283296,"logger":"pki.ca.local","msg":"root certificate trust store installation disabled; unconfigured clients may show warnings","path":"storage:pki/authorities/local/root.crt"}
+{"level":"info","ts":1797760905.328659,"logger":"tls.obtain","msg":"acquiring lock","identifier":"h3.lab.test"}
+{"level":"info","ts":1797760905.3287947,"msg":"autosaved config (load with --resume flag)","file":"/tmp/comnet-private-z28ctnet/config/caddy/autosave.json"}
+{"level":"info","ts":1797760905.329122,"msg":"serving initial configuration"}
+{"level":"info","ts":1797760905.3315809,"logger":"tls.obtain","msg":"lock acquired","identifier":"h3.lab.test"}
+{"level":"info","ts":1797760905.332031,"logger":"tls.obtain","msg":"obtaining certificate","identifier":"h3.lab.test"}
+{"level":"info","ts":1797760905.3362243,"logger":"tls.obtain","msg":"certificate obtained successfully","identifier":"h3.lab.test"}
+{"level":"info","ts":1797760905.3366897,"logger":"tls.obtain","msg":"releasing lock","identifier":"h3.lab.test"}
+{"level":"warn","ts":1797760905.3373473,"logger":"tls","msg":"stapling OCSP","error":"no OCSP stapling for [h3.lab.test]: no OCSP server specified in certificate","identifiers":["h3.lab.test"]}
+{"level":"info","ts":1797760929.9481595,"msg":"shutting down apps, then terminating","signal":"SIGTERM"}
+{"level":"warn","ts":1797760929.949234,"msg":"exiting; byeee!! 👋","signal":"SIGTERM"}
+{"level":"info","ts":1797760929.950908,"logger":"tls.cache.maintenance","msg":"stopped background certificate maintenance","cache":"0xc0002550a0"}
+{"level":"info","ts":1797760929.9535081,"msg":"shutdown complete","signal":"SIGTERM","exit_code":0}

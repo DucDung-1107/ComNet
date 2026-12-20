@@ -1,0 +1,27 @@
+{
+  "run_id": "S2-d50-l1-c1-p01-p1",
+  "url": "https://h3.lab.test:8443/index.html",
+  "requested_protocol": "h3",
+  "complete": true,
+  "deadline_s": 30.0,
+  "clock_id": "Chromium CDP monotonic seconds",
+  "browser_settings": {
+    "protocol_flag": "--origin-to-force-quic-on=h3.lab.test:8443",
+    "cache_disabled": true,
+    "service_workers": "block",
+    "ignore_https_errors": false
+  },
+  "clients": [
+    {
+      "client": 1,
+      "outcome": "success",
+      "failed_checks": "",
+      "page_start_ts": 20.177835,
+      "page_end_ts": 22.07407,
+      "duration_seconds": 1.8962349999999972,
+      "expected_resources": 11,
+      "observed_resources": 11,
+      "browser": "145.0.7632.6"
+    }
+  ]
+}

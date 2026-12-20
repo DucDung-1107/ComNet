@@ -1,0 +1,23 @@
+{
+  "run_id": "S0-d0-l0-c1-p01-p1",
+  "condition": "S0-d0-l0-c1",
+  "scenario": "S0",
+  "delay_ms": 0,
+  "loss_percent": 0,
+  "clients": 1,
+  "workload": "both",
+  "pair": 1,
+  "stack": "P1",
+  "warmup": false,
+  "state": "complete",
+  "artifact": "p1/S0-d0-l0-c1-p01-p1",
+  "started_utc": "2026-12-20T10:47:32.202699+00:00",
+  "ttfb_ms": 8.514,
+  "page_clients_complete": 1,
+  "page_client_attempts": 1,
+  "page_ms": 67.318,
+  "rtt_ms": 0.06,
+  "qdisc_drops": 0,
+  "reason": "",
+  "ended_utc": "2026-12-20T10:47:34.654475+00:00"
+}

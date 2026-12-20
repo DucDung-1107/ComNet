@@ -1,0 +1,14 @@
+{
+  "comnet-818c1973-server": {
+    "exit": 0,
+    "stderr": ""
+  },
+  "comnet-818c1973-emulator": {
+    "exit": 0,
+    "stderr": ""
+  },
+  "comnet-818c1973-client": {
+    "exit": 0,
+    "stderr": ""
+  }
+}

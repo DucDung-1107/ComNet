@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "experiment_id": "live-check-20261220",
+  "profile": "live",
+  "started_utc": "2026-12-20T10:47:27.215964+00:00",
+  "seed": 20261210,
+  "pairs": 1,
+  "deadline_s": 30,
+  "origin": "https://h3.lab.test:8443/index.html",
+  "workload_sha256": "5c4ef0e747df2e1ff3303dc30da2102703e37f0fb7319c38deb52b2726184733",
+  "capture_interface": "client0",
+  "conditions": [
+    [
+      "S0",
+      0,
+      0,
+      1,
+      "both"
+    ],
+    [
+      "S1",
+      50,
+      0,
+      1,
+      "curl"
+    ],
+    [
+      "S2",
+      50,
+      1,
+      1,
+      "page"
+    ]
+  ],
+  "recorded_schedule": "schedule.json",
+  "metric_boundaries": {
+    "ttfb_ms": "curl time_starttransfer, elapsed from transfer start",
+    "tcp_connect_ms": "B0 curl time_connect, elapsed to TCP connect",
+    "secure_ready_ms": null,
+    "page_ms": "CDP navigation request to last validated loadingFinished; batch median for S3"
+  },
+  "clock_mapping": "Capture epoch and CDP monotonic kept independent",
+  "readiness": "See validation.json and separate handoff evidence"
+}

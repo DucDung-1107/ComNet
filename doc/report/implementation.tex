@@ -1,0 +1,152 @@
+﻿\section{Implementation and Experimental Design}
+\subsection{Objective and Architecture}
+The lab compares HTTP/2 and HTTP/3 on the same HTTPS origin, page and isolated network path. It records connection timing, page completion, negotiated protocols and packet traces so each result can be inspected.
+
+\begin{center}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[font=\small,every node/.style={align=center}]
+\node[draw,rounded corners,fill=blue!7,minimum width=3cm,minimum height=1cm] (client) at (0,0) {Client\\curl + Chromium};
+\node[draw,rounded corners,fill=orange!10,minimum width=3cm,minimum height=1cm] (net) at (4.3,0) {Emulator\\delay + loss};
+\node[draw,rounded corners,fill=teal!10,minimum width=3cm,minimum height=1cm] (server) at (8.6,0) {Caddy server\\same origin + files};
+\draw[<->,thick] (client) -- (net); \draw[<->,thick] (net) -- (server);
+\end{tikzpicture}
+}
+\end{center}
+Three Linux namespaces are linked by veth pairs. The server-to-client egress is impaired with netem; the capture point is the client interface. The origin \texttt{h3.lab.test:8443} supports TCP/HTTP/2 and UDP/HTTP/3, with a trusted lab CA and certificate verification \citep{caddy,netem}. Appendix~A lists the addresses and reproduction commands.
+
+\subsection{Implementation Components}
+\begin{table}[H]
+\centering\small\singlespacing
+\caption{Code components and their responsibilities. Paths are relative to \texttt{demo/}.}
+\label{tab:implementation-components}
+\begin{tabularx}{\textwidth}{@{}p{.24\textwidth}X@{}}
+\toprule \textbf{Component} & \textbf{Implementation} \\
+\midrule
+\path{lab.py}, \path{Caddyfile} & Create namespaces, routes, CA and server; apply and restore the selected network profile. \\
+\path{workload.py}, \path{site/} & Serve one HTML, one CSS, one JavaScript and eight images; verify their manifest and SHA-256 hashes. \\
+\path{run.py} & Schedule paired B0/HTTP/2 and P1/HTTP/3 attempts; run preflight, curl, capture and the browser collector; save every recorded outcome. \\
+\path{collector.py} & Collect Chromium DevTools events; check each required response's protocol, status, body hash and completion deadline. \\
+\path{analyze.py}, \path{player.html} & Derive medians, ranges and run membership from the ledger; generate the offline scorecard and resource waterfalls. \\
+\path{validate.py} & Check fixtures and recorded artifacts, including the optional interruption and cleanup drill. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Testbed and Origin Implementation}
+\textbf{Network isolation.} \path{lab.py} creates client, emulator and server namespaces with unique names, two veth pairs and routes through the emulator. It enables IP forwarding, disables GRO/GSO/TSO on the veth endpoints and records addresses, routes and offload settings in \path{network/topology.json}. The main runner captures TCP and UDP port 8443 at the client interface. The separate packet-mapping pilot captures at both the client and server interfaces.
+
+\textbf{Server and trust.} \path{Caddyfile} enables HTTP/1.1, HTTP/2 and HTTP/3 on the same origin and limits TLS to version 1.3. The experiment compares HTTP/2 and HTTP/3. Caddy's internal CA supplies the laboratory certificate; the client validates the certificate and hostname. Curl pins the hostname to the server address using \texttt{--resolve}, so its name-lookup timing reflects the fixed mapping.
+
+\textbf{Workload.} The static site contains one HTML document, a stylesheet, a script and eight PNG images. \path{workload.py} verifies paths, response sizes and SHA-256 values against \path{workload.json} before the run. The collector checks the received, uncompressed bodies against this manifest. Both protocol modes therefore retrieve the same fixed content.
+
+\subsection{Clients and Protocol Verification}
+\textbf{Single request.} \path{run.py} invokes curl with \texttt{--http2} for B0 or \texttt{--http3-only} for P1, a laboratory CA, a fixed address and disabled session-ID reuse. Each result records the actual HTTP version, status, TLS verification, body hash, connection count and native timing fields. Captured handshake events are checked for a full handshake before a curl attempt is accepted.
+
+\textbf{Page retrieval.} \path{collector.py} starts fresh Chromium instances through Playwright. It disables QUIC for B0 and forces the test origin onto QUIC for P1; actual response protocols are still checked. It disables cache, blocks service workers and retains certificate verification. The collector subscribes to CDP request, response, completion and failure events, then checks each required URL for exactly one valid response, expected body and a completion within the deadline \citep{cdp}.
+
+\textbf{Concurrent clients.} For concurrent load, the collector prepares all Chromium instances before releasing navigation tasks together. A batch is complete only if every client completes; its page-latency observation is the median of its clients. Per-client outcomes and timestamps remain available in \path{page/resources.json}.
+
+\subsection{Network Impairment, Capture and Recovery}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Apply:} install a netem qdisc on the emulator's client-facing egress, with a 5,000-packet queue and the selected delay and loss. Only server-to-client traffic is impaired.
+\item \textbf{Observe:} send three ICMP probes, save qdisc counters before and after measurement, and capture traffic on the client. The runner extracts handshake, retransmission and QUIC stream fields using TShark.
+\item \textbf{Restore:} remove the qdisc and save the restored state in \path{qdisc.json}; the interruption drill checks cleanup after a terminated attempt.
+\end{enumerate}
+The qdisc drop delta counts dropped packets; estimating a realized loss percentage requires a matching packet denominator. For QUIC inspection, the runner supplies the matching session key log to TShark; the shared evidence archive excludes these secrets. The separate two-sided pilot uses decoded request headers to associate selected HTTP/2 and HTTP/3 stream IDs with resource paths.
+
+\subsection{Scheduling, Outputs and Analysis}
+The full profile schedules one warm-up pair followed by five recorded pairs per condition. Pair order is randomized with seed 20261210; this seed controls order; the loss process remains stochastic. A failed or timed-out recorded attempt is written to \path{ledger.csv} with its reason and artifact directory. The analyzer calculates medians and observed minimum--maximum ranges from complete attempts and reports completion counts alongside them.
+
+\begin{table}[H]
+\centering\small\singlespacing
+\caption{Main artifacts produced by the implementation.}
+\begin{tabularx}{\textwidth}{@{}p{.31\textwidth}X@{}}
+\toprule \textbf{Artifact} & \textbf{Contents and use} \\
+\midrule
+\path{manifest.yaml}, \path{schedule.json} & Run configuration, metric boundaries and planned order. \\
+\path{ledger.csv}, \path{outcome.json} & Recorded status, metrics, failure reason and links to per-attempt evidence. \\
+\path{curl/curl.json} & Protocol, certificate, body and handshake checks plus native curl timings. \\
+\path{page/resources.json} & Per-client resource events, hashes, protocol and completion status. \\
+\path{qdisc.json}, \path{traffic.pcap}, \path{trace.json} & Impairment and restoration, captured traffic and decoded event fields. \\
+\path{analysis/summary.json}, \path{index.html} & Summary statistics with contributing run IDs and an offline evidence viewer. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+The viewer displays paired runs as separate resource waterfalls and links to their evidence. Packet timestamps and CDP timestamps use separate clocks. The packet-mapping pilot associates decoded transport streams with request paths using HTTP headers; application-delivery timing remains a separate observation. Fixture checks exercise rejection of cached, wrong-protocol, corrupt and failed responses. Full reproduction commands and archive provenance are in Appendix~A.
+
+\subsection{Handshake and Request-Trace Implementation}
+The original curl records retain \texttt{time\_appconnect}, the client-reported secure-handshake completion metric. \path{appconnect_analysis.py} recomputes its medians and ranges from all 30 verified delay-experiment requests. \path{handshake_analysis.py} independently extracts client packet intervals from the saved decoded traces.
+
+For a fresh verification pair, \path{ready_verify.py} applies 50 ms server-to-client delay and runs strict HTTP/2 and HTTP/3 curl requests with certificate and body-hash checks. It saves curl timings and captures traffic on \texttt{client0}. During the run, \texttt{SSLKEYLOGFILE} supplies temporary session keys to TShark to decode the client Finished and outgoing GET. The saved TSV identifies the request frame and stream; the laboratory cleanup removes the temporary keys. Results appear in Tables~\ref{tab:appconnect}--\ref{tab:flight}.
+
+\subsection{Two-Sided Packet-to-Request Mapping}
+\path{hol_probe.py} runs the page over HTTP/2 and HTTP/3 in separate attempts, each with 50 ms delay and 3\% configured loss. Before navigation it starts packet capture at \texttt{server0} and \texttt{client0}, on opposite sides of the emulator. The collector records CDP request and completion events, while the qdisc log records its drop counters. Both captures are decoded with the matching temporary browser key log; exported TSV fields include packet numbers, TCP sequence numbers, QUIC stream IDs and offsets, and decoded HTTP request paths.
+
+For HTTP/2, decoded request headers identify the stream and resource path; TCP sequence numbers and capture times show the byte gap and later arrivals. For HTTP/3, request headers associate bidirectional stream IDs with paths; packet number and stream offset connect the observations at the two capture points. \path{hol_evidence_analysis.py} checks the selected frame, sequence, stream, offset, URL and arrival-order relationships. HTTP/2 dissector fields may include data reassembled across TCP segments, and the QUIC export records stream position and arrival rather than endpoint application-delivery time. The selected observations are reported in Tables~\ref{tab:tcp-hol-trace} and~\ref{tab:hol-map}.
+
+\subsection{Follow-up Measurement Tools}
+\begin{table}[H]
+\centering\small\singlespacing
+\caption{Follow-up implementations and their recorded outputs. All paths are relative to \texttt{demo/}.}
+\label{tab:followup-tools}
+\begin{tabularx}{\textwidth}{@{}p{.34\textwidth}X@{}}
+\toprule \textbf{Implementation} & \textbf{Measurement and verification} \\
+\midrule
+\path{udp_evidence_experiment.py} & Applies an emulator firewall rule, records before/after counters and packet events, and checks protocol, TLS and body hash for successful responses. \\
+\path{cpu_server_experiment.py} & Measures curl user/system CPU and Caddy process tick deltas during the same verified 16 MiB transfer. \\
+\path{browser_cpu_experiment.py} & Samples Chromium descendant CPU ticks and Caddy process ticks during a verified page-collector invocation. \\
+\path{paired_analysis.py} & Computes within-pair differences from the original recorded ledger. \\
+\path{handoff.py}, \path{validate.py} & Exercise the generated player, compare regenerated summaries and check interruption cleanup and acceptance gates. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+The follow-up CPU measurements include their respective process startup and observation windows. Browser CPU is sampled from detected descendant processes; short-lived processes and final ticks can be missed. The UDP capture interval measures the first outgoing UDP packet to the first TCP SYN in the same client capture. Tables~\ref{tab:udp-block}, \ref{tab:cpu-followup} and~\ref{tab:browser-cpu} report the recorded results.
+
+\subsection{Presentation Player}
+\path{launch_showcase.py} extracts the recorded experiment into a fresh output directory, regenerates the player using \path{analyze.py} and \path{player.html}, and opens it in a browser. Preset buttons select the reference, delay and loss conditions. The selected pair appears with TTFB or page-completion timing and an animated common-scale comparison. Resource rows, packet events and scorecard values link to retained records. A separate pilot panel presents the observed TCP sequence gap and QUIC packet-to-request mapping, with links to the two-sided captures. The interface labels these as recorded, sequential executions.
+
+\subsection{Measurement Pipeline}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Prepare:} verify the workload, protocol support, CA, server listeners and a decrypted QUIC frame. A failed preflight stops the full run.
+\item \textbf{Run:} apply the profile, probe RTT, capture packets, then execute curl and/or fresh Chromium clients. Each recorded attempt has a 30 s deadline; within-pair order uses seed 20261210.
+\item \textbf{Validate:} curl checks version, HTTP status, certificate, hash and fresh full handshake. A page completes only if all 11 required responses pass status, protocol, hash and timing checks.
+\item \textbf{Summarize:} retain failures in \path{ledger.csv}; calculate medians and ranges only from complete attempts. Store qdisc counters, traces and resource events alongside the run.
+\end{enumerate}
+Curl TTFB uses \texttt{time\_starttransfer}. Page time spans the main-document request to the last validated resource completion on the CDP clock. For concurrent load, one complete batch contributes the median of its clients. The native \texttt{time\_appconnect} values provide curl-reported secure-handshake completion for both stacks; the fresh capture separately timestamps the outgoing request packet \citep{curl,cdp}.
+
+\subsection{Experimental Questions and Conditions}
+\label{sec:scenarios}
+\begin{table}[H]
+\centering\small\singlespacing
+\caption{Recorded experiment matrix. Each condition has five pairs and one separate warm-up pair.}
+\label{tab:scenarios}
+\begin{tabularx}{\textwidth}{@{}p{.12\textwidth}p{.25\textwidth}X p{.18\textwidth}@{}}
+\toprule \textbf{Case} & \textbf{Question} & \textbf{Varied condition} & \textbf{Outcome} \\
+\midrule
+Baseline & Are both stacks valid for the same content? & No added delay or loss; curl and page & Protocol, integrity, timing \\
+Delay & What is the effect of delay? & 0, 50, 100 ms one-way added delay; curl & TTFB and RTT \\
+Loss & What is the effect of loss? & 0, 1, 3\% configured loss with 50 ms added delay; page & Page time, completion \\
+Load & What is the effect of concurrency? & 1, 4, 8, 16 Chromium clients; no impairment & Batch latency, completion \\
+\bottomrule
+\end{tabularx}
+\end{table}
+The full run recorded 110 attempts and 22 separate warm-ups. Configured loss is an input; deriving a measured loss fraction requires matching qdisc drops to a packet denominator. The following table summarizes the original recorded matrix. Separate follow-up experiments add two-sided packet mapping, request-trace verification, UDP blocking and CPU measurements.
+
+\subsection{Follow-up Experimental Design}
+\begin{table}[H]
+\centering\small\singlespacing
+\caption{Additional experiments: objectives, configurations and result locations.}
+\label{tab:followup-design}
+\begin{tabularx}{\textwidth}{@{}p{.20\textwidth}p{.30\textwidth}X@{}}
+\toprule \textbf{Experiment} & \textbf{Question and configuration} & \textbf{Measured outputs and results} \\
+\midrule
+Request trace & When are client Finished and GET observed? One fresh pair at +50 ms. & Frame, stream ID, packet-clock interval and curl handshake timing; Tables~\ref{tab:ready-trace} and~\ref{tab:appconnect}. \\
+Two-sided loss pilot & How do a TCP gap and QUIC stream arrivals relate to page requests? One attempt per stack at +50 ms and 3\% loss. & Request-to-stream fields, packet/sequence/offset observations and qdisc counters; Tables~\ref{tab:tcp-hol-trace} and~\ref{tab:hol-map}. \\
+UDP blocking & What happens when UDP port 8443 is dropped? Ten requests per mode and network state. & Negotiated protocol, response integrity, firewall counts, UDP-to-TCP-SYN interval; Table~\ref{tab:udp-block}. \\
+Bulk-transfer CPU & How much CPU do curl and Caddy use for the same 16 MiB transfer? Ten alternating-order pairs. & Client and server process CPU and integrity checks; Table~\ref{tab:cpu-followup}. \\
+Page CPU & How much CPU do Chromium and Caddy use for the same page? Ten alternating-order pairs. & Sampled browser and server CPU, page time and resource validation; Table~\ref{tab:browser-cpu}. \\
+Live validation & Can the demonstration and its evidence player complete? Six live attempts and an automated replay. & Seven validation gates, interruption cleanup and replay checks; Table~\ref{tab:live-validation}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+The original comparison and the follow-up experiments use separate run directories and samples. Configured loss, capture direction, timing boundaries and workload are recorded for each run.

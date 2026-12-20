@@ -1,0 +1,8 @@
+PING 10.77.1.2 (10.77.1.2) 56(84) bytes of data.
+64 bytes from 10.77.1.2: icmp_seq=1 ttl=63 time=0.059 ms
+64 bytes from 10.77.1.2: icmp_seq=2 ttl=63 time=0.049 ms
+64 bytes from 10.77.1.2: icmp_seq=3 ttl=63 time=0.074 ms
+
+--- 10.77.1.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 313ms
+rtt min/avg/max/mdev = 0.049/0.060/0.074/0.010 ms

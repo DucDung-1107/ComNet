@@ -1,0 +1,102 @@
+[
+  {
+    "pair": 1,
+    "protocol": "h2",
+    "exit": 2,
+    "browser_cpu_s": 0.0,
+    "caddy_cpu_s": 0.0,
+    "sampled_browser_processes": 0,
+    "complete": false,
+    "duration_ms": null
+  },
+  {
+    "pair": 1,
+    "protocol": "h3",
+    "exit": 2,
+    "browser_cpu_s": 0.0,
+    "caddy_cpu_s": 0.0,
+    "sampled_browser_processes": 0,
+    "complete": false,
+    "duration_ms": null
+  },
+  {
+    "pair": 2,
+    "protocol": "h3",
+    "exit": 2,
+    "browser_cpu_s": 0.0,
+    "caddy_cpu_s": 0.0,
+    "sampled_browser_processes": 0,
+    "complete": false,
+    "duration_ms": null
+  },
+  {
+    "pair": 2,
+    "protocol": "h2",
+    "exit": 2,
+    "browser_cpu_s": 0.0,
+    "caddy_cpu_s": 0.0,
+    "sampled_browser_processes": 0,
+    "complete": false,
+    "duration_ms": null
+  },
+  {
+    "pair": 3,
+    "protocol": "h2",
+    "exit": 2,
+    "browser_cpu_s": 0.0,
+    "caddy_cpu_s": 0.0,
+    "sampled_browser_processes": 0,
+    "complete": false,
+    "duration_ms": null
+  },
+  {
+    "pair": 3,
+    "protocol": "h3",
+    "exit": 2,
+    "browser_cpu_s": 0.0,
+    "caddy_cpu_s": 0.0,
+    "sampled_browser_processes": 0,
+    "complete": false,
+    "duration_ms": null
+  },
+  {
+    "pair": 4,
+    "protocol": "h3",
+    "exit": 2,
+    "browser_cpu_s": 0.0,
+    "caddy_cpu_s": 0.0,
+    "sampled_browser_processes": 0,
+    "complete": false,
+    "duration_ms": null
+  },
+  {
+    "pair": 4,
+    "protocol": "h2",
+    "exit": 2,
+    "browser_cpu_s": 0.0,
+    "caddy_cpu_s": 0.0,
+    "sampled_browser_processes": 0,
+    "complete": false,
+    "duration_ms": null
+  },
+  {
+    "pair": 5,
+    "protocol": "h2",
+    "exit": 2,
+    "browser_cpu_s": 0.0,
+    "caddy_cpu_s": 0.0,
+    "sampled_browser_processes": 0,
+    "complete": false,
+    "duration_ms": null
+  },
+  {
+    "pair": 5,
+    "protocol": "h3",
+    "exit": 2,
+    "browser_cpu_s": 0.0,
+    "caddy_cpu_s": 0.0,
+    "sampled_browser_processes": 0,
+    "complete": false,
+    "duration_ms": null
+  }
+]

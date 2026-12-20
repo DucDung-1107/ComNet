@@ -1,0 +1,22 @@
+{
+  "run_id": "S2-d50-l1-c1-p01-b0",
+  "condition": "S2-d50-l1-c1",
+  "scenario": "S2",
+  "delay_ms": 50,
+  "loss_percent": 1,
+  "clients": 1,
+  "workload": "page",
+  "pair": 1,
+  "stack": "B0",
+  "warmup": false,
+  "state": "complete",
+  "artifact": "b0/S2-d50-l1-c1-p01-b0",
+  "started_utc": "2026-12-20T10:47:36.660969+00:00",
+  "page_clients_complete": 1,
+  "page_client_attempts": 1,
+  "page_ms": 1207.918,
+  "rtt_ms": 50.266,
+  "qdisc_drops": 5,
+  "reason": "",
+  "ended_utc": "2026-12-20T10:47:40.409178+00:00"
+}

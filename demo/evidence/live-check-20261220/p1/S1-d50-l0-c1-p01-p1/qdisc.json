@@ -1,0 +1,136 @@
+{
+  "interface": "emu-client",
+  "added_delay_ms": 50,
+  "configured_loss_percent": 0,
+  "before": [
+    {
+      "kind": "noqueue",
+      "handle": "0:",
+      "root": true,
+      "refcnt": 2,
+      "options": {},
+      "bytes": 0,
+      "packets": 0,
+      "drops": 0,
+      "overlimits": 0,
+      "requeues": 0,
+      "backlog": 0,
+      "qlen": 0
+    }
+  ],
+  "command": [
+    "ip",
+    "netns",
+    "exec",
+    "comnet-62631b66-emulator",
+    "tc",
+    "qdisc",
+    "add",
+    "dev",
+    "emu-client",
+    "root",
+    "netem",
+    "limit",
+    "5000",
+    "delay",
+    "50ms"
+  ],
+  "profile": [
+    {
+      "kind": "netem",
+      "handle": "8002:",
+      "root": true,
+      "refcnt": 21,
+      "options": {
+        "limit": 5000,
+        "delay": {
+          "delay": 0.05,
+          "jitter": 0,
+          "correlation": 0
+        },
+        "ecn": false,
+        "gap": 0
+      },
+      "bytes": 0,
+      "packets": 0,
+      "drops": 0,
+      "overlimits": 0,
+      "requeues": 0,
+      "backlog": 0,
+      "qlen": 0
+    }
+  ],
+  "profile_text": "qdisc netem 8002: root refcnt 21 limit 5000 delay 50ms\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n",
+  "ping_mean_rtt_ms": 50.16,
+  "start": [
+    {
+      "kind": "netem",
+      "handle": "8002:",
+      "root": true,
+      "refcnt": 21,
+      "options": {
+        "limit": 5000,
+        "delay": {
+          "delay": 0.05,
+          "jitter": 0,
+          "correlation": 0
+        },
+        "ecn": false,
+        "gap": 0
+      },
+      "bytes": 294,
+      "packets": 3,
+      "drops": 0,
+      "overlimits": 0,
+      "requeues": 0,
+      "backlog": 0,
+      "qlen": 0
+    }
+  ],
+  "end": [
+    {
+      "kind": "netem",
+      "handle": "8002:",
+      "root": true,
+      "refcnt": 21,
+      "options": {
+        "limit": 5000,
+        "delay": {
+          "delay": 0.05,
+          "jitter": 0,
+          "correlation": 0
+        },
+        "ecn": false,
+        "gap": 0
+      },
+      "bytes": 4213,
+      "packets": 14,
+      "drops": 0,
+      "overlimits": 0,
+      "requeues": 0,
+      "backlog": 0,
+      "qlen": 0
+    }
+  ],
+  "counter_delta": {
+    "packets": 11,
+    "drops": 0,
+    "overlimits": 0
+  },
+  "restored": [
+    {
+      "kind": "noqueue",
+      "handle": "0:",
+      "root": true,
+      "refcnt": 2,
+      "options": {},
+      "bytes": 0,
+      "packets": 0,
+      "drops": 0,
+      "overlimits": 0,
+      "requeues": 0,
+      "backlog": 0,
+      "qlen": 0
+    }
+  ]
+}

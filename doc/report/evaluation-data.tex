@@ -4,23 +4,23 @@
 \newcommand{\DelayFiftyBenefit}{59.55}
 \newcommand{\DelayHundredBenefit}{101.68}
 \newcommand{\LossOneDelta}{+51.79}
-\newcommand{\LossDiscussion}{At 50 ms of added delay, P1 was 89.96 ms faster at 0\% configured loss. Its median was 51.79 ms slower at 1\% and 575.30 ms slower at 3\%. At 3\%, the observed ranges overlapped. B0 exhibited the longest individual completion at both nonzero loss levels. Random loss and the small sample allow a slower median alongside a shorter longest observation. The results do not show a general page-time advantage under loss.}
-\newcommand{\LoadDiscussion}{Across S3 all 40 batches completed, representing 290 client page attempts. Median batch latency increased from 21.40 to 50.66 ms for B0 and from 29.95 to 80.78 ms for P1. At 16 clients, P1's widest range spanned 56.55--193.73 ms.}
+\newcommand{\LossDiscussion}{At 50 ms of added delay, P1 was 89.96 ms faster at 0\% configured loss. Its median was 51.79 ms slower at 1\% and 575.30 ms slower at 3\%. At 3\%, the observed ranges overlapped. B0 exhibited the longest individual completion at both nonzero loss levels. Random loss and the small sample allow a slower median alongside a shorter longest observation. The observed ranking varies with the configured loss level.}
+\newcommand{\LoadDiscussion}{In the load experiment all 40 batches completed, representing 290 client page attempts. Median batch latency increased from 21.40 to 50.66 ms for B0 and from 29.95 to 80.78 ms for P1. At 16 clients, P1's widest range spanned 56.55--193.73 ms.}
 \newcommand{\LoadBMedian}{(1,21.40) (2,25.54) (3,42.61) (4,50.66)}
 \newcommand{\LoadBRange}{1/18.14/23.10,2/22.93/28.13,3/33.01/47.06,4/49.83/73.66}
 \newcommand{\LoadPMedian}{(1,29.95) (2,32.72) (3,59.27) (4,80.78)}
 \newcommand{\LoadPRange}{1/24.35/38.73,2/29.74/33.92,3/44.38/82.20,4/56.55/193.73}
 \newcommand{\ConnectionRows}{%
-S0 & 0.07 & 3.82 [3.23, 5.51] & 4.67 [3.29, 9.04] & +0.85 & 5/5 / 5/5 \\
-S1 +0 ms & 0.10 & 3.10 [2.73, 6.16] & 3.83 [3.50, 5.80] & +0.73 & 5/5 / 5/5 \\
-S1 +50 ms & 50.22 & 183.26 [172.40, 190.44] & 123.72 [103.37, 124.27] & $-$59.55 & 5/5 / 5/5 \\
-S1 +100 ms & 100.31 & 322.09 [312.38, 332.45] & 220.41 [202.78, 231.84] & $-$101.68 & 5/5 / 5/5 \\
+Baseline & 0.07 & 3.82 [3.23, 5.51] & 4.67 [3.29, 9.04] & +0.85 & 5/5 / 5/5 \\
+Delay +0 ms & 0.10 & 3.10 [2.73, 6.16] & 3.83 [3.50, 5.80] & +0.73 & 5/5 / 5/5 \\
+Delay +50 ms & 50.22 & 183.26 [172.40, 190.44] & 123.72 [103.37, 124.27] & $-$59.55 & 5/5 / 5/5 \\
+Delay +100 ms & 100.31 & 322.09 [312.38, 332.45] & 220.41 [202.78, 231.84] & $-$101.68 & 5/5 / 5/5 \\
 }
 \newcommand{\PageRows}{%
-S0 reference & 17.68 [17.14, 21.85] & 27.27 [26.10, 31.19] & +9.58 & 5/5 / 5/5 \\
-S2 0\% loss & 513.92 [497.65, 519.58] & 423.96 [406.30, 445.80] & $-$89.96 & 5/5 / 5/5 \\
-S2 1\% loss & 591.42 [536.32, 3092.03] & 643.21 [491.44, 1164.29] & +51.79 & 5/5 / 5/5 \\
-S2 3\% loss & 2237.01 [724.67, 4162.39] & 2812.31 [1776.43, 3271.72] & +575.30 & 5/5 / 5/5 \\
+Baseline & 17.68 [17.14, 21.85] & 27.27 [26.10, 31.19] & +9.58 & 5/5 / 5/5 \\
+0\% loss & 513.92 [497.65, 519.58] & 423.96 [406.30, 445.80] & $-$89.96 & 5/5 / 5/5 \\
+1\% loss & 591.42 [536.32, 3092.03] & 643.21 [491.44, 1164.29] & +51.79 & 5/5 / 5/5 \\
+3\% loss & 2237.01 [724.67, 4162.39] & 2812.31 [1776.43, 3271.72] & +575.30 & 5/5 / 5/5 \\
 }
 \newcommand{\LoadRows}{%
 1 & 21.40 [18.14, 23.10] & 29.95 [24.35, 38.73] & +8.54 & 5/5 / 5/5 & 5/5 / 5/5 \\

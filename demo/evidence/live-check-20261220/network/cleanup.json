@@ -1,0 +1,14 @@
+{
+  "comnet-62631b66-server": {
+    "exit": 0,
+    "stderr": ""
+  },
+  "comnet-62631b66-emulator": {
+    "exit": 0,
+    "stderr": ""
+  },
+  "comnet-62631b66-client": {
+    "exit": 0,
+    "stderr": ""
+  }
+}

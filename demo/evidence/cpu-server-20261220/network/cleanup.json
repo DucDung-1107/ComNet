@@ -1,0 +1,14 @@
+{
+  "comnet-32af1fa0-server": {
+    "exit": 0,
+    "stderr": ""
+  },
+  "comnet-32af1fa0-emulator": {
+    "exit": 0,
+    "stderr": ""
+  },
+  "comnet-32af1fa0-client": {
+    "exit": 0,
+    "stderr": ""
+  }
+}

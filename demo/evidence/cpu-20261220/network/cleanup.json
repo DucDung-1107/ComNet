@@ -1,0 +1,14 @@
+{
+  "comnet-ff3b1dae-server": {
+    "exit": 0,
+    "stderr": ""
+  },
+  "comnet-ff3b1dae-emulator": {
+    "exit": 0,
+    "stderr": ""
+  },
+  "comnet-ff3b1dae-client": {
+    "exit": 0,
+    "stderr": ""
+  }
+}
