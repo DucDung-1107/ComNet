@@ -1,6 +1,6 @@
 # QUIC / HTTP/3 Demonstration and Evaluation Specification
 
-**Status: design specification — implementation, measurements, thresholds, and results are pending.**
+**Status: implemented.** See the [Linux runbook and measured artifact index](../../demo/README.md) and report sections 5–7. This document records the original design, pilot candidates and acceptance criteria. The runbook and experiment manifest record the realized testbed, the final schedule and the observed results.
 
 The demonstration compares HTTP/2 over TCP + TLS with HTTP/3 over QUIC, using the same web content and controlled network conditions. It follows the theory and practical tasks in [the assignment](../đề.md) and the experiment structure in the report. The presentation has **five minutes for the live demonstration**; repeatable experiments and analysis are prepared beforehand.
 
