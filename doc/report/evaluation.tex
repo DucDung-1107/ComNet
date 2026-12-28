@@ -372,6 +372,25 @@ Analysis and replay & PASS & The scorecard was regenerated; the player exposed b
 \end{table}
 \paragraph{Outcome.} All seven validation gates passed. The automated player replay took 19.875 seconds. The live attempt supplies a functional rehearsal with one pair per condition; the repeated-run results above provide the performance summaries. The five-minute presentation remains an operator walkthrough.
 
+\section{Discussion}
+\label{sec:discussion}
+\subsection{What Explains the Results}
+\paragraph{Added delay.} A fresh HTTP/2 connection needs about three round trips before the first byte arrives: one for TCP, one for TLS 1.3 and one for the request. HTTP/3 needs about two, because the QUIC handshake already carries TLS. The median TTFB gap was \DelayFiftyBenefit{} ms at a measured RTT of 50.22 ms and \DelayHundredBenefit{} ms at 100.31 ms, which is close to one round trip.
+
+\paragraph{Packet loss.} QUIC lets other streams continue while one stream waits (Table~\ref{tab:hol-map}), yet the HTTP/3 median was higher at 1\% and 3\% loss. The page time ends with the last of the 11 files. Lost page data must be repaired before that moment, whichever stream it belongs to, so independent streams can deliver single files earlier without finishing the page earlier. All streams of a connection also share one congestion window, so a loss can slow every file on both stacks.
+
+Two differences may count against HTTP/3 in this setup. First, its page needed on average 654 packets from the server without loss, against 560 for HTTP/2, so the same loss rate drops more of its packets on average. Over the five runs at 3\%, the emulator dropped 90 packets for HTTP/3 and 79 for HTTP/2. At 1\% the counts were 24 and 26, so this does not explain the gap there. Second, the senders recover differently: Linux uses CUBIC for TCP by default, while quic-go 0.38.2, the QUIC library in the installed Caddy package, uses Reno.\footnote{\url{https://github.com/quic-go/quic-go/blob/v0.38.2/internal/ackhandler/sent_packet_handler.go}.} No run isolates either difference, so both are possible causes and not proven ones.
+
+The pairs also disagree. HTTP/3 was faster in 3 of 5 pairs at 1\% and in 2 of 5 at 3\% (Table~\ref{tab:paired}), and the observed ranges overlap at both levels. Five pairs are too few to name a winner under loss.
+
+\paragraph{Clean link and load.} Without added delay, HTTP/2 finished the page first in all 25 pairs of the main experiment, with medians from 17.68 against 27.27 ms on the reference profile to 50.66 against 80.78 ms with 16 clients. A round trip takes about 0.1 ms here, so saving one gains almost nothing and processing time can matter more. The separate 16 MiB transfer fits this reading: HTTP/3 used more CPU time in both curl and Caddy (Table~\ref{tab:cpu-followup}). A study on fast links also identified receiver-side processing as a primary cause of lower HTTP/3 data rates \citep{zhang2024}.
+
+\subsection{Limits}
+Client, emulator and server shared one host in each experiment. The page, the browser version and the Caddy version were fixed, and each main condition has five pairs. Only packets from the server to the client were delayed or dropped, and no bandwidth limit was set. The losses were random and independent, while losses in real networks can come in bursts. The browser was forced to use QUIC from the start. On a first visit to a website, a browser may instead learn about HTTP/3 from the Alt-Svc field of an earlier response \citep[Section 3.1.1]{rfc9114}. Resumption with 0-RTT and connection migration were not measured.
+
+\subsection{Meaning for Deployment}
+In these measurements HTTP/3 helped most where round trips were long and connections were new. It needs HTTP/2 as a fallback, because some networks block UDP. With UDP blocked in the lab, curl with fallback succeeded in all ten attempts, but the median request took 64.39 ms instead of 11.68 ms, and strict HTTP/3 timed out every time (Table~\ref{tab:udp-block}). An operator should also measure the additional server CPU time before enabling HTTP/3 widely.
+
 \section{Conclusion}
 \subsection{Summary}
 The testbed verified TLS, status codes and identical content over HTTP/2 and HTTP/3 on the same Caddy origin. At +50 and +100 ms of added delay, HTTP/3 reduced median fresh-connection TTFB by \DelayFiftyBenefit{} and \DelayHundredBenefit{} ms, respectively. Page results varied with loss: at 1\% configured loss, HTTP/3 was \LossOneDelta{} ms slower by median; at 3\%, its median was 575.30 ms slower. Under concurrent load, both stacks completed all batches, with increasing latency. Two-sided captures show a TCP byte gap with later bytes arriving first, and map a missing downstream QUIC packet to an image request while another stream arrives before the same offset. A separate 16 MiB transfer measured median curl CPU of 0.045 s and 0.105 s and Caddy CPU of 0.070 s and 0.220 s for HTTP/2 and HTTP/3, respectively.
