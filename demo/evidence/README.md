@@ -1,6 +1,6 @@
 # Recorded experiments
 
-Extract [wsl2-20261215.zip](wsl2-20261215.zip) and open `wsl2-20261215/index.html` in a browser. The archive also includes `handoff-wsl2-20261215/index.html`, a six-attempt replay from a clean checkout of the demo on the same WSL2 host. The [runbook](../README.md) has setup, reproduction and Wireshark steps.
+Run `python demo/launch_showcase.py` from the repository root to open the main experiment in the current player, or extract [wsl2-20261215.zip](wsl2-20261215.zip) and open `wsl2-20261215/index.html` as it was recorded. The archive also includes `handoff-wsl2-20261215/index.html`, a six-attempt replay from a clean checkout of the demo on the same WSL2 host. The [runbook](../README.md) has setup, reproduction and Wireshark steps.
 
 The main experiment recorded 110 attempts and 22 excluded warm-ups. All 110 recorded attempts completed. Within each condition and stack, the five attempts contribute medians and observed ranges. The sign of the difference is HTTP/3 minus HTTP/2.
 
