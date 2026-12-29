@@ -3,20 +3,26 @@
 import argparse
 from collections import defaultdict
 import csv
+from decimal import Decimal
 import json
 from pathlib import Path
 import shutil
 from statistics import median
 
-from workload import ROOT
 from lab import write_json
+from player_data import PILOT, font_faces, page_images, pilot, wire
+from workload import ROOT
 
 METRICS = {'ttfb_ms': 'curl TTFB (ms)', 'tcp_connect_ms': 'B0 TCP connect (ms)',
            'page_ms': 'Page completion (ms)', 'rtt_ms': 'ICMP RTT (ms)'}
+PACKET_LIMIT = 60  # per capture; every handshake and every HTTP/2 trace fits, long HTTP/3 page loads are cut
 
 
 def read(path):
-    return json.loads(path.read_text(encoding='utf-8')) if path.is_file() else None
+    try:
+        return json.loads(path.read_text(encoding='utf-8')) if path.is_file() else None
+    except ValueError as error:
+        raise ValueError(f'{path}: {error}') from None
 
 
 def ledger(root):
@@ -60,46 +66,73 @@ def summarize(rows, plan):
     return summary
 
 
+def packet_label(packet):
+    if packet['quic.header_form'] == '0' and packet['quic.stream.stream_id']:
+        return 'Decrypted 1-RTT STREAM'
+    if packet['tcp.analysis.retransmission'] or packet['tcp.analysis.fast_retransmission']:
+        return 'TCP retransmission (Wireshark analysis)'
+    if packet['tls.handshake.type']:
+        return 'TLS handshake message'
+    if packet['tcp.flags.syn'] in ('True', '1'):
+        return 'TCP SYN / SYN-ACK'
+    return 'QUIC long-header datagram' if packet['quic.long.packet_type'] else 'Other packet'
+
+
+def captured_packets(root, folder, source):
+    """List the decoded packets of one client-side capture, timed from its first packet."""
+    trace = read(folder / source / 'trace.json')
+    if not trace or not trace['packets']:
+        return None
+    start = Decimal(trace['packets'][0]['frame.time_epoch'])
+    packets = [{'label': packet_label(packet), 'ms': float((Decimal(packet['frame.time_epoch']) - start) * 1000),
+                'fields': {name: value for name, value in packet.items() if value}}
+               for packet in trace['packets'][:PACKET_LIMIT]]
+    capture = root / trace['source']
+    return {'packets': packets, 'total': len(trace['packets']), 'capture': trace['source'],
+            'capture_available': capture.is_file(),
+            'wire': wire(capture) if source == 'curl' and capture.is_file() else None,
+            'export': f'{folder.relative_to(root).as_posix()}/{source}/trace.json'}
+
+
+def curl_record(folder):
+    """Return curl's checked record with the moments that really came."""
+    record = read(folder / 'curl/curl.json')
+    if not record:
+        return None
+    moments, raw = record['time_ms'], folder / 'curl/curl.stdout.json'
+    if raw.is_file() and raw.stat().st_size:
+        # Only the raw output tells when the request had been sent.
+        moments['time_posttransfer'] = round(1000 * read(raw).get('time_posttransfer', 0), 3)
+    # curl writes 0 for a moment that never came, and newer versions time a first byte even without an answer.
+    answered = record['actual_version'] not in (None, '0')
+    record['time_ms'] = {name: value for name, value in moments.items()
+                         if value and (answered or name != 'time_starttransfer')}
+    return record
+
+
 def build_player(root, manifest, rows, summary, workload):
     runs = []
     for row in rows:
         folder = root / row['artifact']
-        page = read(folder / 'page/resources.json') or []
-        traces = []
-        for source in ('curl', 'page'):
-            trace = read(folder / source / 'trace.json')
-            if trace:
-                packets = trace['packets']
-                seen = set()
-                for packet in ([trace['first_1rtt_stream']] if trace['first_1rtt_stream'] else []) + packets:
-                    if packet['frame.number'] in seen:
-                        continue
-                    seen.add(packet['frame.number'])
-                    if packet['quic.header_form'] == '0' and packet['quic.stream.stream_id']:
-                        label = 'Decrypted 1-RTT STREAM'
-                    elif packet['tcp.analysis.retransmission'] or packet['tcp.analysis.fast_retransmission']:
-                        label = 'TCP retransmission (Wireshark analysis)'
-                    elif packet['tls.handshake.type']:
-                        label = 'TLS handshake message'
-                    elif packet['tcp.flags.syn'] in ('True', '1'):
-                        label = 'TCP SYN / SYN-ACK'
-                    elif packet['quic.long.packet_type']:
-                        label = 'QUIC long-header datagram'
-                    else:
-                        continue
-                    traces.append({'label': label, 'packet': packet, 'capture': trace['source'],
-                                   'capture_available': (root / trace['source']).is_file(),
-                                   'export': f"{row['artifact']}/{source}/trace.json"})
-                    if len(seen) >= 12:
-                        break
-        runs.append({**row, 'page': [{key: item[key] for key in ('client', 'page_start', 'resources', 'reason')
-                                     if key in item} for item in page], 'traces': traces,
-                     'curl': read(folder / 'curl/curl.json'),
+        page, network = read(folder / 'page/resources.json') or [], read(folder / 'qdisc.json') or {}
+        runs.append({**row, 'passed': network.get('counter_delta', {}).get('packets'),
+                     'page': [{key: item[key] for key in ('client', 'page_start', 'resources', 'reason')
+                               if key in item} for item in page],
+                     'captures': {source: captured_packets(root, folder, source) for source in ('curl', 'page')},
+                     'curl': curl_record(folder),
                      'screenshot': f"{row['artifact']}/page/page.png" if (folder / 'page/page.png').is_file() else None})
+    recovery = pilot()
+    if recovery:
+        # Keep the pilot's files next to the page, so its links work after the folder is moved.
+        (root / 'hol-case').mkdir(exist_ok=True)
+        for name in ('README.md', 'captures-and-traces.zip'):
+            shutil.copyfile(PILOT / name, root / 'hol-case' / name)
     bundle = json.dumps({'manifest': manifest, 'runs': runs, 'scorecard': summary, 'workload': workload,
-                         'metrics': METRICS}, ensure_ascii=False).replace('<', '\\u003c')
+                         'recovery': recovery, 'images': page_images()},
+                        ensure_ascii=False).replace('<', '\\u003c')
     template = (ROOT / 'player.html').read_text(encoding='utf-8')
-    (root / 'index.html').write_text(template.replace('/* EXPERIMENT_DATA */null', bundle), encoding='utf-8')
+    (root / 'index.html').write_text(template.replace('/* FONTS */', font_faces())
+                                     .replace('/* EXPERIMENT_DATA */null', bundle), encoding='utf-8')
 
 
 def generate(root):

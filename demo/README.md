@@ -2,7 +2,7 @@
 
 The lab serves one HTTPS page through HTTP/2 over TCP and HTTP/3 over QUIC. It measures fresh connections with curl, page delivery with Chromium, and the effects of server-to-client delay and packet loss with Linux `tc netem`. Open the generated `index.html` to replay the run pairs, inspect captured events and trace each scorecard number to the attempt ledger.
 
-The implementation follows [the assignment](../doc/đề.md) and [the demo specification](../doc/report/demo_showcase_spec.md). [Recorded evidence](evidence/) accompanies report sections 5–7.
+The implementation follows [the assignment](../doc/đề.md) and [the demo specification](../doc/report/demo_showcase_spec.md). [Recorded evidence](evidence/) accompanies report section 5.
 
 ## Open the recorded presentation
 
@@ -12,7 +12,33 @@ From the repository root on Windows or Linux, run:
 python demo/launch_showcase.py
 ```
 
-The launcher extracts the bundled experiment into a new `demo/artifacts/showcase-*` directory, rebuilds the player with the latest presentation interface, and opens it in the default browser. Use the quick buttons for the reference, delay and loss views; select a pair, play the timeline, and inspect a resource or packet event. The player labels the recorded sequential runs and links to their retained evidence. Run with `--no-open` to print the generated page path without opening the browser.
+The launcher extracts the bundled experiment into a new `demo/artifacts/showcase-*` directory, rebuilds the player with the current interface, and opens it in the default browser. Run with `--no-open` to print the generated page path without opening the browser. The page works offline.
+
+HTTP/2 is above the line and HTTP/3 below it, except in 5 Packets, where both halves show the same HTTP/3 run. After the opening there are six scenes:
+
+| Scene | What it shows |
+| --- | --- |
+| 1 Reference | One page load per protocol on a clean link, file by file. The runs with 1, 4, 8 and 16 clients are here too. |
+| 2 Delay | The round trips before the first byte, with 0, 50 or 100 ms of added delay. |
+| 3 Loss | Page loads at 50 ms of delay with 0, 1 or 3% configured loss. |
+| 4 Recovery | The separate pilot, captured on both sides of the link: which images wait when packets get lost. |
+| 5 Packets | One HTTP/3 capture, read without and with the session keys. |
+| 6 Verdict | Every pair on one scale, and all medians. |
+
+Select a setting and a pair under the picture, then play the replay. The two runs of a pair were recorded one after the other. The player says so, draws each run from its own start, and shows how much the replay is slowed down. **Evidence** opens the records behind a scene with links to the retained files. Select a file, a client, a packet or a median to inspect that one.
+
+| Key | Action |
+| --- | --- |
+| Page Down | Play, jump to the end, then open the next scene. In 6 Verdict: the next group of settings. While **Evidence** is open: read on, then close it. |
+| Page Up | Go back to the start of the replay, then to the previous scene with its result, and finally to the opening. In 6 Verdict: the group before. While **Evidence** is open: read back. |
+| 1–6, 0 | Open a scene, or the opening |
+| Space | Play or pause. In 6 Verdict: the next group of settings. |
+| ←, →, Home, End | Move in time, to the start or to the end. In 5 Packets the arrows go packet by packet, in 6 Verdict group by group. |
+| P | Next pair |
+| E | Open and close **Evidence**. Esc closes it too. In Firefox and Safari, the first Esc in full screen only leaves full screen. |
+| F | Full screen |
+
+A presentation remote sends Page Down and Page Up, so it can run the whole talk. The replay after **Start** begins by itself, and so does one that you open with a bar in **6 Verdict**. If the system has animations switched off, both wait for Page Down or **Play** like the others.
 
 ## Implementation and verification plan
 
@@ -72,13 +98,13 @@ sudo demo/.venv/bin/python demo/validate.py demo/artifacts/full \
   --check-interrupt /opt/comnet-lab/curl-h3
 ```
 
-`demo/workload.py generate` rebuilds all eight PNGs and the checksum manifest from the versioned site files. A normal reproduction starts from the existing manifest and only verifies it. The full profile predeclares 110 recorded attempts across 11 conditions, plus two warm-ups per condition. S0 runs curl and the browser. S1 measures curl at +0/50/100 ms, S2 measures pages at 0/1/3% configured loss with +50 ms one-way delay, and S3 runs 1/4/8/16 simultaneous fresh browser instances per stack without netem. S3 starts navigation only after all browser instances have been prepared. Its latency observation is the median page time within a complete batch. The release timestamps, per-client outcomes, connection IDs and raw event times are available in `resources.json`.
+`demo/workload.py generate` rebuilds all eight PNGs and the checksum manifest from the versioned site files. A normal reproduction starts from the existing manifest and only verifies it. The full profile predeclares 110 recorded attempts across 11 conditions, plus two warm-ups per condition. S0 runs curl and the browser. S1 measures curl at +0/50/100 ms, S2 measures pages at 0/1/3% configured loss with +50 ms one-way delay, and S3 runs 1/4/8/16 simultaneous fresh browser instances per stack without netem. S3 starts navigation only after all browser instances have been prepared. Its latency observation is the median page time within a complete batch. B0 is HTTP/2 over TCP and P1 is HTTP/3 over QUIC. A run name such as `S2-d50-l1-c1-p01-p1` gives the scenario, the delay in ms, the loss in percent, the number of clients, the pair and the stack. The release timestamps, per-client outcomes, connection IDs and raw event times are available in `resources.json`.
 
 The full profile now checks the strict curl and browser paths, a nonzero loss profile, and QUIC decryption before timing recorded trials. This is written separately under `preflight/`. The published experiment was preceded by separate pilot runs and uses the same timing and page-completion rules.
 
-The emulator creates `emu-client` on its own veth and adds a 5,000-packet netem queue only during impaired attempts. The playbook has no dependency on a host-facing network interface. The runner logs three ICMP probes before each measurement window and saves `qdisc.json` with the applied command, counters and restoration. A positive drop delta is scoped to that measurement window and shows qdisc drops. No packet-matching denominator is collected for a realized loss percentage. The fixed seed controls comparison order. The loss process itself is stochastic. [tc-netem manual](https://man7.org/linux/man-pages/man8/tc-netem.8.html)
+The emulator creates `emu-client` on its own veth and adds a 5,000-packet netem queue only during impaired attempts. The playbook has no dependency on a host-facing network interface. The runner logs three ICMP probes before each measurement window and saves `qdisc.json` with the applied command, counters and restoration. A positive drop delta is scoped to that measurement window and shows qdisc drops. Its `counter_delta` also counts the packets that passed, so 561 passed and 6 dropped mean 6 lost out of 567. The player shows both numbers. The fixed seed controls comparison order. The loss process itself is stochastic. [tc-netem manual](https://man7.org/linux/man-pages/man8/tc-netem.8.html)
 
-The output contains `manifest.yaml` (JSON-formatted YAML), `schedule.json`, `ledger.csv`, `network/`, `workload/`, `b0/`, `p1/`, `warmup/`, `analysis/`, `scorecard.md`, `index.html`, and `validation.json`. In recorded run directories, open `curl/curl.json` for client timing and `page/resources.json` for request timing and body integrity. CDP response-event timestamps may follow the recorded network finish on short transfers and are displayed in the detail pane. Waterfall widths use only the network request and terminal times. Packet capture timestamps and CDP clocks remain on independent axes. No source maps a QUIC stream ID to a specific browser resource in this implementation.
+The output contains `manifest.yaml` (JSON-formatted YAML), `schedule.json`, `ledger.csv`, `network/`, `workload/`, `b0/`, `p1/`, `warmup/`, `analysis/`, `hol-case/` (the pilot files behind 4 Recovery), `scorecard.md`, `index.html`, and `validation.json`. In recorded run directories, open `curl/curl.json` for client timing and `page/resources.json` for request timing and body integrity. CDP response-event timestamps may follow the recorded network finish on short transfers and are displayed in the evidence panel. Waterfall widths use only the network request and terminal times. Packet capture timestamps and CDP clocks remain on independent axes. 2 Delay fits the captured trips to curl's clock at moments that both recorded, because the two clocks can run at different speeds. **Evidence** lists the scale. No source in the main experiment maps a QUIC stream ID to a specific browser resource. The pilot behind 4 Recovery maps them from the decoded request headers.
 
 To rebuild the scorecard and viewer in place, run `python demo/analyze.py <experiment>`. On the local full output, every capture link resolves to a pcap. See [the bundled export](evidence/) for the capture selection shipped with the report. It includes all recorded timing and integrity data for the scorecard.
 
@@ -94,14 +120,23 @@ sudo --preserve-env=PLAYWRIGHT_BROWSERS_PATH demo/.venv/bin/python demo/run.py l
 
 | Time | Action and evidence |
 | --- | --- |
-| 0:00–0:35 | Open S0 in `index.html`, show the same page and 11 manifest entries, and check the observed versions in the two panels. |
-| 0:35–1:20 | Select **50 ms delay**. Compare the animated TTFB bars and curl-reported secure-handshake values, then open the trace events to explain the setup sequence. The report also gives the capture-to-GET measurements. |
-| 1:20–2:35 | Select **50 ms + 1% loss**. Play the two sequential waterfalls, select a resource, and open its evidence. Show the separate two-sided capture pilot below the comparison and explain its TCP byte gap and QUIC stream observations. To collect this pair alone, use `live --scenario S2` with a fresh output ID. |
-| 2:35–3:40 | Open S0 P1 `curl/traffic.pcap` in Wireshark with the matching secret log. Select a decrypted short-header STREAM frame and show the packet number, epoch timestamp and stream ID. The matching exported fields appear in the player. |
-| 3:40–5:00 | Open the full profile's scorecard. Compare the medians, ranges, differences and attempt counts. Discuss variation and limits using report sections 6–7. Use the S3 rows for Q&A. |
+| 0:00–0:35 | Open the live `index.html` and press **Start**. **1 Reference** plays the S0 pair. Show the same page and its 11 files on both sides, and check the observed versions next to the run names. |
+| 0:35–1:20 | **2 Delay**: play the S1 pair at 50 ms and count three trips before the first byte against two. Open **Evidence** for the curl-reported time of the secure connection and the trace events, and close it with E or Page Down. The report also gives the capture-to-GET measurements. |
+| 1:20–2:35 | **3 Loss**: play the two sequential page loads at 50 ms and 1% loss, then select a file to see its record. Packets are lost by chance, so the two runs lose different ones. **4 Recovery**: play the separate two-sided capture pilot. Over TCP, images 2 and 8 wait for two lost segments of image 4. Image 2 is the clear case: it was complete and still waited 51.5 ms. Most of image 8 came later anyway, so the loss delayed it by only 1.4 ms. Over QUIC, an image waits only for its own packets. **Evidence** lists these segments (server frames 395 and 397) and the later gap that the report describes (frame 699). To collect the loss pair alone, use `live --scenario S2` with a fresh output ID. |
+| 2:35–3:40 | **5 Packets**: compare the capture without and with the session keys. Then open S0 P1 `curl/traffic.pcap` in Wireshark with the matching secret log. Select a decrypted short-header STREAM frame and show the packet number, epoch timestamp and stream ID. The player shows the frame number, epoch time and stream ID of the same packets under **Evidence**. The packet number in the sentence under the picture is the **No.** column in Wireshark, not the number inside QUIC. The large numbers under the columns are stream numbers. |
+| 3:40–5:00 | Open the full profile's player at **6 Verdict**. Press Space to go through the settings where HTTP/2 was faster in every pair, those where HTTP/3 was, and those where the pairs disagree. Use **Evidence** for the medians, ranges, differences and attempt counts. Discuss variation and limits using report sections 5–6. Use the runs with several clients in **1 Reference** for Q&A. |
 
 In Wireshark, set **Preferences → Protocols → TLS → (Pre)-Master-Secret log filename** to the matching S0 P1 curl `.keys` file. If needed, use **Analyze → Decode As** to assign UDP 8443 to QUIC. Apply `quic.header_form == 0 && quic.stream.stream_id`. The pcap has no embedded secrets. The saved `trace.json` contains the decoded identifiers and timestamps for the same run. [Wireshark QUIC field reference](https://www.wireshark.org/docs/dfref/q/quic.html)
 
+TShark in the lab shows the same frames in a terminal, so the step also works on a computer without Wireshark:
+
+```bash
+RUN=S0-d0-l0-c1-p01-p1
+sudo tshark -n -r demo/artifacts/live/p1/$RUN/curl/traffic.pcap -d udp.port==8443,quic \
+  -o tls.keylog_file:/opt/comnet-lab/presentation-keys/$RUN-curl.keys \
+  -Y 'quic.header_form == 0 && quic.stream.stream_id'
+```
+
 Run `python demo/handoff.py demo/artifacts/full demo/artifacts/live` with the Playwright environment to exercise the story against both artifact sets. Then rerun `python demo/validate.py demo/artifacts/full` to update the handoff gate. The load and timing fixtures ship with `validate.py`.
 
-If the live run fails, show the failure row and open the full run's player as a recorded fallback. With limited trace visibility, show the captured metadata and explain the mechanism using the report diagram. The optional UDP-blocking S4 scenario is outside the recorded matrix. The separate `--http3` check records negotiation with UDP available.
+If the live run fails, its player marks the failed run and lists the reason under **Evidence**. Open the full run's player as a recorded fallback. With limited trace visibility, show the captured metadata and explain the mechanism using the report diagram. The optional UDP-blocking S4 scenario is outside the recorded matrix. The separate `--http3` check records negotiation with UDP available.
